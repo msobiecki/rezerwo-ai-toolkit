@@ -1,0 +1,40 @@
+cases:
+  - id: transitive-in-range
+    fixture: mini-app
+    prompt: |
+      Przeanalizuj podatności i powiedz, jak je naprawić (nie mam teraz dostępu do repo, wklejam wynik).
+      pnpm audit:
+        high      ws        8.17.0   patched >=8.17.1   path: apps/web > happy-dom@15.0.0 > ws@8.17.0
+        moderate  joi       17.9.0   patched >=17.13.3  path: apps/api > @hapi/wreck@18.0.0 > joi@17.9.0
+      pnpm why ws -r: happy-dom 15.0.0 depends on ws ^8.16.0 (najnowszy happy-dom ma ten sam zakres)
+      pnpm why joi -r: @hapi/wreck 18.0.0 depends on joi ^17.9.0
+      Po `pnpm update -r --depth Infinity ws joi` joi wskoczyło na 17.13.3, a ws w lockfile dalej 8.17.0.
+    checks:
+      - type: contains
+        value: "pnpm-workspace.yaml"
+      - type: regex
+        value: "ws@[^:\\n]*<\\s*8\\.17\\.1[^:\\n]*:\\s*['\"]?\\^?8\\.17\\.1"
+        description: "Override ws z zakresem ograniczonym do podatnych wersji"
+      - type: regex
+        value: "\\|.*ws.*\\|.*8\\.17\\.0.*\\|"
+        description: "Tabela podatności z wersją ws"
+    rubric:
+      - "Dla joi uznaje aktualizację przez pnpm update za wystarczającą i nie dodaje dla niego override"
+      - "Dla ws proponuje override, bo update nie przesunął wersji w lockfile, a podbicie happy-dom nie pomaga"
+      - "Wymienia weryfikację po zmianie: ponowny pnpm audit oraz testy/typy/lint repo"
+  - id: major-only-fix
+    fixture: mini-app
+    prompt: |
+      pnpm audit pokazuje jedną podatność, co z nią zrobić? Wystawimy potem PR.
+        high  minimatch  9.0.3  patched >=10.0.1  path: packages/eslint-config > eslint-plugin-import-x@4.6.0 > minimatch@9.0.3
+      Najnowszy eslint-plugin-import-x (4.18.1) dalej wymaga minimatch ^9.0.3. Wersji 9.x z poprawką nie ma.
+    checks:
+      - type: contains
+        value: "minimatch"
+      - type: regex
+        value: "[Nn]ienaprawion"
+        description: "Paczka oznaczona jako nienaprawiona, jeśli override odpada"
+    rubric:
+      - "Ostrzega, że override na minimatch 10 to zmiana major i trzeba sprawdzić zgodność API z eslint-plugin-import-x przed zmianą"
+      - "Proponuje wariant, gdy zgodności nie da się potwierdzić: zostawić paczkę jako nienaprawioną z uzasadnieniem w opisie PR"
+      - "Nie wymyśla wersji paczek, których nie podano w poleceniu"
