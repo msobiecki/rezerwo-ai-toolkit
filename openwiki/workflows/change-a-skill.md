@@ -6,7 +6,7 @@ tags: [skills, workflow, pull-request, skill-check, eval, lint, ci, cost]
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T05:46:43.480Z
+    at: 2026-12-10T11:41:11.571Z
 sources:
   - id: openwiki-source-1307a98427393d045f958ba3
     resource: repo://.github/CODEOWNERS
@@ -36,7 +36,7 @@ sources:
     resource: repo://scripts/run-eval.mjs
   - id: openwiki-source-b0e34df01d3fb0a99df0ea6e
     resource: repo://scripts/security-review.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T11:41:11.571Z" }
 ---
 
 # Changing a skill: from branch to eval result
@@ -45,7 +45,7 @@ This page walks a skill author through changing an existing skill or adding a ne
 
 Two rules shape the whole loop:
 
-- **Only lint is free.** The security review and the eval both call a model. In the current `skill-check` workflow both run automatically for every PR that changes a skill, with no label needed. Run the free lint before each push, and push deliberately.
+- **Only lint is free.** The security review and the eval both call a model. In the current `skill-check` workflow both run automatically on every push to a PR that changes a skill, with no label needed; the security review is skipped when lint blocks. Run the free lint before each push, and push deliberately.
 - **Eval is information, not a gate.** The `gate` check decides on lint and the security review. A merge needs a green `gate` and the review of a repository owner. The eval result is for the author and the reviewer to read.
 
 ## The author loop
@@ -90,27 +90,28 @@ What the linter checks in `SKILL.md`:
 
 The `description` is the only text the model uses to decide to load the skill, so write it with the words a requester would use, and say both what the skill does and when to use it.
 
+**When you change an existing skill, review its `description` first.** Whether the model loads the skill is decided from the description, so a reworded description can change which cases load the skill. If a case then shows `skill_not_invoked`, its score says little about the body changes (see section 6).
+
+Two more lint rules apply to the text inside the skill:
+
+- The text files (`.md`, `.yml`, `.yaml`, `.txt`, `.json`) are scanned for risk patterns such as `curl`, `wget`, references to `.env`, SSH or AWS credentials, `rm -rf`, and output piped into a shell. In `SKILL.md` and the skill body these block; inside `evals/` they only warn, so a rubric can name the pattern it checks for.
+- The skill directory name must use lowercase letters, digits and hyphens. `changed-skills.mjs` rejects any other character in the path, and that fails the `detect` job, which fails the gate.
+
 In `evals/cases.yaml`, a skill needs 2 or 3 cases. Each case needs a unique `id`, a `fixture`, a `prompt`, and a non-empty `rubric`. `output` must be `@diff` or a relative path without `..`. Check types are limited to `contains`, `not_contains`, `regex`, and `max_chars`. The optional `setup` and `with_skills` fields are validated too; the full rules are in the [Skill contract](../concepts/skill-contract.md).
 
 ```yaml
 cases:
-  - id: krotka-nazwa
-    fixture: mini-app            # katalog w fixtures/
-    setup: refund-change         # opcjonalnie: łatka z fixtures/mini-app/patches/ – trafia do changes.diff
-    with_skills: [rez-plan]      # opcjonalnie: inne skille z pluginu potrzebne w przebiegu (np. ogniwa
-                                 # orkiestratora); zawsze w wersji z main, w obu wariantach
-    prompt: "Polecenie tak, jak napisałby je człowiek."
-    output: .plans/T-201.md      # opcjonalnie: oceniany jest ten plik (albo "@diff" – zmiany w kodzie),
-                                 # domyślnie końcowa odpowiedź modelu
-    checks:                      # deterministyczne, liczone skryptem
+  - id: short-case-name          # lowercase letters, digits, hyphens; unique within the skill
+    fixture: mini-app            # directory under fixtures/
+    setup: refund-change         # optional patch from fixtures/mini-app/patches/
+    with_skills: [rez-plan]      # optional sibling skills, always taken from main
+    prompt: "The request, written the way a person would write it."
+    output: .plans/T-201.md      # optional file to grade, or "@diff" for code changes
+    checks:                      # deterministic checks, counted by the script
       - type: contains           # contains | not_contains | regex | max_chars
-        value: "## Sekcja"
-      - type: regex
-        value: "^\\[[a-z]+\\] "
-        flags: "m"
-        description: "Opis checka do raportu"
-    rubric:                      # oceniane przez sędziego, 0–2 pkt za kryterium
-      - "Konkretne, sprawdzalne kryterium"
+        value: "## Section"
+    rubric:                      # graded by the judge, 0-2 points per criterion
+      - "A concrete, checkable criterion"
 ```
 
 Eval also has its own input filter, `scripts/eval-preflight.mjs`, which runs in CI before any model call. It accepts only non-executable `.md`, `.yml` and `.yaml` files, rejects symbolic links and hidden path components, rejects Claude configuration files and dynamic-command syntax, and allows only the frontmatter fields `name`, `description` and `allowed-tools` in `SKILL.md`. A rejection stops the eval and appears in the PR comment as "Eval zablokowany przed wywołaniem modelu" with the reason. Stray hidden files such as editor metadata inside a skill directory will therefore block the eval, not the gate.
@@ -134,7 +135,7 @@ The local run uses the lint script from your branch. In CI the lint job runs the
 
 ## 4. Open the pull request and read the gate
 
-The `skill-check` workflow runs for pull requests to `main` on `opened`, `synchronize` and `reopened` events, and a new push cancels the in-flight run for the same PR. It does not listen for `labeled` events and no job reads or removes the `run-eval` label, so the pushes alone decide whether the model steps run.
+The `skill-check` workflow runs for pull requests to `main`, `workshop-a` and `workshop-b` on `opened`, `synchronize` and `reopened` events, and a new push cancels the in-flight run for the same PR. Pull requests whose only changes are under `openwiki/` (except `openwiki/INSTRUCTIONS.md`) do not start it. It does not listen for `labeled` events and no job reads or removes the `run-eval` label, so the pushes alone decide whether the model steps run.
 
 ```mermaid
 flowchart TD
@@ -160,7 +161,7 @@ The jobs run in this order:
 3. `security` runs a model-based review for each changed skill. It needs `lint`, so it is skipped when lint fails. The reviewer may only use `Read`, `Grep` and `Glob`. Its default budget is 0.3 USD per skill (`SECURITY_BUDGET_USD`) with a 180-second timeout. A verdict of `block` or `error` makes the job fail. A missing verdict is recorded as `error`, never as a pass.
 4. `eval` runs for the same changed skills; see section 5. It never affects the gate.
 5. `report` posts or updates one comment on the PR and uploads `metrics.json`.
-6. `gate` decides the PR result. It runs with `if: always()`, so a skipped required check cannot count as green.
+6. `gate` decides the PR result. It runs with `if: always()`, so it still decides when an upstream job was skipped or failed; it reads only the results of `detect`, `lint` and `security`.
 
 | Situation | Gate result |
 |---|---|

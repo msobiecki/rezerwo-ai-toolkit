@@ -5,7 +5,7 @@ description: How the skill-check workflow runs on pull_request_target, which job
 tags: [ci, github-actions, skill-check, operations, gate, artifacts, fork-prs, timeouts, pull-request-target]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T05:46:43.480Z
+    at: 2026-12-10T11:41:11.571Z
 sources:
   - id: openwiki-source-b27de6cbc17c225c5a526564
     resource: repo://.github/workflows/skill-check.yml
@@ -37,20 +37,20 @@ sources:
     resource: repo://test/ci-scripts.test.mjs
   - id: openwiki-source-6424660703e36ee75d6f59cc
     resource: repo://test/lint.test.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T11:41:11.571Z" }
 ---
 
 # Skill-check pipeline in GitHub Actions
 
 The `skill-check` workflow (`.github/workflows/skill-check.yml`) checks the skills that a pull request changes against `main`. It runs six jobs: `detect`, `lint`, `security`, `eval`, `report`, and `gate`. `gate` is the only job that decides the PR result, and it is the job meant to be a required status check. `lint` and `security` are its inputs. `eval` runs model-based before/after comparisons and reports the scores, but its result never feeds `gate`. `report` builds and posts the PR comment and the metrics.
 
-Two points differ from older descriptions of this pipeline. There is no opt-in label: `eval` runs for every PR with changed skills whose security review passed. And the workflow has no fork check: model steps run for fork PRs as well (see [Fork pull requests](#fork-pull-requests)).
+Two points differ from older descriptions of this pipeline. There is no opt-in label: `eval` starts for every PR with changed skills, but only its preflight runs unconditionally; the model-based comparisons run only when `security` passed. And the workflow has no fork check: model steps run for fork PRs as well (see [Fork pull requests](#fork-pull-requests)).
 
 This page describes the job graph, the conditions under which each job runs, what each lint, security and eval outcome means for the gate and the comment, the timeouts, the artifacts, and the common failures. For the trust rules behind the checkout layout, see [Trust boundaries](../concepts/trust-boundaries.md). For what each script does internally, see [CI scripts toolchain](../architecture/ci-scripts-toolchain.md).
 
 ## Triggers, concurrency, and permissions
 
-The workflow runs on `pull_request_target` events of types `opened`, `synchronize`, and `reopened` for pull requests that target `main`. It does not listen for `labeled`, `unlabeled`, or `pull_request` events. It has a paths filter with three entries: `**`, `!openwiki/**`, and `openwiki/INSTRUCTIONS.md`. In practice, a PR that touches only files under `openwiki/` (apart from `openwiki/INSTRUCTIONS.md`) does not start a run. Any other PR starts a run, even one that changes no skill. Then `detect` counts zero skills and `gate` passes, so the required check still gets a result.
+The workflow runs on `pull_request_target` events of types `opened`, `synchronize`, and `reopened` for pull requests that target `main`, `workshop-a`, or `workshop-b`. It does not listen for `labeled`, `unlabeled`, or `pull_request` events. It has a paths filter with three entries: `**`, `!openwiki/**`, and `openwiki/INSTRUCTIONS.md`. In practice, a PR that touches only files under `openwiki/` (apart from `openwiki/INSTRUCTIONS.md`) does not start a run. Any other PR starts a run, even one that changes no skill. Then `detect` counts zero skills and `gate` passes, so the required check still gets a result.
 
 The `detect` and `gate` jobs both carry the condition `github.event.pull_request.head.repo.full_name != github.repository || github.head_ref != 'openwiki/update'`. A same-repository PR from the branch `openwiki/update` therefore skips `detect` and `gate` entirely, and the documentation bot's branch gets no skill-check decision. `gate` uses `always()`, so it is not skipped by a failed upstream job. Its only other skip path is this branch condition.
 
@@ -102,7 +102,7 @@ Every job that runs a script checks out two trees:
 - `trusted/` at `BASE_SHA`. All scripts, prompts, schemas, and fixtures come from here.
 - `pr/` at `HEAD_SHA`. This tree is read only as data. The PR checkouts set `allow-unsafe-pr-checkout: true`, so the PR head is checked out inside a `pull_request_target` run. The workflow passes skill directories from it to the scripts as arguments.
 
-A PR that changes only `scripts/`, `prompts/`, `schemas/`, or `.github/` does not run the new code. Its skill count is `0`, so `gate` passes without checking those changes. Changes to the pipeline take effect only after they reach `main`. Until then, the PR is checked by the pipeline that is already on `main`.
+A PR that changes only `scripts/`, `prompts/`, `schemas/`, or `.github/` does not run the new code. Its skill count is `0`, so `gate` passes without checking those changes. Changes to the pipeline take effect only after they reach the PR's base branch. Until then, the PR is checked by the pipeline that is already on that base branch.
 
 The `detect` job runs `changed-skills.mjs` from `trusted/` against the `pr/` checkout. It diffs `base...head` and keeps only paths that match `plugins/<plugin>/skills/<skill>/...`. A skill is kept only when its directory still exists at head. A directory that exists but has no `SKILL.md` is still kept, so that `lint` can block it. Names must match a strict lowercase pattern, and any name that does not match fails the job.
 
@@ -250,7 +250,7 @@ The model calls have their own limits. `security-review.mjs` caps each skill rev
 - Keep `ANTHROPIC_API_KEY` in its own step. Adding it to a job-level `env` would expose it to other steps in that job.
 - Treat any change that adds or removes a fork check as a trust-boundary change. Update [Trust boundaries](../concepts/trust-boundaries.md) with it.
 - Changes to scripts, prompts, or skill rules take effect only after they reach the base branch.
-- Eval budgets are set through the repository variables `EVAL_BUDGET_USD` and `EVAL_CASE_BUDGET_USD`. Since `eval` runs on every PR with a passing security review, those variables are the main cost control for this job.
+- Eval budgets are set through the repository variables `EVAL_BUDGET_USD` and `EVAL_CASE_BUDGET_USD`. Since the model steps of `eval` run on every PR whose security review passed, those variables are the main cost control for this job.
 
 ## Focused tests
 

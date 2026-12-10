@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:78b838334fe82e56b415c9a8e4695993be97912bd4bacd7b8f37fa7e48d85919",
+  "pageVersion": "sha256:01c3d38de0ee88d05a18d1ffbf1275d3ecea84763cff71f7f9433b3f5e2cd349",
   "claims": [
     {
       "id": "claim_0cc346812f194b0f9c070482a94d3de3",
@@ -80,8 +80,12 @@
     },
     {
       "id": "claim_1bb8dc3513294d829643f27cdc3f6050",
-      "statement": "Every paid script invokes `claude -p` through `scripts/lib/claude.mjs`, which disallows Bash, WebFetch, WebSearch, NotebookEdit, Task and Agent tools for the model, does not persist sessions, and resolves the executable from `CLAUDE_BIN` or `claude` on PATH.",
+      "statement": "The Claude-backed scripts invoke `claude -p` through `scripts/lib/claude.mjs`, which disallows Bash, WebFetch, WebSearch, NotebookEdit, Task and Agent tools for the model, does not persist sessions, and resolves the executable from `CLAUDE_BIN` or `claude` on PATH. The exception is `agent-review.mjs --reviewer openai`, which runs the Copilot CLI instead.",
       "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:8b9eb5cdc82779c17c0f7b1571020361c2323387bc403cf7893933a256402025"
+        },
         {
           "resource": "repo://scripts/lib/claude.mjs",
           "version": "repo-file-v1:sha256:343c84acee593f096e59c224dda5a96ef0446e1bdba2b311171152567b87753f"
@@ -124,11 +128,15 @@
     },
     {
       "id": "claim_f9151819a329451a86f50b2f72aeaf92",
-      "statement": "`agent-review.mjs` reviews each changed `.plans/<ID>.md` file for `--kind plan` and the whole base...head diff, truncated at 150,000 characters, for `--kind impl`, using `claude --bare` with Read, Grep and Glob only on a copy that removes `.claude`, `.github` and `.mcp.json`, with a default 0.5 USD budget.",
+      "statement": "`agent-review.mjs --kind plan` reviews each changed `.plans/<ID>.md` file with `rez-plan-review`, and `--kind impl` reviews the whole base...head diff with `rez-implementation-review`, truncated at 150,000 characters. The default Claude reviewer runs `claude --bare` with Read, Grep and Glob only, on a copy of the checkout from which `.claude`, `.github`, `.copilot`, `.mcp.json`, `.env` files, `.git` and `node_modules` are removed, with a default 0.5 USD budget (`REVIEW_BUDGET_USD`).",
       "evidence": [
         {
           "resource": "repo://scripts/agent-review.mjs",
-          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+          "version": "repo-file-v1:sha256:8b9eb5cdc82779c17c0f7b1571020361c2323387bc403cf7893933a256402025"
+        },
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs",
+          "version": "repo-file-v1:sha256:f52617d8f9d6ba6153989ebe420373a40a04729f72fab73dd1c599cbac49f57d"
         }
       ]
     },
@@ -166,15 +174,15 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
         },
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         },
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:46084a42cf3fe1999be182215168a00e0fdbe9bedec8349207883b597683b139"
+          "version": "repo-file-v1:sha256:e4f7bc20a363388cfca9ac5cccef78080b99abfeac3f727cea26dc718eca0d05"
         },
         {
           "resource": "repo://scripts/lib/claude.mjs",
@@ -188,7 +196,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         }
       ]
     },
@@ -212,7 +220,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:46084a42cf3fe1999be182215168a00e0fdbe9bedec8349207883b597683b139"
+          "version": "repo-file-v1:sha256:e4f7bc20a363388cfca9ac5cccef78080b99abfeac3f727cea26dc718eca0d05"
         }
       ]
     },
@@ -228,15 +236,15 @@
     },
     {
       "id": "claim_54269f789f374391a7580133a2a3dec3",
-      "statement": "The `app-build` workflow runs `app/setup.sh all` and then `app/check.sh all` on Linux with .NET 10.x and Node 22 for pull requests that change `app/**`, while `app-check` runs only the plan and implementation agent reviews and has no build job.",
+      "statement": "The `app-build` workflow runs `app/setup.sh all` and then `app/check.sh all` on Linux with .NET 10.x and Node 22 for pull requests that change `app/**`. The `app-check` workflow does not build the app; it runs the plan and implementation reviews, each with a Claude and an OpenAI (Copilot) reviewer in a matrix.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-build.yml",
-          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+          "version": "repo-file-v1:sha256:aeae02bc64ffbb524cd194b44338461cfa1a583ca5f38de04d0c48fd7985e7fe"
         },
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
         }
       ]
     },
@@ -257,6 +265,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T05:46:43.480Z"
+    "at": "2026-12-10T11:41:11.571Z"
   }
 }

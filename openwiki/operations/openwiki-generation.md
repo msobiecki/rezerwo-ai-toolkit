@@ -5,7 +5,7 @@ description: How the openwiki.yml GitHub Actions workflow classifies changes on 
 tags: [openwiki, ci, github-actions, generation, pull-request, langfuse, github-pages]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T05:46:43.480Z
+    at: 2026-12-10T11:41:11.571Z
 sources:
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
@@ -21,7 +21,9 @@ sources:
     resource: repo://scripts/openwiki/langfuse-preload.mjs
   - id: openwiki-source-94f6e774cd43fdd337a89129
     resource: repo://scripts/openwiki/node_modules/openwiki/dist/agent/prompts/code.js
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
+  - id: openwiki-source-7ded7c949e597af0c3b329d6
+    resource: repo://scripts/openwiki/node_modules/openwiki/dist/agent/utils.js
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T11:41:11.571Z" }
 ---
 
 # OpenWiki Generation and Publication
@@ -52,22 +54,23 @@ A push can set both outputs when it changes both kinds of files. A manual dispat
 ```mermaid
 flowchart TD
   T["Push to main or manual dispatch"] --> C{"changes job: classify changed paths"}
-  C -->|"push touches code or INSTRUCTIONS.md"| G["generate job"]
-  C -->|"push touches only other openwiki files"| P["pages job"]
-  C -->|"manual dispatch"| G
+  C -->|"generate=true: path outside openwiki/ or openwiki/INSTRUCTIONS.md"| G["generate job"]
+  C -->|"publish=true: other openwiki/ file"| P["pages job: publish job"]
+  C -->|"manual dispatch: generate=true, publish=false"| G
   G --> M{"init requested or openwiki/index.md missing?"}
   M -->|"yes"| I["openwiki --init -p"]
   M -->|"no"| U["openwiki --update -p"]
   I --> R["delete openwiki/.run.json"]
   U --> R
   R --> B{"checked-out ref is refs/heads/main?"}
-  B -->|"yes, content changed"| PR["force-push openwiki/update and open or update PR"]
+  B -->|"yes, content changed"| PR["PR step: force-push openwiki/update and open or update PR"]
   B -->|"yes, no content change"| CL["close open openwiki/update PR if any"]
   B -->|"no"| PV["export visualizer preview artifact only"]
+  PR -.->|"human merge is a push that sets publish=true"| P
   P --> PUB["export visualizer from main and deploy to GitHub Pages"]
 ```
 
-Caption: the `openwiki` workflow. Generation is triggered by changes outside `openwiki/` or by changes to `openwiki/INSTRUCTIONS.md`. Publication is triggered by changes to other generated `openwiki/` files, and it does not wait for generation.
+Caption: the `openwiki` workflow. Generation is triggered by changes outside `openwiki/` or by changes to `openwiki/INSTRUCTIONS.md`. Publication is triggered by changes to other generated `openwiki/` files, and it does not wait for generation. A merge of the documentation pull request is such a push, so it publishes without regenerating.
 
 Because the generation trigger is broad, a push that touches only application code still starts an update. The workflow does not decide which pages are affected; the generator does that from the changed source paths and its incremental state.
 
@@ -145,11 +148,23 @@ It excludes `fixtures/`, `demo/`, `node_modules/`, and `test/`. The `scripts/ope
 
 The generated pages under `openwiki/`, including this one, are overwritten by the next `init` or `update` run, and changes to them made directly in the repository are not preserved by the generator. The repository's `AGENTS.md` says the same thing: generated OpenWiki pages should not be hand-edited, and changes should go to source code or docs so OpenWiki can regenerate them. A correction to a generated page therefore belongs in the source it describes, or in `openwiki/INSTRUCTIONS.md` if it concerns scope.
 
-`AGENTS.md` carries an OpenWiki managed block between the `OPENWIKI:START` and `OPENWIKI:END` markers, which tells agents when to consult the generated wiki. The generator maintains that block on code runs. This workflow does not commit it: the staging step is limited to `openwiki/`, so a change to the root `AGENTS.md` or `CLAUDE.md` made during a run is not part of the documentation pull request.
+`AGENTS.md` carries an OpenWiki managed block between the `OPENWIKI:START` and `OPENWIKI:END` markers, which tells agents when to consult the generated wiki. This workflow does not commit root `AGENTS.md` or `CLAUDE.md`: the staging step is limited to `openwiki/`, so a change to either file made during a run is not part of the documentation pull request.
 
 ## Permissions
 
 The workflow sets an empty top-level `permissions: {}` block and grants permissions per job. The `changes` job only reads contents. The `generate` job has `contents: write` and `pull-requests: write`, which cover the force-push of `openwiki/update` and the pull request API calls. The `pages` job has `contents: read`, `pages: write`, and `id-token: write`, which cover the Pages deployment.
+
+## Required settings
+
+Before the workflow can generate, propose, and publish, the repository needs the following:
+
+- the secret `ANTHROPIC_API_KEY`, which the generate step passes to the model provider;
+- Actions permission to create pull requests. The proposal step uses the built-in `GITHUB_TOKEN` with `pull-requests: write` to create or update the pull request, so the repository's Actions settings must allow that token to create pull requests;
+- GitHub Pages with its source set to GitHub Actions, because the `pages` job deploys to the `github-pages` environment;
+- optionally, the secrets `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` and the variable `LANGFUSE_HOST`. Tracing starts only when both keys are present;
+- optionally, the repository variable `OPENWIKI_MODEL_ID`. When it is unset, the generator uses `claude-haiku-5-5`.
+
+The manual `workflow_dispatch` trigger offers two modes: `update` (the default) rewrites only pages affected by changed sources, and `init` rebuilds the whole wiki. Both modes run the generate job only, and neither publishes Pages on its own.
 
 ## Configuration
 
@@ -174,7 +189,7 @@ The Langfuse preload is loaded through `NODE_OPTIONS` (`--import` of `scripts/op
 - **Proposal step fails** (for example the force-push or the pull request API call). The job fails after possibly updating the `openwiki/update` branch. Check the branch and the pull request, then rerun.
 - **No content change.** The workflow closes any open pull request from `openwiki/update` and opens none. This is the normal way a stale proposal is withdrawn when `main` already matches the regenerated wiki.
 - **Pages not configured.** The `pages` job fails when the Pages source is not GitHub Actions. The pull request step is unaffected because it does not depend on Pages.
-- **Overlapping runs.** Generation runs are serialized per ref with the group `openwiki-generate-${{ github.ref }}`, and Pages runs with the group `openwiki-pages`; neither cancels a running job. Another OpenWiki workflow that could write `openwiki/` does not exist in the repository.
+- **Overlapping runs.** Generation runs share the concurrency group `openwiki-generate-${{ github.ref }}` and Pages runs share the group `openwiki-pages`, both with `cancel-in-progress: false`, so a running job is never cancelled. A waiting generation run that is replaced by a newer one loses no changes, because the newer run checks out the current `main`. Pages runs behave the same way and publish whatever `main` contains when they start. Within `.github/workflows/`, no other workflow writes `openwiki/`.
 
 To verify a run, check the generate step's log for the `OpenWiki: --init` or `OpenWiki: --update` line. For a proposal, confirm that the pull request from `openwiki/update` to `main` shows the expected changed files, and that after merging, the `pages` job ran and deployed. The committed `openwiki/.last-update.json` on `main` should show `status` set to `complete` and the expected `gitHead`.
 

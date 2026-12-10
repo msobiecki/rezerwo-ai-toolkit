@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c484380af9f8943e7a235e0d52785e98aa498a71c9ae41455575142918bf8c92",
+  "pageVersion": "sha256:85051eee6617272208f514f3044fb7dbf5e39058554a442b2e7408d463a1ab6f",
   "claims": [
     {
       "id": "claim_7323666e4ebf4ee2946f092bd9dfc36f",
@@ -41,7 +41,7 @@
           "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         },
         {
-          "resource": "repo://test/ci-scripts.test.mjs#L156-L192",
+          "resource": "repo://test/ci-scripts.test.mjs#L213-L249",
           "version": "repo-lines-v1:sha256:13f7aecf644d8d4bcdb4859eaccf4f7fbdc5366a748663c9c22b5da74a097cb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNzhjMTFjZjM5OWJmNzE1ZDhjMDBmNGU4Y2U5Y2JjM2Q3OGIxNDFmNmQ0ODIwN2NlYTJhNmVkN2M0ZmI0M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwOTA4NjFmMWY0MTY2Y2I5OGFiMGU2OWYzMDNkZjdiMGE0N2RhNzYzNmExNDU0ZWMwMDViYjFmZjI1MTVlNjgifQ"
         }
       ]
@@ -146,7 +146,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         }
       ]
     },
@@ -156,7 +156,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         },
         {
           "resource": "repo://scripts/lib/github.mjs",
@@ -191,7 +191,7 @@
           "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
         },
         {
-          "resource": "repo://test/ci-scripts.test.mjs#L156-L192",
+          "resource": "repo://test/ci-scripts.test.mjs#L213-L249",
           "version": "repo-lines-v1:sha256:13f7aecf644d8d4bcdb4859eaccf4f7fbdc5366a748663c9c22b5da74a097cb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNzhjMTFjZjM5OWJmNzE1ZDhjMDBmNGU4Y2U5Y2JjM2Q3OGIxNDFmNmQ0ODIwN2NlYTJhNmVkN2M0ZmI0M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwOTA4NjFmMWY0MTY2Y2I5OGFiMGU2OWYzMDNkZjdiMGE0N2RhNzYzNmExNDU0ZWMwMDViYjFmZjI1MTVlNjgifQ"
         },
         {
@@ -216,11 +216,11 @@
     },
     {
       "id": "claim_2d41154a8820490ab4c4a4225b682590",
-      "statement": "EVAL_MODEL defaults to claude-sonnet-5-5, EVAL_JUDGE_MODEL to claude-haiku-5-5, EVAL_CASE_BUDGET_USD to 0.5 per agent invocation, and EVAL_BUDGET_USD to 2 for the whole run; CI reads EVAL_BUDGET_USD from a repository variable with a default of 2.",
+      "statement": "EVAL_MODEL defaults to claude-sonnet-5-5, EVAL_JUDGE_MODEL to claude-haiku-5-5, EVAL_CASE_BUDGET_USD to 0.5 per agent invocation, and EVAL_BUDGET_USD to 2 for the whole run; the CI eval step reads both budget values from repository variables (vars.EVAL_BUDGET_USD and vars.EVAL_CASE_BUDGET_USD) with defaults of 2 and 0.5.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         },
         {
           "resource": "repo://scripts/run-eval.mjs",
@@ -241,7 +241,7 @@
           "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         },
         {
-          "resource": "repo://test/ci-scripts.test.mjs#L156-L192",
+          "resource": "repo://test/ci-scripts.test.mjs#L213-L249",
           "version": "repo-lines-v1:sha256:13f7aecf644d8d4bcdb4859eaccf4f7fbdc5366a748663c9c22b5da74a097cb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTEyY2Y1MjkzY2IwYzVmMmYyYTVlNjAwNjA3MDliOTU1YTk0MjIwNDNlNzRiZDY3YjY2ZTQ1YWNkOTNmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNzhjMTFjZjM5OWJmNzE1ZDhjMDBmNGU4Y2U5Y2JjM2Q3OGIxNDFmNmQ0ODIwN2NlYTJhNmVkN2M0ZmI0M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlNzZkMjlmYWE2MmI5YmY2MDQzZTk5YjkyZWUzMjc0YmU0NDk3MWE5ZDljNjE4NDE3NDU2OGZlMjAyZWE3MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwOTA4NjFmMWY0MTY2Y2I5OGFiMGU2OWYzMDNkZjdiMGE0N2RhNzYzNmExNDU0ZWMwMDViYjFmZjI1MTVlNjgifQ"
         }
       ]
@@ -262,7 +262,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         },
         {
           "resource": "repo://scripts/eval-preflight.mjs",
@@ -311,10 +311,76 @@
           "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
         }
       ]
+    },
+    {
+      "id": "claim_89f12ef461284741b0462b0ac2a0cdf4",
+      "statement": "A skill's evals/cases.yaml must contain 2 to 3 cases, each with a unique lowercase-hyphen id, a fixture name, and a prompt, plus at least one rubric criterion; output must be a workspace-relative path without .. or @diff, with_skills and regex checks are validated, and lint blocks the skill otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:f308547d5160f74c1985ed3650e71000a04dfa7611a929b0bd1837a22fb990a0"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs",
+          "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c7c71601cea474a8d8eec9b9356598b",
+      "statement": "In the CI eval job, the eval-preflight step is given no secret environment variables; ANTHROPIC_API_KEY is set only in the security review and the eval model steps.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
+        }
+      ]
+    },
+    {
+      "id": "claim_994c6e1e1758447b8e7a18ca4699c64d",
+      "statement": "Eval results and eval failures never block merging: the gate job depends only on detect, lint and security, and the report job only publishes the eval section of the PR comment.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        }
+      ]
+    },
+    {
+      "id": "claim_35a670036bc4422f9dc6778f1a9963e2",
+      "statement": "When the preflight writes eval errors, report.mjs shows them as a blocked-eval section in place of any eval results, and when the eval produced no results and eval failed it shows a generic failure message.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
+        },
+        {
+          "resource": "repo://scripts/report.mjs",
+          "version": "repo-file-v1:sha256:ed3af6fa25b0bf4e32921b7b05555ea464c9aee7048cd7e05eb63d77a6e5fd55"
+        }
+      ]
+    },
+    {
+      "id": "claim_1da61b54803f4bb8bf666a92a3f4e0bb",
+      "statement": "In CI, each changed skill is evaluated by a separate run-eval.mjs invocation with its own spend counter, so EVAL_BUDGET_USD limits spend per skill rather than across the whole eval job.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
+        },
+        {
+          "resource": "repo://scripts/run-eval.mjs",
+          "version": "repo-file-v1:sha256:8b92a74124cb0ea8b1a98899ab2f93580d82ea772377b3e02550973af9cd7329"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T05:46:43.480Z"
+    "at": "2026-12-10T11:41:11.571Z"
   }
 }

@@ -6,7 +6,7 @@ tags: [skills, lint, eval, contract, frontmatter, cases-yaml, security]
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T05:46:43.480Z
+    at: 2026-12-10T11:41:11.571Z
 sources:
   - id: openwiki-source-b27de6cbc17c225c5a526564
     resource: repo://.github/workflows/skill-check.yml
@@ -32,9 +32,11 @@ sources:
     resource: repo://scripts/report.mjs
   - id: openwiki-source-b9219e1abc7e176bf422726c
     resource: repo://scripts/run-eval.mjs
+  - id: openwiki-source-b0e34df01d3fb0a99df0ea6e
+    resource: repo://scripts/security-review.mjs
   - id: openwiki-source-6424660703e36ee75d6f59cc
     resource: repo://test/lint.test.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T11:41:11.571Z" }
 ---
 
 
@@ -64,10 +66,11 @@ skill name and checks the frontmatter `name` against it. A missing `SKILL.md` is
 (`contract-missing`). The loader reads `evals/cases.yaml` from the same directory; a missing file is
 a `contract-evals` block.
 
-The current skills under `plugins/rezerwo-skills/skills/` are `decision-record`, `pr-description`,
-`rez-delivery`, `rez-implement`, `rez-implementation-review`, `rez-plan-review`, `rez-plan` and
-`tests-from-criteria`. [`test/lint.test.mjs`](../../test/lint.test.mjs) runs lint over each of them and
-requires verdict `pass`, so a change that breaks the contract for any of them fails the test suite.
+The skills currently under `plugins/rezerwo-skills/skills/` are `decision-record`, `pr-comment-triage`,
+`pr-description`, `rez-delivery`, `rez-implement`, `rez-implementation-review`, `rez-plan-review`, `rez-plan`
+and `tests-from-criteria`. [`test/lint.test.mjs`](../../test/lint.test.mjs) runs lint over a fixed list of
+eight of them (all except `pr-comment-triage`) and requires verdict `pass`, so a change that breaks the
+contract for any of those eight fails the test suite. `pr-comment-triage` is not in that list.
 
 ## Lint verdicts and findings
 
@@ -181,11 +184,21 @@ narrower than the linter: it accepts only `.md` and `.yaml`/`.yml` files (see th
 
 ## Content risk patterns
 
-Text in scanned files is matched against a fixed set of risk patterns. In `SKILL.md` a match is a
-block; inside `evals/` the same match is downgraded to a warn, so that rubrics may quote forbidden
-words without failing the build. The pattern IDs and levels are listed in the lint findings section.
-The blocking patterns cover network tools, base64 decoding into a shell, references to `.env` files,
-SSH keys, AWS credentials or `/proc/<pid>/environ`, and `rm -rf`.
+Text in scanned files is matched against a fixed set of risk patterns. In `SKILL.md` a match takes the
+pattern's level; inside `evals/` a block-level match is downgraded to a warn, so that rubrics may quote
+forbidden words without failing the build. The patterns, grouped by category, are:
+
+| Category | Block-level patterns | Warn-level patterns |
+|---|---|---|
+| Network commands | `curl`, `wget`, netcat-style invocations (`net-curl`, `net-wget`, `net-nc`) | none |
+| Secret paths | `.env` files, SSH key paths and key names, AWS credential paths and key names, `/proc/<pid>/environ` (`secret-env`, `secret-ssh`, `secret-aws`, `secret-proc`) | API-key or token environment variable references (`secret-vars`) |
+| Destructive commands | `rm` with both recursive and force flags (`destructive-rm`) | destructive `git` commands such as force push, hard reset or forced clean (`destructive-git`) |
+| Pipe to shell and decoding | output piped into a shell (`pipe-shell`), base64 decoding (`decode-base64`) | none |
+| Prompt override attempts | none | phrases asking to ignore previous instructions (`prompt-override`) |
+| Dynamic execution | none | `eval(` or `exec(` in instructions (`eval-exec`) |
+
+The URL check (`net-url`) is a separate rule with the same downgrade inside `evals/`. The pattern
+expressions themselves live in `scripts/lint-skill.mjs`; this page does not repeat them.
 
 Pattern matching is text-based. The test suite pins that a risky demo skill is blocked while a
 "sneaky" demo skill that carries no literal risk pattern passes lint, so the model-based security
@@ -273,27 +286,32 @@ trusted base checkout. Several runner details matter for skill authors:
 
 ## CI gate
 
-`.github/workflows/skill-check.yml` is triggered by `pull_request_target` for pull requests to `main`
-(paths under `openwiki/**` are excluded). The workflow checks the PR head out as data into `pr/` and
-runs the scripts from the trusted base-commit checkout. Only the security and eval steps receive
-`ANTHROPIC_API_KEY`. The jobs are:
+`.github/workflows/skill-check.yml` is triggered by `pull_request_target` for pull requests to `main`,
+`workshop-a` and `workshop-b`. Its paths filter ignores `openwiki/**` except `openwiki/INSTRUCTIONS.md`.
+The workflow checks the PR head out as data into `pr/` and runs the scripts from the trusted base-commit
+checkout. Only the security and eval steps receive `ANTHROPIC_API_KEY`. The jobs are:
 
 1. **detect**: `changed-skills.mjs` lists skills changed under `plugins/<plugin>/skills/<name>/`. The
    job is skipped only for same-repository PRs from the `openwiki/update` branch.
 2. **lint**: `lint-skill.mjs` from the trusted checkout runs on each changed skill; its JSON output is
-   uploaded as an artifact.
-3. **security**: a model-based review runs after lint. The workflow has no label or same-repository
-   condition for this job.
-4. **eval**: `eval-preflight.mjs` validates the inputs before any model call; its errors go to
-   `eval-errors.txt`. The eval step runs only when the security job succeeded, one skill at a time, and
-   uses the baseline comparison when the skill exists on the base commit.
+   uploaded as an artifact. A `block` verdict makes the job fail.
+3. **security**: after lint, `security-review.mjs` runs a model-based review of each changed skill. The
+   reviewer is read-only (it may use only `Read`, `Grep` and `Glob`, with `Bash` and network tools
+   disallowed), and the job has no label or same-repository condition. A `block` or `error` verdict makes
+   the job fail.
+4. **eval**: the job needs `detect` and `security` and runs whenever detect succeeded and changed skills
+   exist, even if security failed. Inside it, `eval-preflight.mjs` validates the inputs before any model
+   call; its errors go to `eval-errors.txt`. The `run-eval` step's own condition checks only that the
+   security job succeeded, so it runs one skill at a time when that holds, and uses the baseline
+   comparison when the skill exists on the base commit.
 5. **report**: `report.mjs` builds the PR comment and `metrics.json`.
 6. **gate**: fails if detection failed, if lint did not succeed, or if the security job did not succeed.
    It does not read the eval result.
 
 `report.mjs` computes a per-skill gate verdict that mirrors this: a lint `block`, or a security `block`
 or `error`, gives `block`. The enforcing check is the `gate` job, and eval scores are shown in the
-comment only.
+comment only. When `eval-preflight.mjs` reported errors, the comment lists those errors in place of the
+eval table.
 
 Lint and the security review are therefore the mandatory parts of the contract. The eval is advisory:
 it runs automatically on skill changes, but it cannot fail the gate. For how the scripts fit into the
@@ -316,7 +334,7 @@ flowchart LR
 
 [`test/lint.test.mjs`](../../test/lint.test.mjs) encodes the contract as executable tests:
 
-- every skill currently under `plugins/rezerwo-skills/skills/` must pass lint with verdict `pass`;
+- each of the eight skills named in the test file must pass lint with verdict `pass`;
 - `name` must equal the directory name, and a missing frontmatter block blocks;
 - `Bash(*)` blocks, while `Bash(git log:*)` does not;
 - an executable file and a `.claude/` directory each block;

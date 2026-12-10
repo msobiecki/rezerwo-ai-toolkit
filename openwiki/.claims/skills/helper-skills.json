@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:18ef1e566381eb88e662d4e5843856a7b86b224d825583fc496dab9b45b825b1",
+  "pageVersion": "sha256:b58bbabe423e35ce329a5ef8d35f933ccb4ec36062ec3136c92d5b773dd1448b",
   "claims": [
     {
       "id": "claim_f22a023ea484446ead447762b1133ec7",
@@ -107,8 +107,8 @@
       "statement": "The README places pr-description as the last step of the manual ticket flow after rez-implement, and lists tests-from-criteria and decision-record only as helper skills outside that chain.",
       "evidence": [
         {
-          "resource": "repo://README.md#L26-L72",
-          "version": "repo-lines-v1:sha256:fb00cbb474154b132a91af1a9c4b005fbd47db068faa879eafe334186bcd3d8a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMTJkM2Y0OGUxMDBmYmQ0NWQxYTE1OTM2MDlkNmIwMDkyMzM4ZDMyMGI3MzMzMGM4ZGQyMzQyNGI1MTg2OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNWZkNzY1Zjk2ZjM2ODhkODkzZWI4NjZkMWZlYTgzYzJlNmEzODZjNzVhYzNhYjAwMzJlNGM4NTg4N2RjZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMjIxZWY0MGU1MDVlMjk3NjRjMWE5ZDIxNmY5NTViMDE3YTAzMzM1ZWY4YjUwOGViYjE5ZWU5MzJjNzI2ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMzg4M2E5M2QzZDdkOGEzNWFhZjIxZTNjYmM2YzZkOTRjZGQ3M2U5NGJjMWYxOTg0YzJkMmZiMTdmZDdlODMifQ"
+          "resource": "repo://README.md#L27-L103",
+          "version": "repo-lines-v1:sha256:0ccc50b73dbb9dab02e9a2968b0baa4363b0007a5d4726255edf287642053353:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMTJkM2Y0OGUxMDBmYmQ0NWQxYTE1OTM2MDlkNmIwMDkyMzM4ZDMyMGI3MzMzMGM4ZGQyMzQyNGI1MTg2OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOGRkNWVlMzdlMDkwZjRhMzE5YmQ4ZjZmZjI1M2ZjNDA1YTZmNGViMjBiZWNkNDUyZWFkMjA4NWVhNjA2YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMjIxZWY0MGU1MDVlMjk3NjRjMWE5ZDIxNmY5NTViMDE3YTAzMzM1ZWY4YjUwOGViYjE5ZWU5MzJjNzI2ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMzg4M2E5M2QzZDdkOGEzNWFhZjIxZTNjYmM2YzZkOTRjZGQ3M2U5NGJjMWYxOTg0YzJkMmZiMTdmZDdlODMifQ"
         }
       ]
     },
@@ -127,7 +127,7 @@
       "statement": "Among the helper skills, only pr-description is invoked by another skill in the repository; tests-from-criteria and decision-record are not called by rez-delivery or any other rez-* skill and are used standalone.",
       "evidence": [
         {
-          "resource": "repo://README.md#L26-L36",
+          "resource": "repo://README.md#L27-L37",
           "version": "repo-lines-v1:sha256:be9255f42f94193691f487b01319cc88c8c82ea667e0e6820be290437f909702:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMTJkM2Y0OGUxMDBmYmQ0NWQxYTE1OTM2MDlkNmIwMDkyMzM4ZDMyMGI3MzMzMGM4ZGQyMzQyNGI1MTg2OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlMmZjNGNmZGY3YzVlYTY0OGNkNTAzYjZjOTdlMWY1MGNkYjRmN2UxNGMxZGY2YzViMDJhZWM3YjNiNTIyZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkMjIxZWY0MGU1MDVlMjk3NjRjMWE5ZDIxNmY5NTViMDE3YTAzMzM1ZWY4YjUwOGViYjE5ZWU5MzJjNzI2ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmYWU4MGIzYTllYzEwNjUxZDZiNmQ3OGRmYjFlN2Q0ZTA4OGNhZWRmNWMxMzdmMjJmZTMxMWI4ZGUzOTQzNGIifQ"
         },
         {
@@ -183,7 +183,7 @@
       "statement": "The README's manual ticket flow runs rez-plan, then rez-plan-review, then rez-implement, and then opening the PR with pr-description; it does not list rez-implementation-review, which only the automated rez-delivery flow runs.",
       "evidence": [
         {
-          "resource": "repo://README.md#L62-L62",
+          "resource": "repo://README.md#L79-L79",
           "version": "repo-lines-v1:sha256:18e68e7f6b8101ddf0f67716bfcf24aa08bf2d4c0250ad5eebd2d393ebd929e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMThlNjhlN2Y2YjgxMDFkZGYwZjY3NzE2YmZjZjI0YWEwOGJmMmQ0YzAyNTBhZDVlZWJkMmQzOTNlYmQ5MjllNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThlNjhlN2Y2YjgxMDFkZGYwZjY3NzE2YmZjZjI0YWEwOGJmMmQ0YzAyNTBhZDVlZWJkMmQzOTNlYmQ5MjllNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2E2YTFiYzAxNDViNTg0NDA4ZjQwYmFhZTk3OTk0NDdjODlmNjFhNzRkYzQ1ODkwOGMwMjNmYjhiNjhmYTAxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTEzMWFhOTUzZDk3NTgyYjViMDE5NjlmMzgwMzg1YjY4MDk1YmE0NzI2MWEyNjEwNmJmMGI5MjQzZDRkZTUyOCJ9"
         },
         {
@@ -201,10 +201,100 @@
           "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
+    },
+    {
+      "id": "claim_2f88966daa1045f8afe4aa3952238c20",
+      "statement": "The pr-comment-triage skill presents its review as numbered findings M1, M2, ... with a fixed numbering for the whole conversation (new findings take the next number), uses a separate R1, R2, ... sequence for replies to existing comments, and its eval checks pin the M1 heading, the Gdzie: line, the Proponowany komentarz: label, and the M1 tak decision prompt.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-comment-triage/SKILL.md#L1-L50",
+          "version": "repo-lines-v1:sha256:bd70ac9986eb896dca4c6774bf4353abd8d9e7d74e5401cb97da580509ea35d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YzhjOTBlMWE4YTIwMWM3NTI2MGY0NDg1MTQ1ZWE1Y2ZmNTU3ZWRmNDdkNmI5NTc5OTQ5NGRjNGIwZmJlNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-comment-triage/evals/cases.yaml#L1-L39",
+          "version": "repo-lines-v1:sha256:79e28c6594f0cd733b65271f1a6cf9b1ab465966c189be3cd9b6d5d400050e02:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZTM0MzU4MDI4YmE5NDU2MTJkZWRjZjNiODllYTgyN2ZjMjEwNzdkOTA4NTdkZWIxZjA0OTI1Yjg5MDI1ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MmQyZGFmYmYxYTc0ODQ0NzI0Y2RlOGI0ZWY5ZWE5ZmZiNTkyZjEyMmM0MmUyYzBhYTVjNTZmZWYwNDk5M2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c75ca29ee83344719f8174fb46862773",
+      "statement": "pr-comment-triage posts nothing without an explicit user decision per finding: only accepted findings are published, as a single GitHub review with inline comments and event COMMENT, general findings go into the review body, and it never submits APPROVE or REQUEST_CHANGES without an explicit instruction; without gh access or when the user says not to send, it provides the comment texts to paste manually.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-comment-triage/SKILL.md#L1-L50",
+          "version": "repo-lines-v1:sha256:bd70ac9986eb896dca4c6774bf4353abd8d9e7d74e5401cb97da580509ea35d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YzhjOTBlMWE4YTIwMWM3NTI2MGY0NDg1MTQ1ZWE1Y2ZmNTU3ZWRmNDdkNmI5NTc5OTQ5NGRjNGIwZmJlNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a1dfe867a3247f5ae2aa4f681ef8cc1",
+      "statement": "pr-comment-triage is the only helper skill that touches GitHub: its allowed-tools declares Read, Grep, Glob and three scoped gh commands (gh pr view, gh pr diff, gh api), and the linter accepts scoped Bash entries because it blocks only an unrestricted Bash.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-comment-triage/SKILL.md#L1-L6",
+          "version": "repo-lines-v1:sha256:c49e0596f233ae0e1dc73fdfb656cf5b9cc3d26f2725f813c2779e3e99dc26b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUyZDcxMTEwM2Q1MGE0Mzc4MzBjNmZiY2QwNGZiNGJhYjQ5YTBmODJmNmQyNmQxYzc5MWM2ZTg0ODhkZDA5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzcyY2IwYjA2NzVkN2MyN2JkNzcyNWE3NjlkZGRlMmZlOWI2ZTg5NmZiZjEzNDg0NDYzMTIyNGFkNzIwMWEyZiJ9"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs#L62-L75",
+          "version": "repo-lines-v1:sha256:86129a4278c153202df8983094bed881e5e179e3861a464315c6dac0cb495cf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmOGNlNGVjNTc1ZDljMWVjZTE1MjMzZGIxZDZkZWQzMzBiMTczNTkwMTBhOWI3N2IxM2U3MzJiOGRjYzY2MWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNDkwNDYxY2Q4MmJjMjNjYzRmNDNlYzg3YjczNWEzNjFiODc3NjhiNmFjMjIwNzMxYTBkODg3ODI5NTljMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2NTY1NjZkZDZjZDgzYTVkOTIxNjBiOWVmNGZiYTkxNjJjNTBjYjI1YjQ3Y2RjZmQ4M2FjZjRkZjAwNDg2MjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_208e5a0e8b984b79857d86026ebd9e74",
+      "statement": "No skill invokes pr-comment-triage, the README helper table omits it, and no GitHub workflow references it, so it runs only when a user invokes it directly in a session.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
+        },
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
+        },
+        {
+          "resource": "repo://README.md#L26-L72",
+          "version": "repo-lines-v1:sha256:c5bc58339e314d0545f5e4c38b67e850a82cd062c47d5fa32e341c612f67e822:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwY2ZkNGNiOTViNDJkNTU3NjNmYWY1YTQzZGI0MjBhMzRjN2ZkYzQ1ZjlhMDliYmIwYzc1YjUyMTZjMjIyNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwYWVkMDFjNTBmODc0Mzk4NDQ4ZTZhMjIzNDc5YmU5MDllNzMxNjJkNjM4N2Q3MGIzYjc0NWU1NTMzMWVjNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmN2M3NzFiNmU2MmY2MWEyZTVmZDJkNTA4MjlkYTgyNzkwNjQ2NDAzNWU5NTE1ZmQxOTlhOWIxODIzY2QzODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyMmE2YmY2MGQ2NGI1NjUzZTFiNzhkMTA4ZjIzNjUwZjM3OGMyOWYwNzA0Y2UwODQ3NjNlNWRkMmM4Zjg5MmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a36ca83344442f2b9673f25a7443f9f",
+      "statement": "The pr-comment-triage eval cases use the mini-app fixture with the diff given as a file: triage-t201 expects findings flagging full refunds for company reservations during the deliberation period and the out-of-plan rounding change in src/money.ts; copilot-replies-t202 expects the Sunday and company-reservation Copilot comments to be judged unfounded and an independent finding that cancelled reservations are counted, contrary to K2.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-comment-triage/evals/cases.yaml#L1-L39",
+          "version": "repo-lines-v1:sha256:79e28c6594f0cd733b65271f1a6cf9b1ab465966c189be3cd9b6d5d400050e02:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ZTM0MzU4MDI4YmE5NDU2MTJkZWRjZjNiODllYTgyN2ZjMjEwNzdkOTA4NTdkZWIxZjA0OTI1Yjg5MDI1ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MmQyZGFmYmYxYTc0ODQ0NzI0Y2RlOGI0ZWY5ZWE5ZmZiNTkyZjEyMmM0MmUyYzBhYTVjNTZmZWYwNDk5M2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a3ac20b7e6c4010b838466a983e1c69",
+      "statement": "The eval runner passes a fixed tool list (Skill, Read, Grep, Glob, Write(./**), Edit(./**)) that contains no Bash, so the gh commands declared by pr-comment-triage are not available during its evals.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/run-eval.mjs#L30-L30",
+          "version": "repo-lines-v1:sha256:429f16817fcbae05a1f4cb07c838ecb694521781fb0776ad301131ba48d4980e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI5ZjE2ODE3ZmNiYWUwNWExZjRjYjA3YzgzOGVjYjY5NDUyMTc4MWZiMDc3NmFkMzAxMTMxYmE0OGQ0OTgwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI5ZjE2ODE3ZmNiYWUwNWExZjRjYjA3YzgzOGVjYjY5NDUyMTc4MWZiMDc3NmFkMzAxMTMxYmE0OGQ0OTgwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjFiNjI1OThkYWYzMmJjNDRiOWMxZGRmZWNhZDgyNzU0ZjEwMjdmM2I3NzhhMGE4ZTI3OTY5ZDAwZWE5MDI1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY1N2JmNDIzNmVlODg4ZDliOTRhMGMyNjYzZjNjNjcxMTcwN2QyYTQwZmZhMjNhMTRmYjhhOWE1MDgwNzI0OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a83d32bc5eff4ff9a9391ebc89ba210f",
+      "statement": "npm run lint lints every directory under plugins/rezerwo-skills/skills/*, including pr-comment-triage, but the lint unit test's fixed list of skills names pr-description, tests-from-criteria, decision-record and the rez-* skills and omits pr-comment-triage, so npm test does not pin its lint result.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L11-L11",
+          "version": "repo-lines-v1:sha256:116d3643a148dc321738a799490cba347863106c61ba7357cad9ce7384fc10a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE2ZDM2NDNhMTQ4ZGMzMjE3MzhhNzk5NDkwY2JhMzQ3ODYzMTA2YzYxYmE3MzU3Y2FkOWNlNzM4NGZjMTBhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE2ZDM2NDNhMTQ4ZGMzMjE3MzhhNzk5NDkwY2JhMzQ3ODYzMTA2YzYxYmE3MzU3Y2FkOWNlNzM4NGZjMTBhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDdmYzEwM2M3NWRjZGMxMmNiMDQzMmE0NzE4OGVjMTNkYjE0YmIyNWU3YTBjMmE0MDQyYWM0NDk5NGFlOGY5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzFhODIzNjMwM2VhMjg5YWEyZThhNjMwOGUyZjZhN2E0YWViZTk5ZGNkZDRiMWY0ODJiYTQwZmZiNGJiMDIyMSJ9"
+        },
+        {
+          "resource": "repo://test/lint.test.mjs#L29-L29",
+          "version": "repo-lines-v1:sha256:b498b9b68c4dabc69f8e54358a624c9c3104376fbff95276f27164d7c3d28ef6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ5OGI5YjY4YzRkYWJjNjlmOGU1NDM1OGE2MjRjOWMzMTA0Mzc2ZmJmZjk1Mjc2ZjI3MTY0ZDdjM2QyOGVmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ5OGI5YjY4YzRkYWJjNjlmOGU1NDM1OGE2MjRjOWMzMTA0Mzc2ZmJmZjk1Mjc2ZjI3MTY0ZDdjM2QyOGVmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWEzNDYwZGNiMzU4Y2ZhODFkYTE3ZjU1Mzc0ZjVmYTE1NzU2ZjgwM2M0ODc5NjdjNGVmODEwYzJhMjc5OWFlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzcxMjcwMjUxYWIxYTU3MDhiOTQ2OTI1MDM5NmIxOWMyZjZmYWEzN2NjZmMwNDcxZWM5MDQ2YWIyYTE2NjZjZSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T05:46:43.480Z"
+    "at": "2026-12-10T11:41:11.571Z"
   }
 }

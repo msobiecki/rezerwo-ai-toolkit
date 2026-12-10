@@ -1,30 +1,22 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:594b1ad03987933009596e3a2e5bda139ad80a98e6f2ce2ca9c4f4f137937ac1",
+  "pageVersion": "sha256:a2bfbd9e8f133e5bbe8ac62bdff632be0b13158e7c8cdac8cdde2da137755061",
   "claims": [
     {
       "id": "claim_e6061beb385249b8b26e53bc15e64f37",
-      "statement": "The repository is the rezerwo-skills workshop set: it contains eight skills under plugins/rezerwo-skills/skills/ (rez-delivery, rez-plan, rez-plan-review, rez-implement, rez-implementation-review, pr-description, tests-from-criteria, decision-record) plus CI scripts, prompts, schemas, plans, and the practice app in app/.",
+      "statement": "The repository is the rezerwo-skills workshop set: it contains nine skills under plugins/rezerwo-skills/skills/ (rez-delivery, rez-plan, rez-plan-review, rez-implement, rez-implementation-review, pr-description, tests-from-criteria, decision-record, pr-comment-triage), plus CI workflows and scripts, prompts, schemas, .plans hand-off files, and the practice app in app/.",
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:46084a42cf3fe1999be182215168a00e0fdbe9bedec8349207883b597683b139"
+          "version": "repo-file-v1:sha256:e4f7bc20a363388cfca9ac5cccef78080b99abfeac3f727cea26dc718eca0d05"
         },
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:8a1f7c5725191afc8921857b091918d2e2d1dba8255a84d04e8c32400bddc0a5"
-        },
-        {
-          "resource": "repo://plugins/rezerwo-skills/skills/decision-record/SKILL.md",
-          "version": "repo-file-v1:sha256:73fe8fa1692c169a959bb6b8e31a6e47fb9ba1708998b9d8eecd525819322819"
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-comment-triage/SKILL.md",
+          "version": "repo-file-v1:sha256:bd70ac9986eb896dca4c6774bf4353abd8d9e7d74e5401cb97da580509ea35d7"
         },
         {
           "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
           "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
-        },
-        {
-          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan/SKILL.md",
-          "version": "repo-file-v1:sha256:9dfbf40a1474a238608ba48683ebd643c77f421f4b30968ccdeab8532dacc408"
         }
       ]
     },
@@ -48,11 +40,11 @@
     },
     {
       "id": "claim_3534fa4138fe422c8f4fa60e4f9fce60",
-      "statement": "The skill-check workflow runs on pull_request_target for pull requests to main (opened, synchronize, reopened) and chains detect, lint, security, eval, and report, followed by gate. gate fails when detect, lint, or security did not succeed and passes without checks when no skill changed; eval and report results do not fail gate, and the workflow contains no fork-specific condition.",
+      "statement": "The skill-check workflow runs on pull_request_target for pull requests to main, workshop-a and workshop-b (opened, synchronize, reopened) and chains detect, lint, security, eval and report, followed by gate. gate fails when detect, lint, or security did not succeed, and passes without checks when detect finds no changed skill; eval and report results do not affect gate.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         }
       ]
     },
@@ -62,11 +54,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
         },
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         },
         {
           "resource": "repo://scripts/changed-skills.mjs",
@@ -76,15 +68,15 @@
     },
     {
       "id": "claim_637a80a954274b35a67610128bb6bed6",
-      "statement": "The app-check workflow runs only on pull requests to main that change app/** or .plans/**. Its detect job sets an app flag (any file under app/) and a plans flag (a top-level .plans/*.md file); the implementation review runs on the app flag and the plan review on the plans flag, both through agent-review.mjs with read-only tools. app-check does not build app/ itself: it waits for the app-build result and posts one report comment.",
+      "statement": "app-check runs on pull_request_target for pull requests to main, workshop-a and workshop-b that change app/** or .plans/** (opened, synchronize, reopened, labeled, unlabeled). Its detect job sets an app output when a file under app/ changed and a kinds list containing plan (top-level .plans/*.md changed) and impl (app/ changed); a review matrix then runs agent-review.mjs for each kind with both the claude and openai reviewers, and the Claude reviewer is limited to Read, Grep and Glob. app-check does not build app/: its report job polls for the app-build result and posts one report comment.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
         },
         {
           "resource": "repo://scripts/agent-review.mjs",
-          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+          "version": "repo-file-v1:sha256:8b9eb5cdc82779c17c0f7b1571020361c2323387bc403cf7893933a256402025"
         }
       ]
     },
@@ -128,11 +120,11 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:46084a42cf3fe1999be182215168a00e0fdbe9bedec8349207883b597683b139"
+          "version": "repo-file-v1:sha256:e4f7bc20a363388cfca9ac5cccef78080b99abfeac3f727cea26dc718eca0d05"
         },
         {
           "resource": "repo://scripts/agent-review.mjs",
-          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+          "version": "repo-file-v1:sha256:8b9eb5cdc82779c17c0f7b1571020361c2323387bc403cf7893933a256402025"
         },
         {
           "resource": "repo://scripts/security-review.mjs",
@@ -151,30 +143,12 @@
       ]
     },
     {
-      "id": "claim_89cc3b6a62b54b26ba808e3efa020d51",
-      "statement": "The rezerwo-skills plugin contains eight skills: rez-delivery, rez-plan, rez-plan-review, rez-implement, rez-implementation-review, pr-description, tests-from-criteria and decision-record.",
-      "evidence": [
-        {
-          "resource": "repo://.claude-plugin/marketplace.json",
-          "version": "repo-file-v1:sha256:d8514ec8659d18153524b829ce18a8b1dda03a5e2ebdfce234bab3ce9f9f4817"
-        },
-        {
-          "resource": "repo://plugins/rezerwo-skills/.claude-plugin/plugin.json",
-          "version": "repo-file-v1:sha256:9f776ab4aed2e5caf121f2f05fd63415f8835812d0c9e2790bd79c54ad88a6e5"
-        },
-        {
-          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
-          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
-        }
-      ]
-    },
-    {
       "id": "claim_8cd49864f04f4cd3a6390a749f021a38",
       "statement": "Ticket hand-off files live in .plans/ in English under fixed names: <TICKET>.md for the plan, <TICKET>-review.md for the plan review and <TICKET>-impl-review.md for the implementation review. app-check is triggered by changes under .plans/**, and its detect job flags top-level .plans/*.md files, which run the plan review; the implementation review is triggered by changes under app/.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
         },
         {
           "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
@@ -188,7 +162,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         }
       ]
     },
@@ -198,7 +172,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-build.yml",
-          "version": "repo-file-v1:sha256:45980e8620c9a187d50dc35f2912c5587c1e4d96a442c74a1c52dc1fda9cc5f3"
+          "version": "repo-file-v1:sha256:aeae02bc64ffbb524cd194b44338461cfa1a583ca5f38de04d0c48fd7985e7fe"
         }
       ]
     },
@@ -211,10 +185,54 @@
           "version": "repo-file-v1:sha256:0f0e1cbf658e38257641ad815ac23bf0a201d29117c4bc2bb941ce605496fc1d"
         }
       ]
+    },
+    {
+      "id": "claim_22c67af579594885a503a7408ba3d136",
+      "statement": "In skill-check, the detect and gate jobs are skipped only for pull requests whose head is the openwiki/update branch of this repository; fork pull requests are not skipped by that condition.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/skill-check.yml",
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc3186d050e240c99c93720dfe2b8e09",
+      "statement": "langfuse-pr-closed runs when a pull request to main, workshop-a or workshop-b is closed, executes the base-commit to-langfuse.mjs script with the pull request number, head ref and merged flag, and so adds a merged score to that pull request's Langfuse traces.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/langfuse-pr-closed.yml",
+          "version": "repo-file-v1:sha256:6a98f3bc36804f1f58e3aa5c05d7d4fc3836c8ed02d60ecbd4d1cce16be3d37c"
+        }
+      ]
+    },
+    {
+      "id": "claim_134c457e355747b78dcd6490986c4814",
+      "statement": "The app/ practice application is documented separately: app/AGENTS.md holds the rules for changing its code, and its own generated wiki in app/openwiki/ is separate from the repository wiki.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:83e7f4b0a8fd17c70d1d2a0d2c8e5c0142a1823ec6b93b5fac3edd7d43c5492d"
+        },
+        {
+          "resource": "repo://app/AGENTS.md",
+          "version": "repo-file-v1:sha256:3ad9a08bd04fe35e8deaef6797b1ed6a08b9c9ff09d9006d363dc0c21e1734f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_f03ee18667634edfa5d7e6ed618a3713",
+      "statement": "app/setup.sh all restores and builds the .NET API, validates configuration, initializes the local dev.db and prod.db databases and installs web dependencies, and it copies app/.env.example to app/.env when app/.env is missing.",
+      "evidence": [
+        {
+          "resource": "repo://app/setup.sh",
+          "version": "repo-file-v1:sha256:885e8136f240399c309cbbc788c26ed6300dd80cb6cbc2842696fd68e1728356"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T05:46:43.480Z"
+    "at": "2026-12-10T11:41:11.571Z"
   }
 }

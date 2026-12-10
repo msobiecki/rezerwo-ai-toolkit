@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b39aedf489d6b471cb9a1c8cf2d8f1f94f1ea1eae538305992b8173d4940ecd3",
+  "pageVersion": "sha256:2ee8657ff074def7be2affddd2e979c35072f05238c971c3fc95dec2fa80e65c",
   "claims": [
     {
       "id": "claim_083efa44e33643afbda218601dbd9a42",
@@ -60,7 +60,7 @@
     },
     {
       "id": "claim_b86715e68c024025bbcb9d2c23e5d412",
-      "statement": "The openwiki workflow serializes generation runs per ref with the concurrency group openwiki-generate-<ref> and serializes publication runs with the group openwiki-pages, both with cancel-in-progress set to false, so a newer run waits in the queue instead of cancelling a running job.",
+      "statement": "The openwiki workflow runs generation with the concurrency group openwiki-generate-<ref> and publication with the group openwiki-pages, both with cancel-in-progress set to false, so a running job is never cancelled; a waiting generation run that is replaced by a newer one loses no changes, because the newer run checks out the current main.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki.yml#L166-L168",
@@ -215,7 +215,7 @@
       "statement": "The app-check, skill-check, and langfuse-pr-closed workflows skip their jobs for same-repository pull requests whose head branch is openwiki/update, so the generated documentation pull request runs no skill or application checks.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/app-check.yml#L30-L30",
+          "resource": "repo://.github/workflows/app-check.yml#L35-L35",
           "version": "repo-lines-v1:sha256:bddd2d44df9f9e39bb8cef7eb6f19f07ea0c7753674c0db3afa822de8d39925b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRkZDJkNDRkZjlmOWUzOWJiOGNlZjdlYjZmMTlmMDdlYTBjNzc1MzY3NGMwZGIzYWZhODIyZGU4ZDM5OTI1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRkZDJkNDRkZjlmOWUzOWJiOGNlZjdlYjZmMTlmMDdlYTBjNzc1MzY3NGMwZGIzYWZhODIyZGU4ZDM5OTI1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5OWE2YmVhNzMzNjBkMGYzNjJjOGY2ZGEzNmQzMTdkMDgyYjk1NjE3MWI3ZTBjOTU5OTBlODFiNzQ0OThmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFkMTZhY2ZkMDU3NjBhNzIwNzMxZWRjNDI0MDY2ZGFjMWJjZjlmMDQ5Mzg2NDM3Mzk1YjY0ZGFhM2ViYjg2MCJ9"
         },
         {
@@ -259,10 +259,44 @@
           "version": "repo-lines-v1:sha256:b6bc0829566291b0d42e35c364f085640b534b125537dbf9f82f1517b9d698a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EyYzg4ZmU0OTNjNTdhNzJlNzUyODlkZWM1OTUxNzMwZDU4MzQzM2MzOTc3OTIwNDJmZDMxMGM1MGE5MTkzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQxYWRlZjYzZmE5ODA0ZDBhYjZjZTVkMWE4N2M2Nzk5ZTQ0NTYyMGM3ZWNjM2FmMTk5MTZjNmJlYWZlZWY1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNlNzhlNTkxYTc3NTAwMjA1ODZjODA4ODc3OTMzYjNhMjljNTJlYWUzOGJkODg4ODkzZWFiNmU1YmIxNjdhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGU0MzJiNWU1ODE5NzIyNTFmMDA2NzUyM2MyMjQ2YTJlZDllM2Q1NDM3ODJiN2Q2NGQ5ZWI3M2JmOTQ3MzVlYyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_50bc1c5ecf2543ee951528cc38b4058e",
+      "statement": "Generation of the documentation pull request needs the repository's Actions settings to allow the built-in GITHUB_TOKEN to create pull requests, because the generate job requests pull-requests: write and calls the pulls API to open or update the openwiki/update pull request; without that permission the proposal step fails after the branch push.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L141-L152",
+          "version": "repo-lines-v1:sha256:35e5ea9f0234372b1f9a361524316fedb187f9e429b7419b34536cb839618690:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYzRkNmNjYzlhZjcxODkwYTlmMzM3ODYyZGU2OTc5ZWYyZTY3NGNhNTVmZjQ5MTkyNDYyYTY5OTgyYTBjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2M2E5YmQ1NGMzNmRmMjE5MWJmOGI0MGMzMWFkMDgyM2Y0NGQzN2RmM2RlOGVhYWE0ZmRhZmI2MDQ5ZjZhNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNTIyYmNmNGVkNzQ2ZDhjZTQ5YWUxMzI5N2E4ODBmMTRiZmRlNWYzM2NiZWEzYmRjNTFiYjc5NDIzYjQwOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5NGQzZTY2ODZmZjBiZTZiN2ZjMzQwNDZkMWNkYjFhNmQ4MGNhODlmODE1NWFmODFlZjY2NzZlNzM1MmFmZWMifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L69-L71",
+          "version": "repo-lines-v1:sha256:b6bc0829566291b0d42e35c364f085640b534b125537dbf9f82f1517b9d698a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EyYzg4ZmU0OTNjNTdhNzJlNzUyODlkZWM1OTUxNzMwZDU4MzQzM2MzOTc3OTIwNDJmZDMxMGM1MGE5MTkzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQxYWRlZjYzZmE5ODA0ZDBhYjZjZTVkMWE4N2M2Nzk5ZTQ0NTYyMGM3ZWNjM2FmMTk5MTZjNmJlYWZlZWY1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNlNzhlNTkxYTc3NTAwMjA1ODZjODA4ODc3OTMzYjNhMjljNTJlYWUzOGJkODg4ODkzZWFiNmU1YmIxNjdhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGU0MzJiNWU1ODE5NzIyNTFmMDA2NzUyM2MyMjQ2YTJlZDllM2Q1NDM3ODJiN2Q2NGQ5ZWI3M2JmOTQ3MzVlYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_136238d05e2f4dae9aec34617068081c",
+      "statement": "The proposal step force-pushes openwiki/update on every run that has content changes, so that branch holds a single generated commit on top of main and any manual edits made on it are overwritten by the next run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki.yml#L141-L152",
+          "version": "repo-lines-v1:sha256:35e5ea9f0234372b1f9a361524316fedb187f9e429b7419b34536cb839618690:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYzRkNmNjYzlhZjcxODkwYTlmMzM3ODYyZGU2OTc5ZWYyZTY3NGNhNTVmZjQ5MTkyNDYyYTY5OTgyYTBjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2M2E5YmQ1NGMzNmRmMjE5MWJmOGI0MGMzMWFkMDgyM2Y0NGQzN2RmM2RlOGVhYWE0ZmRhZmI2MDQ5ZjZhNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNTIyYmNmNGVkNzQ2ZDhjZTQ5YWUxMzI5N2E4ODBmMTRiZmRlNWYzM2NiZWEzYmRjNTFiYjc5NDIzYjQwOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5NGQzZTY2ODZmZjBiZTZiN2ZjMzQwNDZkMWNkYjFhNmQ4MGNhODlmODE1NWFmODFlZjY2NzZlNzM1MmFmZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c877342609f4031be1273c11fd34c4a",
+      "statement": "An OpenWiki update skips its model invocation only when the last-update record has a gitHead, has status complete rather than interrupted, the language is unchanged, and the working tree has no meaningful changes outside openwiki/ and ignored paths; an interrupted record always forces real work.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/openwiki/node_modules/openwiki/dist/agent/utils.js#L41-L80",
+          "version": "repo-lines-v1:sha256:851775159cc69281cb488a0ab297dca6d70346011d721e122428460fd51876cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMmE5NmFkODU4MzdhZjFlNGJjZGNiZmMwMWFjYjE2MDJhYTU1MWQ2NjVjOGMzMzE5ZDkxOGMzMjIyNmM3NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiOWIzNzZjNzU5ZWI4N2E5Y2E2NTAzYTIwNTM1YjQxNDFkOGZiODJhZmNjMzM5NWRiNGFiZWFlNDA2OWQyM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1YzdkMjYwNDVlOWRiZDZiMGE4OWU5ODdmYjlkZDdjODVkOGEwYTIzNDRlMzkyZTJmNjM1Y2JmNjBlNzJlOGEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T05:46:43.480Z"
+    "at": "2026-12-10T11:41:11.571Z"
   }
 }

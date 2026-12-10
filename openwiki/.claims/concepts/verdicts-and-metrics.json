@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b16b3838f1b3c176b5917452a60cc7d004271c89ac2639331acd58a8e40394cc",
+  "pageVersion": "sha256:da9e1124e535ba2e6661d217f6565b54d124b864a6bc56d2411e93be7eba9438",
   "claims": [
     {
       "id": "claim_f4a3aad1dcc54fa4914e0fb053114cbc",
@@ -52,7 +52,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         }
       ]
     },
@@ -62,11 +62,11 @@
       "evidence": [
         {
           "resource": "repo://schemas/review-verdict.json",
-          "version": "repo-file-v1:sha256:19959dbdcb199487c9f0dfdf28656bd9a91ea196f4a4ad6f41b4d57c9307217f"
+          "version": "repo-file-v1:sha256:093327997c645635b74d310a8a6ae4fe72a92c56bf4b63ecd6869d66d584cd09"
         },
         {
           "resource": "repo://scripts/agent-review.mjs",
-          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+          "version": "repo-file-v1:sha256:8b9eb5cdc82779c17c0f7b1571020361c2323387bc403cf7893933a256402025"
         }
       ]
     },
@@ -84,7 +84,7 @@
         },
         {
           "resource": "repo://schemas/review-verdict.json",
-          "version": "repo-file-v1:sha256:19959dbdcb199487c9f0dfdf28656bd9a91ea196f4a4ad6f41b4d57c9307217f"
+          "version": "repo-file-v1:sha256:093327997c645635b74d310a8a6ae4fe72a92c56bf4b63ecd6869d66d584cd09"
         }
       ]
     },
@@ -94,11 +94,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
         },
         {
           "resource": "repo://scripts/app-report.mjs",
-          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+          "version": "repo-file-v1:sha256:6e8229e48298575c58ae86767d0736061b4120ea0958a71e23a17d7cc40458ca"
         }
       ]
     },
@@ -146,11 +146,11 @@
       "evidence": [
         {
           "resource": "repo://schemas/metrics.json",
-          "version": "repo-file-v1:sha256:ccf0c2e808a50535d5045710d0bd5a67ce6de2276a9b0106d7a190e872608ad0"
+          "version": "repo-file-v1:sha256:fb119c72fcb8468b4a62f4cde69d145797c48d84522fb817f2c12b50df6774d5"
         },
         {
           "resource": "repo://scripts/app-report.mjs",
-          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+          "version": "repo-file-v1:sha256:6e8229e48298575c58ae86767d0736061b4120ea0958a71e23a17d7cc40458ca"
         },
         {
           "resource": "repo://scripts/report.mjs",
@@ -160,11 +160,15 @@
     },
     {
       "id": "claim_16e38c277a9c4f10ba7a00a9089d411b",
-      "statement": "totals.costUsd is the rounded sum of skill security and eval costs in skill-check and of review costs in app-check, while modelCalls is an estimate: skill-check counts one call per security run, two per non-skipped eval case, and one more per recorded judge cost; app-check counts one per review.",
+      "statement": "totals.costUsd is the rounded sum of skill security and eval costs in skill-check and of the reported review costs in app-check (Copilot reviews report null costUsd and add nothing); modelCalls is an estimate: skill-check counts one call per security run, two per non-skipped eval case, and one more per recorded judge cost, while app-check counts reviews whose run recorded at least one model turn.",
       "evidence": [
         {
           "resource": "repo://scripts/app-report.mjs",
-          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+          "version": "repo-file-v1:sha256:6e8229e48298575c58ae86767d0736061b4120ea0958a71e23a17d7cc40458ca"
+        },
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs",
+          "version": "repo-file-v1:sha256:f52617d8f9d6ba6153989ebe420373a40a04729f72fab73dd1c599cbac49f57d"
         },
         {
           "resource": "repo://scripts/report.mjs",
@@ -178,7 +182,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/app-report.mjs",
-          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+          "version": "repo-file-v1:sha256:6e8229e48298575c58ae86767d0736061b4120ea0958a71e23a17d7cc40458ca"
         }
       ]
     },
@@ -198,7 +202,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/to-langfuse.mjs",
-          "version": "repo-file-v1:sha256:3015042ee66106334b4c5bb4f016aa1a499ad80a01a7a88adf59fb3a0e8448e5"
+          "version": "repo-file-v1:sha256:576092fd449b322c26dfc3ed534137ab37c6f7ec374008d1d4f70cd34127a760"
         }
       ]
     },
@@ -208,11 +212,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/langfuse-pr-closed.yml",
-          "version": "repo-file-v1:sha256:9b5b8592b37c1d2c5851bcae377379e585ae325e3be089c0c63b37b269517f47"
+          "version": "repo-file-v1:sha256:6a98f3bc36804f1f58e3aa5c05d7d4fc3836c8ed02d60ecbd4d1cce16be3d37c"
         },
         {
           "resource": "repo://scripts/to-langfuse.mjs",
-          "version": "repo-file-v1:sha256:3015042ee66106334b4c5bb4f016aa1a499ad80a01a7a88adf59fb3a0e8448e5"
+          "version": "repo-file-v1:sha256:576092fd449b322c26dfc3ed534137ab37c6f7ec374008d1d4f70cd34127a760"
         }
       ]
     },
@@ -222,7 +226,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/to-langfuse.mjs",
-          "version": "repo-file-v1:sha256:3015042ee66106334b4c5bb4f016aa1a499ad80a01a7a88adf59fb3a0e8448e5"
+          "version": "repo-file-v1:sha256:576092fd449b322c26dfc3ed534137ab37c6f7ec374008d1d4f70cd34127a760"
         }
       ]
     },
@@ -232,17 +236,17 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         }
       ]
     },
     {
       "id": "claim_e748ede2be0041339d5ef44b2003b579",
-      "statement": "The skill-check eval job has no label condition: it runs for PRs with changed skills once detect succeeded, and its model step (run-eval.mjs) runs only when the security job succeeded. report.mjs sets evalRequested from a hardcoded EVAL_REQUESTED value of true in the workflow.",
+      "statement": "The skill-check eval job has no label condition: it runs for PRs with changed skills once detect succeeded, and its model step (run-eval.mjs) runs only when the security job succeeded. The report step sets EVAL_REQUESTED to true, so run.evalRequested is always true in CI.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         },
         {
           "resource": "repo://scripts/report.mjs",
@@ -252,11 +256,11 @@
     },
     {
       "id": "claim_ad472e4a8c414b59bb2c600f0daa9b4a",
-      "statement": "Before the eval model step, scripts/eval-preflight.mjs validates each changed skill without calling a model and writes its rejection reasons as a JSON array; report.mjs then shows those reasons in place of the eval section.",
+      "statement": "Before the eval model step, scripts/eval-preflight.mjs validates each changed skill without calling a model; on rejection it writes the reasons as a JSON array to the eval-errors file and exits 1, which fails the eval job, and report.mjs shows those reasons in place of the eval section.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
         },
         {
           "resource": "repo://scripts/eval-preflight.mjs",
@@ -284,39 +288,39 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
         },
         {
           "resource": "repo://schemas/metrics.json",
-          "version": "repo-file-v1:sha256:ccf0c2e808a50535d5045710d0bd5a67ce6de2276a9b0106d7a190e872608ad0"
+          "version": "repo-file-v1:sha256:fb119c72fcb8468b4a62f4cde69d145797c48d84522fb817f2c12b50df6774d5"
         },
         {
           "resource": "repo://scripts/app-report.mjs",
-          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+          "version": "repo-file-v1:sha256:6e8229e48298575c58ae86767d0736061b4120ea0958a71e23a17d7cc40458ca"
         }
       ]
     },
     {
       "id": "claim_5af5b20b9248445cad5f8408886575d7",
-      "statement": "app-report.mjs reads the optional --plan and --impl review artifacts only when their files exist; a missing artifact contributes no reviews, and reviews from both artifacts are merged so that totals.modelCalls equals the number of reviews.",
+      "statement": "app-report.mjs reads reviews from the directory passed with --reviews, one file per kind and reviewer (plan-claude, plan-openai, impl-claude, impl-openai); a missing file contributes no reviews, and a plan file can hold several results. totals.modelCalls counts only reviews whose run recorded a model turn.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/app-check.yml",
-          "version": "repo-file-v1:sha256:547b56e7b05b17b01ac0bc357d8a94be3cd65c6690cb622c2627c5da592cfaec"
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
         },
         {
           "resource": "repo://scripts/app-report.mjs",
-          "version": "repo-file-v1:sha256:39e925983bc16b9e3845ee38cebc3a28dc073a38a65ead6b1a9fe82a7abafc3c"
+          "version": "repo-file-v1:sha256:6e8229e48298575c58ae86767d0736061b4120ea0958a71e23a17d7cc40458ca"
         }
       ]
     },
     {
       "id": "claim_58db7497bfc8487cb3e3e85ac54956f2",
-      "statement": "to-langfuse.mjs writes one generation observation per skill security run, per eval variant of each non-skipped case, per recorded judge cost, and per review, while skipped_budget cases produce no generations.",
+      "statement": "to-langfuse.mjs writes one generation observation per skill security run, per eval variant of each non-skipped case, per recorded judge cost, and per review that recorded a model turn and did not skip; skipped_budget cases produce no generations.",
       "evidence": [
         {
           "resource": "repo://scripts/to-langfuse.mjs",
-          "version": "repo-file-v1:sha256:3015042ee66106334b4c5bb4f016aa1a499ad80a01a7a88adf59fb3a0e8448e5"
+          "version": "repo-file-v1:sha256:576092fd449b322c26dfc3ed534137ab37c6f7ec374008d1d4f70cd34127a760"
         }
       ]
     },
@@ -326,13 +330,83 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/skill-check.yml",
-          "version": "repo-file-v1:sha256:3deb214cd5f38c0138eb4939607c19dc63b43c810e0fb5dfb241f204c40ed572"
+          "version": "repo-file-v1:sha256:17c5a87cd6eee5b9539c7c5ad153dc57fdb83d70c8d8acbba92a4d21d3dc7242"
+        }
+      ]
+    },
+    {
+      "id": "claim_69bdd26b83a5410c895401226667aceb",
+      "statement": "parseCopilotVerdict scans every balanced top-level JSON object in the Copilot CLI output (skipping braces inside strings), treats raw line breaks inside JSON strings as spaces, tries candidates from last to first, and normalizes verdict and severity by trimming and lowercasing; a candidate with an out-of-enum verdict or severity, a non-string issue, or a missing summary or findings array is rejected, and findings beyond 15 are dropped.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs",
+          "version": "repo-file-v1:sha256:f52617d8f9d6ba6153989ebe420373a40a04729f72fab73dd1c599cbac49f57d"
+        },
+        {
+          "resource": "repo://test/ci-scripts.test.mjs",
+          "version": "repo-file-v1:sha256:c7555c6d84b4fc6c3e3fd5c3809aeecc301d5d20e56061ab4fcbba7c1df4681c"
+        }
+      ]
+    },
+    {
+      "id": "claim_7200e109024f481595ad82659797737f",
+      "statement": "agent-review.mjs records an OpenAI review as skipped, with no findings, no cost and no model turns, when COPILOT_GITHUB_TOKEN is empty, and app-report.mjs still shows the Claude result for the same artifact.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs",
+          "version": "repo-file-v1:sha256:8b9eb5cdc82779c17c0f7b1571020361c2323387bc403cf7893933a256402025"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:6e8229e48298575c58ae86767d0736061b4120ea0958a71e23a17d7cc40458ca"
+        },
+        {
+          "resource": "repo://test/ci-scripts.test.mjs",
+          "version": "repo-file-v1:sha256:c7555c6d84b4fc6c3e3fd5c3809aeecc301d5d20e56061ab4fcbba7c1df4681c"
+        }
+      ]
+    },
+    {
+      "id": "claim_852fa5cd7520412aa13ffca96484ce7a",
+      "statement": "For Copilot reviews runCopilot returns costUsd null and records premium requests and AI credits from the CLI usage file; app-report.mjs totals only numeric costUsd values, so Copilot spend appears in the comment but not in totals.costUsd.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:6e8229e48298575c58ae86767d0736061b4120ea0958a71e23a17d7cc40458ca"
+        },
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs",
+          "version": "repo-file-v1:sha256:f52617d8f9d6ba6153989ebe420373a40a04729f72fab73dd1c599cbac49f57d"
+        }
+      ]
+    },
+    {
+      "id": "claim_aac835e0a1554dfb9ab59d481c2ea2ba",
+      "statement": "The app-check Read build result step runs only when app/ changed; otherwise the report records build result skipped. When it runs, it polls the app-build run for the head SHA and accepts the first conclusion among success, failure, cancelled, skipped, timed_out, action_required, neutral and stale.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
+        },
+        {
+          "resource": "repo://scripts/app-report.mjs",
+          "version": "repo-file-v1:sha256:6e8229e48298575c58ae86767d0736061b4120ea0958a71e23a17d7cc40458ca"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3e03cf7cf084915b3677ec7c780eeba",
+      "statement": "The metrics.json reviews entries require kind and verdict; kind is plan-review or impl-review, reviewer is claude or openai, and verdict is approve, changes, reject, error or skipped.",
+      "evidence": [
+        {
+          "resource": "repo://schemas/metrics.json",
+          "version": "repo-file-v1:sha256:fb119c72fcb8468b4a62f4cde69d145797c48d84522fb817f2c12b50df6774d5"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T05:46:43.480Z"
+    "at": "2026-12-10T11:41:11.571Z"
   }
 }

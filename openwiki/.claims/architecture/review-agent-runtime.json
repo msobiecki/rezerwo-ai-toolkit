@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7846ab305899253766b03e039780e070097b9727f6837d80796d10de11d5db43",
+  "claims": [
+    {
+      "id": "claim_dd15bdce7a044afc90168c0fad40134b",
+      "statement": "The app-check review job runs agent-review.mjs once per matrix pair of kind (plan or impl, chosen by the detect job from changed paths) and reviewer (claude or openai). The base-SHA checkout (trusted/) supplies the script, skills, prompt and schema, while the head-SHA checkout (pr/) is the reviewed code, and the JSON result is uploaded as an artifact.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a4c6d3c3cb44190b2e9a427b72c651c",
+      "statement": "The review skill body and prompts/agent-review-ci.md are read from the script's own checkout (the base commit), never from the PR; the instructions are the skill body with frontmatter removed followed by the CI prompt.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L137-L139",
+          "version": "repo-lines-v1:sha256:a0b63b5b62748e811f668d8681c31d6fc958b710a1558f479a5a32c165ca314a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE4OGQxOTdlNjBiMzgxZjhjZWIxN2I2OTBlZDE2YmRlZDVjYmI2MzVlZGNkYThlN2Q1YjcwMjliNWJiNTE4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE0YzE2ZGEyYjFhY2M5ZTVmMDAzZDY2NGQ4M2EyZmUyNGY1MDBiZjEyMTM4YzgwNzJkYjg3MGNmZGYxY2E2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTIwNDBlMDk1YTk0ZTJhZGE3NGU0MjFmMzcxODc1MWE5MWE4MTBiZmQ2NmY0OGY0ZTkzOWM3Yjc0ODBlYjY3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGFiMDdkODU0OWM1NzlhMTIwZWQwODUzZmJlODA0NTcxMjJkYTUzY2ZhYmU1YjNmMTJkYTY2MDc5NGU5YjQzNyJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L77-L81",
+          "version": "repo-lines-v1:sha256:8fb4ca8f435e8d8b6ec2914c7ac65ff09330d95e353c6ac68a25f157e1679396:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgzMjI5MzcyZTIyYzZiNzlhNWY5MmZhMGM1ZGYyMTIwMjcyMTgxYzU5ODAyYjQxYTE5ZWQ5ZmQxM2Y3ZjdiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTlmMWJmY2JkZTIzN2ExMjE0MTIwNTI0NGE5Y2E0MDMzYjg4ZWRjMDA1OWY2ZDVjMDMzZTQxNzEyZGFhMTIxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2U2MWJkZjE4MGNhYmFhNTc0NjJkYTkyNTY3MzE0MDU0NWY0YzUzYWI1Y2I0Mjc5OGY5NzdmNTZhNzJiYzBlNyJ9"
+        },
+        {
+          "resource": "repo://scripts/lib/skill.mjs#L1-L12",
+          "version": "repo-lines-v1:sha256:e4efad72834b4d3ee02af6e1dfec860e8041b8c16870dd89393b4bd1c2ea388f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMWViZGVkNTdkYjU5ZmZkNTNkYTY1NzA2ZTUwMmVjOTJlMmU2ZTJmN2MxYjRhNzQ0Y2QwYWIzMWM2NzdjZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczODEyMTJmNmNmYjRiNWE1YmMzNzcwMDYwMmY3NTE1NmFmNWE2OTFmMzZhYzRiNmVmMzY0YTczYTk1M2Q0NDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmYmFmYzc4MThmZTkxMzZjZjk3NDBkYjAwMGQ5OTgwOGI4Yjg4NjVkOTFhMDAwMmI5ZDQ5MmMwN2VhZTdkYWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_55aab1159a484b98b433d8df72b5ea67",
+      "statement": "In plan mode the script reviews each changed .plans/<ID>.md whose name matches the ticket-shaped pattern, de-duplicates the IDs, and skips plans that the PR deleted; README and -review.md files are not matched.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L142-L152",
+          "version": "repo-lines-v1:sha256:44f53cc30adab15d08c57eee5b028d8454544f7adc822374fb5adf7242acafbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYWVlZjZhYzQyNmUyNzk1Yjg0MjgwZmNjNDY5OTkxYWMwNzQ1NTA2NDUwYzk2YTAxNTY2NDY3NmY4OGY2MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3ZDVlNGY4NmE2NzRkNjU2MzVhNWMxMmJkNjgxNGE0ZDU2NTU2ZmYyYTU1MzJlOTg5NTVmYjc0YjFkZWU2ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjMDkwODkxMTFlOTMxZTgxMjE5MzM0NTA4ZDNjN2MxYTlmMjRjZWUyOThkYWI5Nzg3ZTM1NjE0ZTNjYjY5YWUifQ"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L27-L27",
+          "version": "repo-lines-v1:sha256:e83b933b1c374043bcb50de9cd1d8f4bec7119b6cb54992e4a2f84e87df669e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgzYjkzM2IxYzM3NDA0M2JjYjUwZGU5Y2QxZDhmNGJlYzcxMTliNmNiNTQ5OTJlNGEyZjg0ZTg3ZGY2NjllMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgzYjkzM2IxYzM3NDA0M2JjYjUwZGU5Y2QxZDhmNGJlYzcxMTliNmNiNTQ5OTJlNGEyZjg0ZTg3ZGY2NjllMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWQxYjFlNTdlMjBiNTRkZTZiZGRkMzIxMDQ0MzE2ZjFkZjI1ZmM5MWU3ZTgxMjQ5NDJhMDNmMjhjNzg3MzBiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQzZGUxMGEyMjRiNGYwY2M0MGVmZmI5NWI4ODMyZTMxNDE4NDYzZmM5MTEwMDdiODA1OTU0ZDQ0ZmQ5OTA4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c73acd48b70411687e3f4769060e4dc",
+      "statement": "In impl mode the script produces exactly one review of the whole base...head diff with target diff; the script itself does not check whether app/ changed, that decision is made by the workflow detect job.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L153-L170",
+          "version": "repo-lines-v1:sha256:628a4be438e2c31e375ca2d3f7bd8bfc3735708d6fed8674682699985332e678:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMDYzZDk2YzM0YWI3ODRhYTQzMmI3NzgyYTk4YzU5N2MwOTg3YzY2NzNmNmUyZWEwYmFkMWRlNjNiYmIwNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNjE5MjAwOGNhYTU3MjJiMGI1NzM4Mjc2NWNjMDNkZmQxYzQyMTViYWUyMDc4OTU0YjA1OGIzNjQ2ZjcyM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxNWY3YjMyZDE5ZDkzZTY4OWI2MmFmOWVkMmI3ZDZiZjI1OTE3YmM0Yjc4YjM1NjNiNGIyYTQ0ZjM5NzhhZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_32091d895f414ccc93be712417afcd27",
+      "statement": "The impl diff is generated with attribute and textconv handling disabled (core.attributesFile=/dev/null, --text, --no-ext-diff, --no-textconv), excludes **/.env and **/.env.* paths, is cut at MAX_DIFF_CHARS = 150000 characters with a truncation marker, and the prompt tells the reviewer to review only the visible part.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L155-L166",
+          "version": "repo-lines-v1:sha256:6d03b6f7d82fa167379d793b429511b9495263c3270005589400f37464bcfdd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZmNhMTY3MmU4OTY4ZTNlYWNhZWM0N2Q3Y2IzNTQxNjM5NzI0YzM0ODBiMDljY2I0NzhkODcwZDVhNjkyNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYTMwMjc0YzgxYTMzMWZhMGRhNzFmMjQ5YWQzZTIxMDFlYWU1YmE2OTZjZDg1MmEwMjI4NjlkYzllMzYzMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhMjNlOTJiZmE1YzA2NzkzNDg5MjA5ZTBhNDEyYWIwN2U2MGVlZjVmZDYwMTgyYTJiOTYyNzg1YzRhZmNjZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4YjBjODYzODA4NTE3NjU0ODk5NjU4NzIyYWE0ODE4ZGY1ODQ5ZTQwMThjMmY5ZGNkNmQ5MDM5ODNlMTAyNDIifQ"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L23-L23",
+          "version": "repo-lines-v1:sha256:ea144463d474dc4ffb2cc16559b007d2d92d3836a7a0e73f380b064720922aa9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWExNDQ0NjNkNDc0ZGM0ZmZiMmNjMTY1NTliMDA3ZDJkOTJkMzgzNmE3YTBlNzNmMzgwYjA2NDcyMDkyMmFhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWExNDQ0NjNkNDc0ZGM0ZmZiMmNjMTY1NTliMDA3ZDJkOTJkMzgzNmE3YTBlNzNmMzgwYjA2NDcyMDkyMmFhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI4NmIxNGNmM2NjNDlmMDllMmZlYTNmM2JmZjVhZWQyZmRkNzU0NGU1NGZhNGRiZTU4MmM1N2E5YmRhNTJiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWQxYjFlNTdlMjBiNTRkZTZiZGRkMzIxMDQ0MzE2ZjFkZjI1ZmM5MWU3ZTgxMjQ5NDJhMDNmMjhjNzg3MzBiNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c01937fc7c3547659a6ee0197777d65c",
+      "statement": "For impl reviews the ticket ID is taken from the first changed plan, otherwise from the head branch name, otherwise from the PR title, matched by a ticket pattern covering forms like REZ-101 and Z01, and uppercased; the plan path is then checked as .plans/<ID>.md using that uppercased ID, so a plan saved under a lowercase filename is not found.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L154-L154",
+          "version": "repo-lines-v1:sha256:01ff476c8c96532a6e956a81c94b4b8b1d6f7fa81c5053d97185ad6c72a06198:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFmZjQ3NmM4Yzk2NTMyYTZlOTU2YTgxYzk0YjRiOGIxZDZmN2ZhODFjNTA1M2Q5NzE4NWFkNmM3MmEwNjE5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFmZjQ3NmM4Yzk2NTMyYTZlOTU2YTgxYzk0YjRiOGIxZDZmN2ZhODFjNTA1M2Q5NzE4NWFkNmM3MmEwNjE5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDk0YTc3ZjdhOTQyOTM2NDRkZjZmZjFhOTZiZWEyMWNmMmE0OTkyNDQ0ZDk2MzczNGU5ZDFjYmNlOTVmNmU1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWUyNTdmOWExODk4NjgzZWFkMjhiY2I5ZGQzMDBlNzViZTk4YjNlNmQ0ZjI3ZjVhODIwYzMyNGU2ZjI5NTZjZCJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L166-L166",
+          "version": "repo-lines-v1:sha256:1da30274c81a331fa0da71f249ad3e2101eae5ba696cd852a022869dc9e3630b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRhMzAyNzRjODFhMzMxZmEwZGE3MWYyNDlhZDNlMjEwMWVhZTViYTY5NmNkODUyYTAyMjg2OWRjOWUzNjMwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRhMzAyNzRjODFhMzMxZmEwZGE3MWYyNDlhZDNlMjEwMWVhZTViYTY5NmNkODUyYTAyMjg2OWRjOWUzNjMwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI5YTQ0MmJkYjczZjRiYjNiNjcyZmQ4ZDdjZjRjYzkwOTg4MDFmYjZmMWViMzJkZTE5Mjg4NDdlNDYxZjdhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzhiMGM4NjM4MDg1MTc2NTQ4OTk2NTg3MjJhYTQ4MThkZjU4NDllNDAxOGMyZjlkY2Q2ZDkwMzk4M2UxMDI0MiJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L25-L25",
+          "version": "repo-lines-v1:sha256:b39d909e8a6a7093ced7a06f953eb64c28656decdc20b142403d4b4fb46b6b23:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM5ZDkwOWU4YTZhNzA5M2NlZDdhMDZmOTUzZWI2NGMyODY1NmRlY2RjMjBiMTQyNDAzZDRiNGZiNDZiNmIyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM5ZDkwOWU4YTZhNzA5M2NlZDdhMDZmOTUzZWI2NGMyODY1NmRlY2RjMjBiMTQyNDAzZDRiNGZiNDZiNmIyMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFhOWVkZjczMzBkMjYwZjc5YzAzY2RkMWQ2MGJkZjUyOTYxZGVlMTFmNmI4YWU5YjljNDZjYTExNWIwYjBhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTgzM2YxMzg5MWQ3ZWQ4ZmM0NjdmNTRlNjM4ZGQwMzA1MTgzNGFlM2YyMmMxNzgyNmJjYzIwZTc1YzMzMzQwYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8613f6950b87437e9415afac4e82d14b",
+      "statement": "The ticket file is located by findTicket, a depth-first walk of the reviewer workspace that returns the first file named <ID>.md while skipping node_modules, .git, .plans and symlinks; the artifact records ticketFound, and when no ticket is found the prompt says so and the review continues without it.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L101-L101",
+          "version": "repo-lines-v1:sha256:478f77f78e1d32fae821e2a2fb1796c98ae96b998308204c2d83b633d8dbdca5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc4Zjc3Zjc4ZTFkMzJmYWU4MjFlMmEyZmIxNzk2Yzk4YWU5NmI5OTgzMDgyMDRjMmQ4M2I2MzNkOGRiZGNhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc4Zjc3Zjc4ZTFkMzJmYWU4MjFlMmEyZmIxNzk2Yzk4YWU5NmI5OTgzMDgyMDRjMmQ4M2I2MzNkOGRiZGNhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzc4MjhkZjkwZmFmN2Y1Y2IwMmU5MjAxYTVhZTJmMDNkZjE4OTU0YmYzZmQ1YmUyMjk5ZWJlNjcxOWQ3MzY5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZiNDFiZTRlMDg3NmQ3NTUwYjUwOWU5ODhmMzg4MTA5MDgxZDkyZmIyMzIyMDA1ZmQ1ZDcwZDBjYTQzN2M0YyJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L121-L121",
+          "version": "repo-lines-v1:sha256:05c2adba87b9edb6b29104a4d904ed844168019b1b65953e2a773505c8b3c10c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVjMmFkYmE4N2I5ZWRiNmIyOTEwNGE0ZDkwNGVkODQ0MTY4MDE5YjFiNjU5NTNlMmE3NzM1MDVjOGIzYzEwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVjMmFkYmE4N2I5ZWRiNmIyOTEwNGE0ZDkwNGVkODQ0MTY4MDE5YjFiNjU5NTNlMmE3NzM1MDVjOGIzYzEwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2YwZTNkMGM2NjAzYWNjYzA4MGQwMzUwOTkwOTQyZmRjMzNmMmM5ZWFiYWU0M2ZiNWQxN2U3M2M3NDAxNWQ2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNhOTM4ZDU5MDhhOGVhODVjYTBhMjUyOWE0ZmU2YWI0YmQ0ZDViYzJjNjFjODk3OGE3MDhiNWM4Yzk5YjQzZSJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L147-L151",
+          "version": "repo-lines-v1:sha256:873c9f1778278eea3e0f228b105fdb5bd410c795c5dddb974155b655ce00e705:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ2ZTI3YTRjMDc4N2I1YTY0ZjJhNzZhMWRhNmMxMzlhNTFjY2U1NGI0NjQxMTkzOGUwOGE2YjIzNmU5OTljNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM3NDZlYTI4MzQxODM5MjNiNWI0YjFjYTA5OGYyYzQxYTU1YzJjY2Q0ZWRlZGJmMzJlYzU5NDUxZTFhYTk3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjY1M2YxMWUyYTBmOWQ0ZTM0ZTQ5Y2Q2NWY5ODgwNjQ3OWE4OTU1ZmNhZWRjYzVmOWRjZjAyMWUzM2Y1YWIxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2EyM2U5MmJmYTVjMDY3OTM0ODkyMDllMGE0MTJhYjA3ZTYwZWVmNWZkNjAxODJhMmI5NjI3ODVjNGFmY2NmOSJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L60-L75",
+          "version": "repo-lines-v1:sha256:bb521b461b865c23b723ca0df91374a0e1bd70403a5382b234317962c0e8cbbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0OWQ2MmYyZDZhODRlNzNiOTc5ZDc1OTE2MWNmY2M5MDllMjgyNjkwOGFhN2JiYzNmNGY0ZDFjOTA0Y2IzNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwZGQ4ZDQ1NTFhNDJhMTJlMDlmNzUwODA3OWQwMDU2YWZhMTAyMjE5MGM3NDdjMTM2OTY4OTdmODY5ZWI3YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiNTEzMTBlZDc2NmVkNDM1OWRlNWU2YjkyZmUzY2VhNTg1ZTQwOGQ4YjU4OGI2NGRkYTY4Yjk0MzEyYmIwOTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e4c7d4fdeb146d19c81f868ff9f106a",
+      "statement": "Each review is run in a copied workspace: the PR checkout is copied with cpSync (not git archive, so export-ignore cannot hide files), and a path is dropped if any segment is '..', '.git', 'node_modules', '.claude', '.github', '.copilot', '.mcp.json', '.env' or starts with '.env.', and symlinks are dropped; for impl reviews a PR-supplied changes.diff at the repository root is also dropped and replaced by the generated diff.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L100-L100",
+          "version": "repo-lines-v1:sha256:75b0b12d61bb1663831e747b6e6ed6e413b17e645eaf97f34a1f2fd8e3abe394:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzViMGIxMmQ2MWJiMTY2MzgzMWU3NDdiNmU2ZWQ2ZTQxM2IxN2U2NDVlYWY5N2YzNGExZjJmZDhlM2FiZTM5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzViMGIxMmQ2MWJiMTY2MzgzMWU3NDdiNmU2ZWQ2ZTQxM2IxN2U2NDVlYWY5N2YzNGExZjJmZDhlM2FiZTM5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzgzNmI1NTYxOTA4MmJlMDM1OTFmOTc0MTAyMmZlZTcyMWMwNzIxZWNjZjJmN2M2YjkzYmQ1MzQwODAyYTY5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzRiNjAxNWFmMzVkNWY1OTVkM2YyOTZiODlhOWUyODYyYzBmZmJiMDFhMzkxOWE3ZDQ0YTM1NDk2ZTgyMTI1NCJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L48-L58",
+          "version": "repo-lines-v1:sha256:37f3074f47589f1bed78cca27935bab6989bb9eeca693088603d488ef55103cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MmM4NWU1MDI5MmJlMDgwNTE4Mzk1YmUwYWY1ZDMxN2ZiNTQ1Nzg4MTM0ZDZmM2UwNTg3NTVlMWM3MWViNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiMGYwZTk1YmI3NWQwZDAxNzhkZjliMGM1MDcyMTQzODlmNGFmM2ZlOTA2ODAyM2VkMGE1ZGJjNGZmZjE3NjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzOWE5OWQ4ZDYyMmQxYTFkMzc2OWY0YzUzZDY4MWQ2YTYyNTExMzRlYTljYWM3ZGUzNTIyMDhiY2RmMWU5YjkifQ"
+        },
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L7-L9",
+          "version": "repo-lines-v1:sha256:a0d96512c5d8d249ba6c766217f9740dc4dac2a20130972d40e007ff03edecbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ5ZWRmMmJlZGMyNDZiNzYwNjIwMTZhZTdkMjExNTY4MTM1YmU4YzA5ZGFiMDE3N2M4OTJmZjk2MGUzNTNjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWNmMDcyMDNjYTlkZDhjNzI2ZjViM2YyYWI0Y2RjOWM1YjMwNzgyMjVkMWU2OTE4M2I0ZjA5NzU4YTE3MTYzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2MxNTAyMmFiN2E0YTkxNjNiOGRmNWNlNDliMTk5OGZmOTc0OWMyNjVkNjZjNjZlOWFjNDYyZDE4MGYyNjE5MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_65f193a6e8844fe19fdb099d1f127c2d",
+      "statement": "After the copy, writeAgentSettings replaces the workspace .claude/settings.json with disableAllHooks, disableSkillShellExecution, disableBundledSkills and a deny-rule list, so the PR cannot supply agent configuration.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L56-L56",
+          "version": "repo-lines-v1:sha256:b1b54e2b23885a989dc54cd63d650a535d690ae18988aa02c6cdb756c44c1fd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjFiNTRlMmIyMzg4NWE5ODlkYzU0Y2Q2M2Q2NTBhNTM1ZDY5MGFlMTg5ODhhYTAyYzZjZGI3NTZjNDRjMWZkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjFiNTRlMmIyMzg4NWE5ODlkYzU0Y2Q2M2Q2NTBhNTM1ZDY5MGFlMTg5ODhhYTAyYzZjZGI3NTZjNDRjMWZkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2VlOTJjYTU3ODg3OWUzZTllOWJjZTMzZjU3MzFkZmRlNjVjNmZiMWRhMjMzYTY1ZTAzNjYwYjgzZGIwYzUzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODBkZDhkNDU1MWE0MmExMmUwOWY3NTA4MDc5ZDAwNTZhZmExMDIyMTkwYzc0N2MxMzY5Njg5N2Y4NjllYjdhNiJ9"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs#L51-L57",
+          "version": "repo-lines-v1:sha256:586cfcdb48c4ad81e4f60873181ca827816acd9afcd7e1c0be1a6b5594f9cd5e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTVlZjAxYmMwOGRiYzNiNjNlNGU3NWVhM2QyNmE1Yjk0MTg5MTg3N2UyN2FkODkxMzI5Yzg0MTFkN2Q4ZGM0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjMzMDNmZjczMmU1MTQ2MTNkZmNmMzQzNzQwZjExNzNlNTM1ZDQ0YTFjYjI5ZTIxODc4NGY2ODgxN2FjNDAwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjEwNjFhMjVhYWZjYzVkZDA5NDM2YTI4MDRmNmJhMDNlMzY4YmIxZjY0NGU0YWFhYjZhNTBjMzY4ZjhlMzc5YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_009fefaa9e77439198a4e84e5795b8e5",
+      "statement": "The deny rules block reads of /proc, /sys, /dev, /etc, home-directory secret and config locations, .env files, and the checkout roots given by GITHUB_WORKSPACE, TRUSTED_DIR and PR_DIR, and block edits to .claude and .mcp.json; the same rules are passed to Claude through --settings.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L109-L110",
+          "version": "repo-lines-v1:sha256:7e09ca2c471935bdf60a61e2a536d0bcb1ee682b1096466aefe571adacf83353:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ2NGZiNTE2YTZjNmQ2YTM3NzEzYjY2MDVlZTg0OWQ5ZjNlYzU3YmQwNjlkNDhjN2I0NjI1NWRmZmU4ODNlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAxZjBlMTAwMDgyYWMyMzFiYmZlNjQ2NWJmN2M2Yzc2MDMxY2RiMTY4MWMyM2E5ZDVkZGJkMjkyMjQ4MTUyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjEwMDQ0ZjBiNTE2OWYzNmQ4NzY0YjY1MWQ5M2VkNjQ0ZTFlNTUxYTEwZjc1Y2I4ZjU3MGY1MWYyM2EzMjA1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzA4ZDk5MTJhODhhNmMzNjI5YTM2NjQzMGNiMjg1ZWM3NmU2YzUxOTIxNzIyNDliZjU2NmI4OTM0M2EyMWYwMiJ9"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs#L22-L50",
+          "version": "repo-lines-v1:sha256:983845c6bc6305ab749b18159902dbbd24e5ff9ae6ff25d61728448f499291b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5N2M4NmVjZDIzNmRjMzkxNGI5YTJkNjZjODMzZjBkNzFjZDVhMmMyNjg3ODg2YzhhZGQ0N2I3ZjZmZjg2YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjZTk4NWJjMmVjZjA3ZmU1N2Q5MmM3YjZhZDFlZDdmM2RhNzFmZTJmNDIwN2MxNDk5MzNjMGU4ZDY3ODg3MmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3YTQyNzliYzc3ZDdkMWI5YWY3OGMyZWNjNjJmMmM5MDVmZTFjYzczZmViYTEwYWY1NGY1NGVjM2Y5ZmZiZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_46c6c7f202d149919b7191ba605b7cf4",
+      "statement": "The Claude backend runs claude -p with stream-json output, --bare and --setting-sources empty (disabling hooks, plugins, MCP and automatic CLAUDE.md), --tools and --allowedTools limited to Read, Grep and Glob, --disallowedTools for Bash, WebFetch, WebSearch, NotebookEdit, Task and Agent, the model, --max-budget-usd and --json-schema.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L105-L111",
+          "version": "repo-lines-v1:sha256:8db2b1453183de2f692ac35a413dc71c0d04ff2ff578a1214c90e4c38afa7bbe:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTIyZWI2MzUzN2QxZmY0OTdiMmZhNjMxYTYwZmIwM2I2MDkxNjVkNGY3ZjliZTg0ZDU0ZmE3Y2Q0YWUwZjZjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3YWYxMTAxYzk3YjdjMmY1MjU0MDc4MmU2MzRjYzQ0NDBmMGU5NzAzNDFlNTJmOTc1MjMxMWQ3OGI3ZDdkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZiNDFiZTRlMDg3NmQ3NTUwYjUwOWU5ODhmMzg4MTA5MDgxZDkyZmIyMzIyMDA1ZmQ1ZDcwZDBjYTQzN2M0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU4NGI0ZThmNjA2MTU4NGFkNjE0YzhhODY3NDhlM2MyZjVlMWE2YjkwNzg1ODUxZDRhMzE2NmMxNDZlYjdkZCJ9"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs#L7-L28",
+          "version": "repo-lines-v1:sha256:c7997e7fc65f2da2c685dc9c8ec301e81c51a7a991d43d7ff2184dca8dd76c7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2YWFiN2RjOGQzZTVmNWFjY2JjNmY1ODRkNDcyZmY5NGNmMGQ4YTMyOWVjNDA4MGM4YTk1N2QwNWNkNzg2M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2ZjZkZGQ0NWYzMzY3NDZhYWY1ZjRhZmM2YTgxOTg0ZTRmYWJhZWE2NzEzZDg3MTY3ZDdlNmY3NTk5Y2ViZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0MmNhMDlhZTllNzU0ZDJmYmIzYzAzZWY1MGY0YTkzYmFmZWFmMDA0MWZlNDI5ZWM5MmY2MmE0NTE0YjkxMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzM2ZlNWQ1MWY4ZmNiNjA4ZGY1YzRhNDMwMTQxZmVkMDliM2Y2ZGVkZjhiYzU0YzkzZDY2ZmRiODhlYjk1OTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_55c72aec993543e5ad2f75261795e968",
+      "statement": "The Claude instructions are delivered as a system prompt file under RUNNER_TEMP/skill-runs/prompts via --append-system-prompt-file and deleted after all results are collected, while the Copilot backend receives the instructions inline in its -p argument.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L171-L171",
+          "version": "repo-lines-v1:sha256:b3b4c56d485b0186be23e69ad1c4202263d466ba45a7b486add3204d43fa0579:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNiNGM1NmQ0ODViMDE4NmJlMjNlNjlhZDFjNDIwMjI2M2Q0NjZiYTQ1YTdiNDg2YWRkMzIwNGQ0M2ZhMDU3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNiNGM1NmQ0ODViMDE4NmJlMjNlNjlhZDFjNDIwMjI2M2Q0NjZiYTQ1YTdiNDg2YWRkMzIwNGQ0M2ZhMDU3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzI5N2RkYTc4NzJkNWM2ZmU4NDgzZTRmOTAyZmNjYTY1YWIzM2E2ZDVjOWExNmFiYTdhMWU0ZTlkMzNhYjgzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjFlMGEyYjllYmQ0NTZmZjM0M2M5ODZkZjZkNmZjOGIzYmQ3ZjM4ZDE2MTFiMDAyZjg4MTQ3ZmQxNjA5NDE2MyJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L83-L88",
+          "version": "repo-lines-v1:sha256:235fe6611f12039be1955717fad03fbe3bfade9c755d5bf21dc0dc8a2c330b84:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQyYjIwZjkzMGQ3MTg0MzhlZGFmOTllYTliNzBlZGZmNjVlZjdiODYyMDk2NmQyYTllMDA3YWRjNGFlMDdmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFjMzA4MzAzZTRhZjc5MDNlMGJkMzZiOTFkZTkxNzYzZmE2NjE3ZTIzNDc0ZTExNDU2ZWUyZGNhNTE0YjNmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQyNTQ5MzU2NDA3NTBlMzFlMGEwZTAzNzc1YjQ1ZGVmN2Y0NjliN2RjNzg0NWEzMGVjNGE5NjVmMjJjMDFmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjE3MDUwZDkwNWQ1ZTMwYTBjNWEzMmViNjJlYjEzNGE3NTU0YWUxMzQwMmJmZWU5ZmM5ZWQ4M2IxZTU1ZmJiYyJ9"
+        },
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L59-L70",
+          "version": "repo-lines-v1:sha256:33edb56c9a1c8e5af07b1ee24bf833f437e59304f08192dc5e9b14f4885ba46c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlOGQ5OTU4MmMzMjYzNjgyN2E0YzNkNmYyMWI4OWE4NjhmYmYxOWQ5YTg4ZGYzNzhiNTM5YzhiYzI4ZTVlMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZWJlYWNiMjdkNDMxN2M0NGEwNzI5OGUwMjc0ZGJjYWYzNmRlYzhjY2M1MGM0OTEyN2Y2NzVkMDA3OGJkYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljODNiZDE3ZmU2MDQ1NDczNjAwNjBkYTRlYTgzMjUzYTJiNGU4ZTZhYmY0MmI0NDZmYWVjOWFmZWU3MzRjOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b4e0f2b20ff47f3b1bd1d2a552e31ff",
+      "statement": "The Copilot backend runs the copilot binary with a 600 second timeout that is killed with SIGKILL, restricts tools to view, grep and glob with read-only permission and denies shell, write and all URLs, caps spending through REVIEW_COPILOT_MAX_CREDITS (default 1), and uses a minimal environment with a private HOME and COPILOT_HOME.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L59-L96",
+          "version": "repo-lines-v1:sha256:0d0334f629b8b8bee6084b96e72e2220046f791f11100aeb3643f80782948954:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZWJlYWNiMjdkNDMxN2M0NGEwNzI5OGUwMjc0ZGJjYWYzNmRlYzhjY2M1MGM0OTEyN2Y2NzVkMDA3OGJkYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_22a53182a3504a6aa6b2b5e5f6975602",
+      "statement": "A Claude run with no result event yields subtype no_result and a timeout sends SIGTERM to the claude process, while the review artifact then records verdict error if there is no structured output.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L115-L124",
+          "version": "repo-lines-v1:sha256:0c72bd94970e7f924fed24f69b8b8354fee5a5e4a0174593bd64f821b1b54f5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZjZmOTE4NDlmMWU4YzVmMzQ5MGUzM2IwZDA1ODVlZTE2ZWYzNjExNGZlNDdkYjEwY2E5M2IxMDUzOTA4YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MzlhNGNhOTdjYmZhMjcyZjRiZDcxNTc1ZjZhOTEyMjdiZTY2MjU2Njg0YmI4ZThhNDU0MDhkOTk2MjY0YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1ODRiNGU4ZjYwNjE1ODRhZDYxNGM4YTg2NzQ4ZTNjMmY1ZTFhNmI5MDc4NTg1MWQ0YTMxNjZjMTQ2ZWI3ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5NDZlNDZjZDk5MmZmNWYxNWE2OTM0YWM3MjgwNmJmY2FmOTMxZjkxYzM2Nzg0NTdiZDlhYTMxMGNmNWNhZTUifQ"
+        },
+        {
+          "resource": "repo://scripts/lib/claude.mjs#L7-L97",
+          "version": "repo-lines-v1:sha256:0eb6d74068f6c091a2cb5dfd8f1dd202bc418018d1be1e8685dd313d7082e8d1:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2YWFiN2RjOGQzZTVmNWFjY2JjNmY1ODRkNDcyZmY5NGNmMGQ4YTMyOWVjNDA4MGM4YTk1N2QwNWNkNzg2M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0MmNhMDlhZTllNzU0ZDJmYmIzYzAzZWY1MGY0YTkzYmFmZWFmMDA0MWZlNDI5ZWM5MmY2MmE0NTE0YjkxMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aaad8f7d93e1429f976b393613a96982",
+      "statement": "The Copilot output is parsed by scanning balanced JSON objects in stdout from last to first; a candidate is accepted only if verdict (case-insensitive) is in the enum, summary is a string, findings is an array, every severity is in the enum and every issue is a string; only the first 15 findings are kept, and if no candidate passes the verdict is null.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L11-L57",
+          "version": "repo-lines-v1:sha256:7f0f6db70446f0a962de881683f4aaee84f3bf974591e2e58fbefe7d4df2f755:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiN2VhMjYyMzg2NzM5YmFlMjIzNmQzZjEzMjVlMzFmMmE5NWNhNzYyMjMxNWZkZWI0YWUxODUwYmQ5Y2NiNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZDg4NjljYmEyMjJlMDAwM2IwZjI1YmExODMxM2I1Nzc3YTU1MDkxZDdmZjE4NjA5OTZkODg3NzY1OTI0ODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiNWVkZGZhMTRmZTI4M2E5NmU1ZGJlNzAyNjFiNThmMzU3OWU5ZWFkZmZiOTM2MzhmNWI0MjM5NDI1ODFjZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljMWUxZjg2OTM3YzlkNjNmYzQ4MGYyMzFmNGE0M2E3ZmQyZTE4ZDdmY2RjM2ZkZDMwMjU5MWIzMmNhNWExOTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1f8424573f64b588b4c0ccc872cfa79",
+      "statement": "schemas/review-verdict.json requires verdict (approve, changes or reject), summary and findings, forbids additional properties, limits findings to 15 items, and requires each finding to have severity (critical, major or minor), a nullable where string and an issue string.",
+      "evidence": [
+        {
+          "resource": "repo://schemas/review-verdict.json",
+          "version": "repo-file-v1:sha256:093327997c645635b74d310a8a6ae4fe72a92c56bf4b63ecd6869d66d584cd09"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d9d2ad60d1e4bd2b7415cbe1d4bfa21",
+      "statement": "REVIEW_BUDGET_USD defaults to 0.5 and is applied only to the Claude backend as --max-budget-usd; the Copilot path ignores it. A non-positive or non-numeric budget, or an unknown kind or reviewer, causes the script to exit with code 2.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L105-L111",
+          "version": "repo-lines-v1:sha256:8db2b1453183de2f692ac35a413dc71c0d04ff2ff578a1214c90e4c38afa7bbe:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTIyZWI2MzUzN2QxZmY0OTdiMmZhNjMxYTYwZmIwM2I2MDkxNjVkNGY3ZjliZTg0ZDU0ZmE3Y2Q0YWUwZjZjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3YWYxMTAxYzk3YjdjMmY1MjU0MDc4MmU2MzRjYzQ0NDBmMGU5NzAzNDFlNTJmOTc1MjMxMWQ3OGI3ZDdkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZiNDFiZTRlMDg3NmQ3NTUwYjUwOWU5ODhmMzg4MTA5MDgxZDkyZmIyMzIyMDA1ZmQ1ZDcwZDBjYTQzN2M0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU4NGI0ZThmNjA2MTU4NGFkNjE0YzhhODY3NDhlM2MyZjVlMWE2YjkwNzg1ODUxZDRhMzE2NmMxNDZlYjdkZCJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L21-L21",
+          "version": "repo-lines-v1:sha256:c0b54f38403a7fd011d3124472c907de8124fefc99b5f82d9bf4895ac8d408b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBiNTRmMzg0MDNhN2ZkMDExZDMxMjQ0NzJjOTA3ZGU4MTI0ZmVmYzk5YjVmODJkOWJmNDg5NWFjOGQ0MDhiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBiNTRmMzg0MDNhN2ZkMDExZDMxMjQ0NzJjOTA3ZGU4MTI0ZmVmYzk5YjVmODJkOWJmNDg5NWFjOGQ0MDhiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRiNTUyNDcyOWEyMjZlYWJkNGRmMzQxZmRkOWNiMzhiODJhZTk3OGUwYmIxODAwZDc2ZTk2YzJhOGJmODZlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWFhOWVkZjczMzBkMjYwZjc5YzAzY2RkMWQ2MGJkZjUyOTYxZGVlMTFmNmI4YWU5YjljNDZjYTExNWIwYjBhMCJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L37-L40",
+          "version": "repo-lines-v1:sha256:8566e9f282baeaeaf6c2ea97f7a1ad8747da97ac51d1df9aeb1f36d2f4ac8c98:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZhMTlkOTU0OTEyM2Y0OGE4ODYyZTNiYTBlMmIyMzFkYmMxNDY1MTA3MDE3OWM5YzEyMzc4ZTQwMWQ3ODVmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY3NzgxNDYzNzUwZGE2ODJlMDMxYjdkNDk1NTI1ODZhM2YwMjZmOTIzZDFmY2IxYmM4MmI4YjBiMGI3ZTAyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjhlNzIzMzUzNjc5ZmQyMGU3YzNhYWZhMGY0YzQxZGQ0ZmRiODY0ODExNGNjZmRhYmQ5M2MyMmI1YzgwYzEzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab8468b64f994c48b2e1c38f46d7b921",
+      "statement": "Model choice comes from reviewModel: the configured model is REVIEW_MODEL (default claude-sonnet-5-5) for Claude or REVIEW_MODEL_2 (default gpt-5.3-codex) for Copilot; the labels model:haiku, model:sonnet and model:opus (Claude) and model:gpt-5.3-codex and model:gpt-5.4 (Copilot) override it only when exactly one distinct mapped model is selected from REVIEW_LABELS.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/review-models.mjs#L1-L18",
+          "version": "repo-lines-v1:sha256:3c6de9ae24e7d634db210876174616bbdc17a148f245f56e384300b8eea64ca1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNjg3YmRmYTJkMmYyODIzNTYxNjBjMzc1ZDExMWM2NzA1ZTk3YjRkMGVkNTg4YjgwZTA0MGQ4YWY0MDFiZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/ci-scripts.test.mjs#L69-L72",
+          "version": "repo-lines-v1:sha256:437907b261aa9c93b8bafe0fd39f85c74fd1fb67901b7966be982666eea700f9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJjNDdhMjkzNjVhYjY2Y2U3ZGNlNGQ3ODZlMjRlMjhjODRjMDY5MzFkY2UxY2JkMzc1MWQ3MTViMDYyYzhlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI5NGQzMThjOTYxMTkwMTQyNWRmMDc3MTRjODE1YzBlOGRlZTg3OGRlMmRhOTU1ZmM1N2I0M2Q0YzkwNzRhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDIxNjg0Yjg2NjdhOGM2NmFmNzZiNzU4NjhmYTNhYTEzMTdiMGI4NmUyNjUyOTgzYWQ2MmQ4OTBhNzE5ZGNlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdhNjQyNGZkYmVmYzJmZWQ1YTlmMWQ5NjUzN2FiNTViZjQyMTQ2M2E5NmQzNWNiNzFiNmVkZjg0NjlhYjM1ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c65d28843924b2292e7ec4590213cee",
+      "statement": "When reviewer is openai and COPILOT_GITHUB_TOKEN is empty, every target yields a result with verdict skipped and summary 'skipped: missing COPILOT_GITHUB_TOKEN', null cost and zero duration; the diff is not computed and no workspace is copied, and the workflow passes the token only to the openai matrix leg.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L42-L43",
+          "version": "repo-lines-v1:sha256:485e798b772da96362e9d66024f4f862c0fea54339c10a74b093d3af8662d519:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ0Y2RiZjk0M2RlZmVkOTRkMDYzMGJjODQ4ODQwOTVjM2U0MzM4MTA0NWE2NjZlZTNkYTBkMDI2ZjcxMmU4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzM4MGIxYWY4ZDFkYWY0MWE3NzRkOWE0NmMwMTM1ZGEwOTQ3ZDI3OGI2OWRlYjJhN2EwMDNlOTZlMTU2ODIyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ1OTg0NTQ2MzAwMDI2MGZjYTI1OWQ3YTczOGVjNWMzNGIwNzRhOTVhYjFkZTQxMTJmZThhMGI4M2I1ZGRjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBlNGI5MzU5ZjVjZTUzNGRjZTFiODM1NmFmN2FkMmQ1ZjhkZDAyZTQ0NWIxZDdiYzc2NTUzMzk1Zjc4ZjdhZiJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L93-L96",
+          "version": "repo-lines-v1:sha256:2f97ede02ac4ce2c7ba823578703a1c77eb9e57cccf71d60fe5e017668636b84:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZkYTc4NTgzOTgxYmM0MmU2ODY1MjM1YzY1YzM1MDU4YjU3ZWQyYTE2ZmY5NDViNDgxODc2ZjJkNTg5NjBmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMmNiMjVhMTIyYjQ0MjIxYTYyMzRlYzY2MGE3YjVmYjdmOWJkZTdiM2I5ZTJiM2M1NTlhMGQ5NmZhYzczOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzg2MTFlNmMyOGM2Njc3YWRlMzE5YzAxYmYzYjlkMTYzNWIyNmQ0MDMwMGVhMTJhNGVmNzkyNjI5NGViMWUyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzgzNmI1NTYxOTA4MmJlMDM1OTFmOTc0MTAyMmZlZTcyMWMwNzIxZWNjZjJmN2M2YjkzYmQ1MzQwODAyYTY5MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f88c17ca6e54f53bb7c8b321b21ef39",
+      "statement": "The skip rule applies only to the openai reviewer; a Claude run without ANTHROPIC_API_KEY is not skipped by agent-review.mjs and fails inside the Claude CLI, producing an error verdict.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L42-L42",
+          "version": "repo-lines-v1:sha256:a44cdbf943defed94d0630bc84884095c3e43381045a666ee3da0d026f712e87:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ0Y2RiZjk0M2RlZmVkOTRkMDYzMGJjODQ4ODQwOTVjM2U0MzM4MTA0NWE2NjZlZTNkYTBkMDI2ZjcxMmU4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ0Y2RiZjk0M2RlZmVkOTRkMDYzMGJjODQ4ODQwOTVjM2U0MzM4MTA0NWE2NjZlZTNkYTBkMDI2ZjcxMmU4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ1OTg0NTQ2MzAwMDI2MGZjYTI1OWQ3YTczOGVjNWMzNGIwNzRhOTVhYjFkZTQxMTJmZThhMGI4M2I1ZGRjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGM5MjgzNDgwYTdmNTUyMzY1OGQxZDQ4Yjk3MTg3OWU2NzU0MTMxZjc0Yzg3NTA2NzUyNTA4MWJjNjRkZGZiMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7676922b0ec46a489b4419f9c79ad07",
+      "statement": "Each result artifact records kind (plan-review or impl-review), skill, target, ticket, ticketFound, reviewer, model, verdict, summary, findings, findingsBySeverity, cost, duration, premium requests, AI credits, turns, and input and output tokens, and the script writes {results: [...]} to the --json path.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L119-L134",
+          "version": "repo-lines-v1:sha256:75e430220dab267d1de78f42745fd4309132c3a24bc29d9c7c99aa0aa951dedf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NWZhMGYxMTE3YjVlYTQwNDM0MTQwZGRlMWEzNDBjNzIwZGRiZjMyNjIxMmUxOTE4MzhkNGIxNTZkMzE2YmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMGI3OWUzZjVhMmJhODg2ZjljZDYxMGVlNGY5MTRlYTMwOGU1Y2Q2YTM0MWRjMDJlM2U1OGI2ZTcyYjAzNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NTkwOTdmZTNmNDJmZWFiYTFmNDMwYzdjZWNiMjIzMzU5ZmIwN2M2ZTIwMjJkMWY2YWQ0NTdhNzM2NDVkZDEifQ"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L181-L181",
+          "version": "repo-lines-v1:sha256:ba8f7ed7f7b0edb815023591cfd17e8fdfb9aa5a71e055d6094f6bb9fb0bc6ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE4ZjdlZDdmN2IwZWRiODE1MDIzNTkxY2ZkMTdlOGZkZmI5YWE1YTcxZTA1NWQ2MDk0ZjZiYjlmYjBiYzZhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE4ZjdlZDdmN2IwZWRiODE1MDIzNTkxY2ZkMTdlOGZkZmI5YWE1YTcxZTA1NWQ2MDk0ZjZiYjlmYjBiYzZhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjU4NTY3ZDE2MzQ3NzkwNzIyOTc0M2JmN2YwNjg2MDA1NTliZmJiY2JhNDQyYTI3MjIxOTYwNmE5NTUwZDQ2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9387e55871fe49b4a78fb9407117d430",
+      "statement": "agent-review.mjs does not exit non-zero when a reviewer returns changes or reject; its explicit failure exit is code 2 for invalid arguments, so verdicts do not fail the job.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L173-L181",
+          "version": "repo-lines-v1:sha256:b8570b65beb28ddf4f020f290c011101f780d746316784063da23f3c0d3c03c8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAzODdmMDllMzEwMDIxOWEwMzgwNmZjOTNiMDNkOGRlNDdlNDUzNWEwZDViYzIxNjUxOTVjM2U1NDk3ZmZjNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE4ZjdlZDdmN2IwZWRiODE1MDIzNTkxY2ZkMTdlOGZkZmI5YWE1YTcxZTA1NWQ2MDk0ZjZiYjlmYjBiYzZhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmIyOTQ1NmE2MDkzNjYyNjc0Yjg1ZDhiMWI0MTI4ZmVlMzRkZjFiZjA0MjY5YWI3MzZiNmY4ODI3MjA5OTI1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L37-L40",
+          "version": "repo-lines-v1:sha256:8566e9f282baeaeaf6c2ea97f7a1ad8747da97ac51d1df9aeb1f36d2f4ac8c98:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZhMTlkOTU0OTEyM2Y0OGE4ODYyZTNiYTBlMmIyMzFkYmMxNDY1MTA3MDE3OWM5YzEyMzc4ZTQwMWQ3ODVmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY3NzgxNDYzNzUwZGE2ODJlMDMxYjdkNDk1NTI1ODZhM2YwMjZmOTIzZDFmY2IxYmM4MmI4YjBiMGI3ZTAyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjhlNzIzMzUzNjc5ZmQyMGU3YzNhYWZhMGY0YzQxZGQ0ZmRiODY0ODExNGNjZmRhYmQ5M2MyMmI1YzgwYzEzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc57728f6a7d4b5e82cdad5c8f84ecc0",
+      "statement": "The workspace copy is removed in a finally block after each run unless KEEP_RUNS is set, so removal also happens when the reviewer fails or times out.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L97-L114",
+          "version": "repo-lines-v1:sha256:ff7a265b5553dffc0e1302a1db6993f23e3cdfad00150dca0357755c79ccb1c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MTQ4ZTY2MjE5NWZjMGFlOTg5ZjgwNGU3ZjZiOGYwNDIyNzdkNWJmZWMwZGYyYWQ2ODFlMGQ3M2Y2YWFiZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2YzhlNDdmZmMxNzdjZTk5OTM4OGRhMDY0NWRjNTk1OTA4YzkzYjA1MWZkNmZkNjA1MzlhMjZkYzQ1Mjc3Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwNjg4YzdjNjIyZjBjMTY4NzQwNGM3MTc1YTNlZmEzOGIxMzE2MjQ5MWY5M2JlOGY0NmYxMmE0NTkyNTJlNzcifQ"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs#L63-L65",
+          "version": "repo-lines-v1:sha256:7d3ed836b90ee42100a19e48c32413898eb07c19079696c5dd57999f17eeecb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNlNDBmMzUzMjBlZjhkNTBkNmNiMjkxMGFiMzVhN2NkYTdiM2M5NWM2ZDJmMzg5OGNlMmY1ZjY0N2UyOWVjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzcxMTU1Y2Q4OGRlYjFiNmQ2NmJiMjYzYjIxNmE2YzY4ZWUyZjQ1MmYyOGJhMGVlNGZhMmY2MGE4N2MxMDY5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjFkMmQ1MTIwMWJlZGY5Y2Y5NzQyMjIwZDEwMjAzZDhhNGU5ZjE2MmFkMGJkZDI1MzhlNzM2NTA0YzcyZmU5OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7440bfa9d9f14e3887055d59bfd398cc",
+      "statement": "The rez-plan-review and rez-implementation-review skills list Write and tell the model to save a review file, but the runner grants only Read, Grep and Glob and the CI prompt forbids writing a review file, so the verdict comes only from the structured JSON output.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        },
+        {
+          "resource": "repo://prompts/agent-review-ci.md",
+          "version": "repo-file-v1:sha256:9ac78a8a01e2523b4adf94192dc5e4e8b039c53f2dea7c05bd91561c16e7f525"
+        }
+      ]
+    },
+    {
+      "id": "claim_e48d209f8ee840a18f14ecd65caaf2ae",
+      "statement": "The test suite covers agent-review behavior: the OpenAI skip without a token, a plan review through a fake claude binary that checks workspace .claude replacement, the ticket and plan in the prompt and the --bare, --append-system-prompt-file and --allowedTools Read,Grep,Glob arguments, plus model selection and Copilot verdict parsing.",
+      "evidence": [
+        {
+          "resource": "repo://test/ci-scripts.test.mjs#L115-L131",
+          "version": "repo-lines-v1:sha256:633c040a1eed117261953864c6ada40de8b570b3348d3b3467e6e928e10ce9db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDg1ZjQyNjg0ZmRhYzk1NDczZTEzNTllOGJmNDcxYzI2ODBiNzM4YjAwMjE2ZWE2OGZkMGFhNjMxOWIyMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmOWRiYzdmMmYyNGI1Mjg0MzU3Zjk4NjMwNmZlZjA0MTdjYzZmODFhODNhMDJiZjgxNTBmNzExMmY4ODNiMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4ZjFjMTMxMTdlZGQ0NmQxNjYwZTM0YmE4Mzc2ZGMyMGNmNGNmMzFkOGRlNjFiZDg2NWU0MjM4OGQwMmQ0OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1ZDY4YjEzNWIzNTJlYzkzMzJmNzZjOGU0ZWE3OTk0NjU3YzI1OTc0YzRjOTk5ZjAwN2MxMzA2OTA1NzljM2QifQ"
+        },
+        {
+          "resource": "repo://test/ci-scripts.test.mjs#L175-L210",
+          "version": "repo-lines-v1:sha256:9a4f4aed01937074c498900ecf29bfefe09b08025ce28c4c73c03e29fa41bd89:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YTcxZTlmNmQwODk1ODY4MDVmOWRmZjBkOTg0ZDhlZDliMDkxMmVlM2EzYWY4MmY5MmU5YWIzZjM3ZDZlNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0OTMzNjUxZjNiZTA1MjYwNWE3ODBiYTQ4ZjRjYjlmZmRmYzUxNTk2ZDliZDMwOWY5MDk3YjFlOTRhMjJhZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjN2JlMTA5MmE1ZTk0NDU1ODVhZjFkNzE2YTAwMDRkYWIxMTY0Mzg0ODRlMjFhYmMzMzE1YjJkYjU3NTY5NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNjFiNWFhYTQ2NzBiNTczY2ZmMGIwNDRmMDY2NmExMmM2NjdmYzEzYWQwOGRlNzM2ZWZjNjEwYTc2YjE4YWUifQ"
+        },
+        {
+          "resource": "repo://test/ci-scripts.test.mjs#L69-L85",
+          "version": "repo-lines-v1:sha256:00684957a411a37e92d7687b2d416a72f5214605922ebf651da97b6fea59079b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyYzQ3YTI5MzY1YWI2NmNlN2RjZTRkNzg2ZTI0ZTI4Yzg0YzA2OTMxZGNlMWNiZDM3NTFkNzE1YjA2MmM4ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMTY2NzM0NWI5MGIxMDI4MjllYzNhY2M3ZWYzYmY4OWViMThlOTFjNmI4MjZmOTdjZjI2MjgyODU3OWVjYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyMTY4NGI4NjY3YThjNjZhZjc2Yjc1ODY4ZmEzYWExMzE3YjBiODZlMjY1Mjk4M2FkNjJkODkwYTcxOWRjZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2OTAwMzVhMWUxYjg4MDhmMTNhZTllMTgzOTEyNmUyZGRkNWY1ZTRiZDBkZDZkZmFhNjUwMjlkOTE0YTUzOTAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-10T11:41:11.571Z"
+  }
+}

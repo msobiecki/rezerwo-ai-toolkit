@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:15e165748cc2c81c907a01c65fa37a84f7935ac51318da9ae64ead868944d8e1",
+  "pageVersion": "sha256:1ddfa6672b832e08d3561986ca99d0e1ab0be17dd2784e3b3b0980ff278b97ba",
   "claims": [
     {
       "id": "claim_9416ff82a27e415fa6296455c178c53d",
@@ -159,10 +159,84 @@
           "version": "repo-lines-v1:sha256:caee68c447cde95ec72907b96c76083fa2a028bfeb55366963395242e4384b95:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzYzc2MmM0NDBkYTA1NDAzNzkxMDliNjE1NjRiZjgwOTJiYTBiM2MyYjM4YTAzZjA5NmIxNmRkOGU3OGU4OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYzcyNjFjMTA3NjQ1YTExZDJlYzQ4MDQwNTdkYjhlYTU3Y2U0OTYyMmMxNzNkOWZkMWY0YzRlNzRmZGM3ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwZGI4OTcyMTU1MzJiNWRkYzBmMTg2YmJmN2U5MzFlOTQzZjU2ZDI1MjI5YWZhNDYxMjU2MDM5OTQzZjVkNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlMGY1MzU2MjBkZjEwYzFlMTU2ODY0ODBlOGYwMjQ3YjU4Yzc0MjQ3N2I1YWVmNTRlZTgzYmRmNzBiOGU4OTYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_63100007a59a4040a0e14fe9b7b17202",
+      "statement": "rez-delivery is the only skill in the rezerwo-skills plugin that coordinates other skills: it is the only SKILL.md whose allowed-tools list includes Skill.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd8bde14bc884090b1360bdfac469036",
+      "statement": "The approved plan is not rewritten by the delivery flow: after the user approves, rez-implement works from .plans/<ID>.md as it stands, the orchestrator does not edit it, and the delivery-continues-after-approval eval fails the run through a not_contains check on the diff line +++ b/.plans/T-201.md.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:a0c5d86190b38c02dacef688eaeee89ae271c60908e7d6afdae1ada96735aa40"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implement/SKILL.md",
+          "version": "repo-file-v1:sha256:407f89b66cd7edb813e6b16431b74e6e316c00d52adf7f92053428058c4c096c"
+        }
+      ]
+    },
+    {
+      "id": "claim_58899e6364b24a60bb8e0d34c76a94f5",
+      "statement": "Because rez-delivery only calls other skills, its eval cases declare the step skills they need in with_skills; the lint script blocks a with_skills entry that names the skill being linted or a name with no SKILL.md in the plugin.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:a0c5d86190b38c02dacef688eaeee89ae271c60908e7d6afdae1ada96735aa40"
+        },
+        {
+          "resource": "repo://scripts/lint-skill.mjs#L108-L112",
+          "version": "repo-lines-v1:sha256:fbc9ed5b566e9f561556e646e80a841a96941f814715691a3601060f2e2436a7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY4NDE2OWI5OTkwOGViMzllOWFjY2I3NzVmMjczNzgwMDVkYzkzYzg4OGFlODRjNmRjMzZkODQzYjA3ZTdjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFlZmZkYzViNjg0YzAzODgwMjBiMjgyZTM2MTc4NTUwNjdjOTEzYjE4ZDY4ODliNDAwODQ5MzA1ZmY3YzBkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmIzNTIxZTQxZjEzNDRiOTliZjFlNGRiNWViZGNkMDAxMjdlNjQ3YTAwNGU3YTMyMDZlNzIxMTA0YTZjYzYwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTA3ZTNjZmY3NzY0MGU4Njc2NWNjZjFkNWU0NWRjMGNhMWFlNmQyYjcxMGE0NTQzYTBiMjI4OTUzMTIzZWU4NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5fc8cd0411924d05ad4d41ef076ddc15",
+      "statement": "After the implementation review, rez-delivery reports the rez-implementation-review verdict and then runs pr-description on the same diff; its skill text defines no loop that sends a changes-needed verdict back to rez-implement.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        }
+      ]
+    },
+    {
+      "id": "claim_13bfcdc439bf465d9b7b3349107dd252",
+      "statement": "The orchestrator hands state between steps through the files the step skills write, <ID>.md, <ID>-review.md and <ID>-impl-review.md, and reads verdicts from those files rather than from chat wording.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-implementation-review/SKILL.md",
+          "version": "repo-file-v1:sha256:0154dafbf327d73190499385990b3c9ae2b5d3a0b2456375165252e1efd88595"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-plan-review/SKILL.md",
+          "version": "repo-file-v1:sha256:eeb6e8201c3fdf86f802b7d4873777b1a20faa6c70e3fb868fefba31f317e635"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T05:46:43.480Z"
+    "at": "2026-12-10T11:41:11.571Z"
   }
 }

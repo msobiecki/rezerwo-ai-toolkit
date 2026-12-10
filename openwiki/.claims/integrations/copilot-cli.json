@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c1f857e69ea48ac731cfcb66b2d78410db1f1bc9da1ec8e3c7afe25817ae16dd",
+  "claims": [
+    {
+      "id": "claim_fd41b2352b45460d878f744dfb6a7320",
+      "statement": "The app-check review job runs a matrix over reviewer claude and openai; the openai leg installs @github/copilot pinned to 1.0.124 globally with npm, and only that leg does so.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
+        }
+      ]
+    },
+    {
+      "id": "claim_60909f30465e49f5bcd618bad5d1cd37",
+      "statement": "COPILOT_GITHUB_TOKEN is passed to the agent step only for the openai matrix leg, and the README requires it to be a fine-grained PAT of a Copilot-enabled account with the Copilot Requests permission.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
+        },
+        {
+          "resource": "repo://README.md#L94-L97",
+          "version": "repo-lines-v1:sha256:5dc7f9eadc76ca6fc5a8133c7b3ea0013aa36e34e5c842ef246d11e3fe61f69e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI1MzM4YjEzNWUxZjBhNGY5MjcxOThmNGY0NDIyYWMyYWY2OTJlMDdjNmE1MDI3NDUxODFlYTgyMjdkYjZlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDU5OTRmZDZlMDE1ZjQ1MTMzMTFiZGZhYjlhODZiNTNiNDUyNWJjMDc0M2IyMTY2ZjUxMzk3M2RlYTU1MGI2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTMxY2RkMjcxOTkxZmVlOGYxYTg5MGE3NmVjMTYxNDcxZjBiMTJmZTVkNWU3MzEyODdiMmRkYTk3NTZhZGNjNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd6721f6c58146a78a1630202dfd3935",
+      "statement": "When the reviewer is openai and no COPILOT_GITHUB_TOKEN is set, agent-review returns a skipped artifact with summary 'skipped: missing COPILOT_GITHUB_TOKEN' without preparing a workspace or starting the Copilot CLI.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L47-L48",
+          "version": "repo-lines-v1:sha256:630d145800534d042d9a40d429a2a0b69adef93e7bfd1def4dc62fd74fe03d1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYyYzg1ZTUwMjkyYmUwODA1MTgzOTViZTBhZjVkMzE3ZmI1NDU3ODgxMzRkNmYzZTA1ODc1NWUxYzcxZWI2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTBlNGI5MzU5ZjVjZTUzNGRjZTFiODM1NmFmN2FkMmQ1ZjhkZDAyZTQ0NWIxZDdiYzc2NTUzMzk1Zjc4ZjdhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmM5OWVjMTRmM2ZjNmE2MmVkYWI0NTNkZDIwNjg2M2I0MDU0MjA1MmY4M2MxMjAxNGE3OWViMDY3MmM2NzQyNSJ9"
+        },
+        {
+          "resource": "repo://scripts/agent-review.mjs#L96-L104",
+          "version": "repo-lines-v1:sha256:3680c7784806e61b77791791aacf270fb6f3c34bc7cd763e0296c42ff74b29d5:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMmNiMjVhMTIyYjQ0MjIxYTYyMzRlYzY2MGE3YjVmYjdmOWJkZTdiM2I5ZTJiM2M1NTlhMGQ5NmZhYzczOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWEwYTU2M2E1OTk1NzEzYzU5NjQyMWExZWQ3ZmM1N2UzMzhiOGI4M2M0MjNkYjZmYzRmNmFmOTRlZTQyZTIxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDMxNDg3MTQwZTgyMjI0ZWVlZmZkNzhhMWRhMmZjMDU5MDhjZWZiNmE0NDY5OGU1ZGM5OTRjNWE1Zjk3MTMwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTA5MWM4YjAzM2UzYTUyNTdjODE2ZDQ2OTQ1YTcxOTkxOWUwNjA3ZmQ3NGM3ZGNlMTk0Y2ZhODE4M2I0Y2U0NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b188257c7e7048dea4c7a287ce4b2606",
+      "statement": "runCopilot launches the copilot CLI with restricted flags: available tools limited to view, grep and glob, read allowed, shell and write denied, all URLs denied, auto-update, session sync, temp directory, built-in MCPs and custom instructions disabled, and no user questions.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L60-L90",
+          "version": "repo-lines-v1:sha256:35b678d7c7b41a36375cdabcbb56e07df31d5628de5157943dc2bee8c983fa28:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGZjNzAxNzlmYTlkNWI1MGUyNTE1MTAwNDJjZmVlZGY2ZGZjNjI0ZTk3YjBmYzFiNTZlNDAxNzY1MjExMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3OTBmNTg2NmVjODE5NmE5N2FiYjJmMWQ3ZjEzZTI0OTJjYWQ1ZmE4NTBmM2Q4MTFhZWI1ZTYyYjk5MDA1ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZjFiZmNiZGUyMzdhMTIxNDEyMDUyNDRhOWNhNDAzM2I4OGVkYzAwNTlmNmQ1YzAzM2U0MTcxMmRhYTEyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4YWExY2FhNjk2MjQ5ZjEzODQ1ZTE4NzNmMzlhODYyYjE0Yzg1ZjA1ZjYxMDU1YjZkNzY3NTUwNTdlNDQ5MTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eea37ec77a68408e91c5a5cf5f45e84b",
+      "statement": "The Copilot child process receives a replaced minimal environment (PATH, a fresh per-run HOME and COPILOT_HOME, the token, COPILOT_ALLOW_PROCESS_SPAWN=0, COPILOT_DISABLE_LOGIN_SHELL_ENV=1, CI=true) and runs with the working directory set to a copy of the PR checkout.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L47-L70",
+          "version": "repo-lines-v1:sha256:cdfcb4f3a183516f47d5adf01da6a7741bd7c289a367754c780d2421d809c479:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMmVmZGY3ZjBkYmI3MmZlNWE0MGI1ZmJmNWM4YTY0NmE4NmY5OGYyYmE0ZjU4MjAyYTYzM2M1ODExZTI4MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwZTRiOTM1OWY1Y2U1MzRkY2UxYjgzNTZhZjdhZDJkNWY4ZGQwMmU0NDViMWQ3YmM3NjU1MzM5NWY3OGY3YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwZDA1MTVhNDFhOGEzMjVjYmZjYWI3N2FjMTRkZmE5ZDcyMjMzYmJkNGFmZTI2NjFiNmE0NzgxZDk1OGY1YmIifQ"
+        },
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L60-L90",
+          "version": "repo-lines-v1:sha256:35b678d7c7b41a36375cdabcbb56e07df31d5628de5157943dc2bee8c983fa28:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGZjNzAxNzlmYTlkNWI1MGUyNTE1MTAwNDJjZmVlZGY2ZGZjNjI0ZTk3YjBmYzFiNTZlNDAxNzY1MjExMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3OTBmNTg2NmVjODE5NmE5N2FiYjJmMWQ3ZjEzZTI0OTJjYWQ1ZmE4NTBmM2Q4MTFhZWI1ZTYyYjk5MDA1ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZjFiZmNiZGUyMzdhMTIxNDEyMDUyNDRhOWNhNDAzM2I4OGVkYzAwNTlmNmQ1YzAzM2U0MTcxMmRhYTEyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4YWExY2FhNjk2MjQ5ZjEzODQ1ZTE4NzNmMzlhODYyYjE0Yzg1ZjA1ZjYxMDU1YjZkNzY3NTUwNTdlNDQ5MTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1824e398dd3468cbd17817bc57ea39a",
+      "statement": "The Copilot prompt concatenates skill and CI instructions, the task prompt and the verdict JSON schema into a single -p argument; no system-prompt file is used for the openai reviewer, and runCopilot receives no denyRules.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L96-L110",
+          "version": "repo-lines-v1:sha256:2f01ea23153424f14bfe8d04ae1d2ca670904560a6dcb12679c9c2d9e7a138d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMWYwZTEwMDA4MmFjMjMxYmJmZTY0NjViZjdjNmM3NjAzMWNkYjE2ODFjMjNhOWQ1ZGRiZDI5MjI0ODE1MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzMTQ4NzE0MGU4MjIyNGVlZWZmZDc4YTFkYTJmYzA1OTA4Y2VmYjZhNDQ2OThlNWRjOTk0YzVhNWY5NzEzMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwOGQ5OTEyYTg4YTZjMzYyOWEzNjY0MzBjYjI4NWVjNzZlNmM1MTkyMTcyMjQ5YmY1NjZiODkzNDNhMjFmMDIifQ"
+        },
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L60-L70",
+          "version": "repo-lines-v1:sha256:65759f2b6a9d39e1bf250a3a2026b90ceaf34a951998ebc517ea2fae93a6c5c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGZjNzAxNzlmYTlkNWI1MGUyNTE1MTAwNDJjZmVlZGY2ZGZjNjI0ZTk3YjBmYzFiNTZlNDAxNzY1MjExMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlOGQ5OTU4MmMzMjYzNjgyN2E0YzNkNmYyMWI4OWE4NjhmYmYxOWQ5YTg4ZGYzNzhiNTM5YzhiYzI4ZTVlMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZjFiZmNiZGUyMzdhMTIxNDEyMDUyNDRhOWNhNDAzM2I4OGVkYzAwNTlmNmQ1YzAzM2U0MTcxMmRhYTEyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljODNiZDE3ZmU2MDQ1NDczNjAwNjBkYTRlYTgzMjUzYTJiNGU4ZTZhYmY0MmI0NDZmYWVjOWFmZWU3MzRjOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_52e9dd05c58f469f90cbb219b771373d",
+      "statement": "The workspace copy given to reviewers excludes .git, node_modules, .claude, .github, .copilot, .mcp.json, .env files and symbolic links, and impl reviews add a changes.diff file to the copy.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L47-L70",
+          "version": "repo-lines-v1:sha256:cdfcb4f3a183516f47d5adf01da6a7741bd7c289a367754c780d2421d809c479:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMmVmZGY3ZjBkYmI3MmZlNWE0MGI1ZmJmNWM4YTY0NmE4NmY5OGYyYmE0ZjU4MjAyYTYzM2M1ODExZTI4MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwZTRiOTM1OWY1Y2U1MzRkY2UxYjgzNTZhZjdhZDJkNWY4ZGQwMmU0NDViMWQ3YmM3NjU1MzM5NWY3OGY3YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwZDA1MTVhNDFhOGEzMjVjYmZjYWI3N2FjMTRkZmE5ZDcyMjMzYmJkNGFmZTI2NjFiNmE0NzgxZDk1OGY1YmIifQ"
+        },
+        {
+          "resource": "repo://scripts/lib/sandbox.mjs",
+          "version": "repo-file-v1:sha256:a21c1bff24e6c1532729473086c20cd9b78c4de6de703b34cda723ad8a29344f"
+        }
+      ]
+    },
+    {
+      "id": "claim_13220c3a81a04884b98906e0085155da",
+      "statement": "REVIEW_COPILOT_MAX_CREDITS defaults to 1 in the workflow and in runCopilot; a non-finite or non-positive value prevents the CLI from starting and yields the subtype 'REVIEW_COPILOT_MAX_CREDITS musi być dodatni'.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/app-check.yml",
+          "version": "repo-file-v1:sha256:057fe85e099383c75fa927affd61565c59d5a99dc3e611387fb60bb49d563762"
+        },
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L60-L72",
+          "version": "repo-lines-v1:sha256:759400fb1de5b3b1582e71836ceed09acd6a7f92bf3bcf938d76cc74c912cd7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGZjNzAxNzlmYTlkNWI1MGUyNTE1MTAwNDJjZmVlZGY2ZGZjNjI0ZTk3YjBmYzFiNTZlNDAxNzY1MjExMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4YWFhMWM4YTBhYjFkMmE2YmYyODk3MzYzNjc0ZWE0MThhNTQyYTNlMDg4MWM3YzFmMzA0ZDVjNzhiODRlMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZjFiZmNiZGUyMzdhMTIxNDEyMDUyNDRhOWNhNDAzM2I4OGVkYzAwNTlmNmQ1YzAzM2U0MTcxMmRhYTEyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkY2NkYzk3NzM1ZmQ4NWMyZmM1M2E4NzAyNWEwZDlmMTVhOTcxNGRjMmNiOTViNTU4MWM3OGFjMjk3NjM4OGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0ae3c59a6074ded926d561b33477da3",
+      "statement": "The credit cap is passed to the CLI as --max-ai-credits, and the CLI writes usage JSON to a usage.json file in the per-run home directory, which runCopilot reads and then removes with the directory.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L60-L96",
+          "version": "repo-lines-v1:sha256:6df94ac29be01b1df346b43431dbf18be3514159e296b1bfc2edd38bf71d71e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGZjNzAxNzlmYTlkNWI1MGUyNTE1MTAwNDJjZmVlZGY2ZGZjNjI0ZTk3YjBmYzFiNTZlNDAxNzY1MjExMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZjFiZmNiZGUyMzdhMTIxNDEyMDUyNDRhOWNhNDAzM2I4OGVkYzAwNTlmNmQ1YzAzM2U0MTcxMmRhYTEyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae249e1a72db4aca90233e4538d77735",
+      "statement": "Copilot usage is mapped to premiumRequests from totalPremiumRequestCost and aiCredits from totalAiCredits or totalNanoAiu divided by 1e9, while costUsd is always null for the openai reviewer.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L86-L96",
+          "version": "repo-lines-v1:sha256:5e33000ce38b84aa2b302cb8775c4ecff5e52c218609e1e836f2faca94585ce5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlZGJmODM4NzUzNjg5NjZmMzEzYWU2Mzk1MzljNDAzNzAwNDViYTUzZTJlMmNlZTkzYmI2N2Q1ZGExN2I5ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzYTFhNzhmOGYzOTVhNTRlOGQzYjBhN2MzNzY3MDM5ZjI2ZDVjZWRiYWQwOGExZjNhYzE1ZmMyNTRlZTQ2YTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d93497223474f97a328943ea63be8b3",
+      "statement": "parseCopilotVerdict extracts every balanced JSON object from prose, string-aware, replaces raw newlines inside strings with spaces, and returns the last candidate that passes schema normalization.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L13-L58",
+          "version": "repo-lines-v1:sha256:456f5d9c69a7391f53182194eaa85b35da56f74f5b0c22bbff71beb4a1171700:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjM2YyYmRmZDQxZjNjZDllNzk1M2IxYTU2OGEwNDFkZDNmMWNhZTk4OGRkOWE4MTc3NWZhODhkODY2NDQxNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjMTUwMjJhYjdhNGE5MTYzYjhkZjVjZTQ5YjE5OThmZjk3NDljMjY1ZDY2YzY2ZTlhYzQ2MmQxODBmMjYxOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4NzY3NzgzODkyMzYyMTY4MDQ0NzdmYzFlZjE0MDRiZWJiNzYxZWFjNWQyNDE1NWRiNmFkMjYxMWUyOGNjOWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7a4a4af67e744d8adc1a67da75d1520",
+      "statement": "normalizeVerdict lowercases and trims verdict and severity values, requires verdict in approve, changes or reject and severity in critical, major or minor, turns non-string where into null, drops extra keys, and rejects a candidate if any finding is invalid.",
+      "evidence": [
+        {
+          "resource": "repo://schemas/review-verdict.json",
+          "version": "repo-file-v1:sha256:093327997c645635b74d310a8a6ae4fe72a92c56bf4b63ecd6869d66d584cd09"
+        },
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L39-L49",
+          "version": "repo-lines-v1:sha256:93f0d0beae28977a655f891d353ef740293fdd3e88d873bfb3089cc0c772768a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNTk3NDYzYzg5YzI0MjNhY2FhZWExM2NmNWY1ZjMwNGRkMGRjOTZkYmU2N2FiNzlkNzQ3MWVkNTU3N2RjYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ODgwYjE4ZDMwOTFhNDBkMDMzMWViOTViZDQ0MmU3OTkxYzU0OGUxZGI5YjNlMWRkMWQ2MWY0NTg0Njg2NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMjc5ODU1Mzk4YzQwYWJkY2E1MjE2MjI5ZmRkYjFmN2FiZGEyN2UzYjdjZmI4MDRhN2EwNGNiMjRjMDNjMmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_695315d0cc1e4a87bf4d9759b954596e",
+      "statement": "If no valid verdict is parsed, the Copilot review produces verdict 'error' with a fallback summary and logs the first 2000 characters of stdout; a non-zero exit or timeout skips parsing entirely, and a timeout sets subtype 'limit czasu'.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L118-L135",
+          "version": "repo-lines-v1:sha256:1c0e2e68d2cb06017e43829b61c18d785d48d506825ed34518994b48388c7390:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NTIwMzY4NTJkMzQzYWUyYWVmYzU0ODJmMzJlN2E5OTg2NGViNDJiODJlMzMzYjQyOGNhMzljZjZiZGY1YjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwNjg4YzdjNjIyZjBjMTY4NzQwNGM3MTc1YTNlZmEzOGIxMzE2MjQ5MWY5M2JlOGY0NmYxMmE0NTkyNTJlNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlZjc4OWQwNWJjOTQxYzllY2YyNTZkMmY5N2E3M2ViNTNjZWMyMzVhNDZmYjJmZGI3OWU3MjM1NGM2ZWZlY2QifQ"
+        },
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L60-L90",
+          "version": "repo-lines-v1:sha256:35b678d7c7b41a36375cdabcbb56e07df31d5628de5157943dc2bee8c983fa28:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGZjNzAxNzlmYTlkNWI1MGUyNTE1MTAwNDJjZmVlZGY2ZGZjNjI0ZTk3YjBmYzFiNTZlNDAxNzY1MjExMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3OTBmNTg2NmVjODE5NmE5N2FiYjJmMWQ3ZjEzZTI0OTJjYWQ1ZmE4NTBmM2Q4MTFhZWI1ZTYyYjk5MDA1ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZjFiZmNiZGUyMzdhMTIxNDEyMDUyNDRhOWNhNDAzM2I4OGVkYzAwNTlmNmQ1YzAzM2U0MTcxMmRhYTEyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4YWExY2FhNjk2MjQ5ZjEzODQ1ZTE4NzNmMzlhODYyYjE0Yzg1ZjA1ZjYxMDU1YjZkNzY3NTUwNTdlNDQ5MTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0db4643738714a65ab79bc3780bfd0e0",
+      "statement": "The Copilot CLI call has a 600-second timeout enforced with SIGKILL and a 1 MiB stdout buffer.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-review.mjs#L17-L19",
+          "version": "repo-lines-v1:sha256:6a7844304c5869a15d98a9f9274a78b54e1156d37fb24cbc82c727ca21a6bc34:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U3M2ZmMjk3ODM4ZTM0ZjI4MTlkYjA2YmUxZDQ4OWYwODdhMmE3NTM1ODk4NDg1MWMzYWI4MWEwNzJlNzM5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjMwNTdkYjA3Y2FkZmE3M2RmZjJmYzJlZDY1NTA1NDRiNzMwZGYzNWY0NjMyNzYxZTMyMjVkMjY5MmExMTVhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWI4NmIxNGNmM2NjNDlmMDllMmZlYTNmM2JmZjVhZWQyZmRkNzU0NGU1NGZhNGRiZTU4MmM1N2E5YmRhNTJiNSJ9"
+        },
+        {
+          "resource": "repo://scripts/lib/copilot-review.mjs#L74-L80",
+          "version": "repo-lines-v1:sha256:1113291609c96a168783814dab2403c9c793243ba0c12f8a7c3c40af257802c9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE1YzFhN2M3NmQxMWQ0ZTVhMzg4MWNiOTY1NTRlZmIxZWJkNzJkZjNjMDYzMjYyNWMzYTY4MmU0MTdjYThjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODY4ZGU4NDIwNTIwNWQyMTY0ZWQ4ODc1NWIyYmY4OGRhNGFmOTg1MjkwMjg1MTE0ZWM3ZDIyNzQzNDYzNDBjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWM4M2JkMTdmZTYwNDU0NzM2MDA2MGRhNGVhODMyNTNhMmI0ZThlNmFiZjQyYjQ0NmZhZWM5YWZlZTczNGM5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2U5MWVhNTFjZjA0ZGM2NzY0NDhlMDMwNDc2ZGZlM2VlZTc1ZmVkMzUwMjA0OGVkZWZjZDI0MzhiODdhZGExNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6dc4f012eb8b4e149e77953333da2264",
+      "statement": "The Copilot verdict parser is covered by a unit test for fenced JSON, schema rejection, prose with braces and mixed case values, and hard-wrapped strings.",
+      "evidence": [
+        {
+          "resource": "repo://test/ci-scripts.test.mjs#L75-L87",
+          "version": "repo-lines-v1:sha256:17ae12c51b3b8fd7ce77504eda0163e9dfdd78cd985ccf05b439b9579c412bde:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyOTk2NGVmNWUwMmE1YTQ4MjM5OTBmMTcwNzU0OGM1OTU0MzJjZTA4YjgzMmI4NzY3MTQxMmY4NDRiMWM1ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiMzI5ZjE2ZGNlMTIxZjlmNDE2YzI0YjdiNDgzZWY3MzQwMTllNTA3YzFhZTFhODJkYTk5ZmE5ZTZmZDQzYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5YWRhNGY2Y2E5YTE0NGVhYTg3ZmM0MDY1NGFmYTM3YmVkNThlN2Y4NDBkN2EwYmVkMzBkZDU2NzFkNmZiYzkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-10T11:41:11.571Z"
+  }
+}

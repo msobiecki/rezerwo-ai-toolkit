@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:86758ca38032ea620922945287a26c09a9417ac41009c08efca8aab7c68a51bf",
+  "pageVersion": "sha256:9c997636540961cd3acd851ff1d267c87fe50fdb9f9c642fdbbad9f0553680c8",
   "claims": [
     {
       "id": "claim_3be4315d56f149dcb669d46917945e58",
-      "statement": "The rezerwo-skills plugin at plugins/rezerwo-skills contains exactly eight skills under skills/, each a directory with a SKILL.md and an evals/cases.yaml: rez-delivery, rez-plan, rez-plan-review, rez-implement, rez-implementation-review, pr-description, tests-from-criteria, and decision-record.",
+      "statement": "The rezerwo-skills plugin at plugins/rezerwo-skills contains exactly nine skills under skills/, each a directory with a SKILL.md and an evals/cases.yaml: rez-delivery, rez-plan, rez-plan-review, rez-implement, rez-implementation-review, pr-description, tests-from-criteria, decision-record, and pr-comment-triage.",
       "evidence": [
         {
           "resource": "repo://plugins/rezerwo-skills/skills/decision-record/SKILL.md",
           "version": "repo-file-v1:sha256:73fe8fa1692c169a959bb6b8e31a6e47fb9ba1708998b9d8eecd525819322819"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-comment-triage/SKILL.md",
+          "version": "repo-file-v1:sha256:bd70ac9986eb896dca4c6774bf4353abd8d9e7d74e5401cb97da580509ea35d7"
         },
         {
           "resource": "repo://plugins/rezerwo-skills/skills/pr-description/SKILL.md",
@@ -63,7 +67,7 @@
           "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
         },
         {
-          "resource": "repo://README.md#L147-L169",
+          "resource": "repo://README.md#L178-L200",
           "version": "repo-lines-v1:sha256:6f43d0cb4e73dea0f2ae688a63a2d705cec3e3112002ca38c0a57c60e140df6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZDNjMWRiYjNhZjc3NTJjMWE4ODE1MmZhNDFiMzUzOWVkNDMxNjhkYjViNDdlNjgxYWJiMzA1ODE1ZDcwZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYzNhYWJjMTM2YWI0MzY5ZjRkNmRhOGMxODlmOGMwNDYyZDdhMmFiYjhlMmEzZDM2Njk5YjVkNzgzZmFhYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ZDA5NDIwZTg5OWE1OGJlYjgwNGZmZWJhNDQzM2EzY2NhNzI5ZTIwNGU4MzJkMWQ4MmVmOGIyZWRkNzcwOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0ZWQ1MTcyZTAxOTM5ZGViZjg0NGYxNmY1ZTU3N2UzYmMxNmVmYzAwYzUwYzU1NmQ0Yzc2ODQzOTYwNWUxNTUifQ"
         }
       ]
@@ -72,10 +76,6 @@
       "id": "claim_7f33911a3cab4422bdc11a40078b4a11",
       "statement": "The SDLC skills form an ordered chain in which each step writes an artifact in .plans/ for the next: rez-plan writes .plans/<ID>.md, rez-plan-review writes .plans/<ID>-review.md, rez-implement implements the plan, and rez-implementation-review writes .plans/<ID>-impl-review.md; rez-delivery runs this chain in order for one ticket.",
       "evidence": [
-        {
-          "resource": "repo://README.md#L1-L30",
-          "version": "repo-lines-v1:sha256:7b9a704a6d16dd0bfaeaba5b97fe5f51e846340f607bab889a113a9e5667406c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NGYzZjlkNjlkYmFlMjdkMWI0MDYwZGIxNTNkODMxZjJiNDkwMzRlMTU0MTEwYWJjNzFhNTBjYjc1MjBlMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwZDFmMjY1NDdlOTg4MTA0MzVlN2JiZTU1NzgzZjM1OThiN2Y1N2M4MzEzYzBkYzg2MDYxMTMyYTNhOWJkYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3NjQ3OTBlNDc2YzJiMDNmNTJlNWMzMDIzZjIxYWJiYjdmMzU1N2VlNjA2OGUwNjc3MDI1ZmVmMTVjOWE0YTIifQ"
-        },
         {
           "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
           "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
@@ -165,7 +165,7 @@
       "statement": "The rez- prefix distinguishes these skills from Claude Code built-in commands such as /plan, /review, and /security-review.",
       "evidence": [
         {
-          "resource": "repo://README.md#L37-L41",
+          "resource": "repo://README.md#L38-L42",
           "version": "repo-lines-v1:sha256:923b88e62dcb30ac1cea7ff32b6381c46f242db75673375db9ae438fe9cf936e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDhkNTU0NzM4Y2ViYzU2N2FmZGM2MjcyZWQ0NzRjZjJlN2IyM2U3ZDM1NDYwNjc3OTUxZmU5ZGE2NTNmZTNjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFjMTAzMWI2YTdkOTJiMDY2OGYzNDUyODhjYmRlODU3OWJlYzgwYzFkYzc2ZDM0YjgwMTNlZTIxMzAzMzc0YSJ9"
         }
       ]
@@ -179,7 +179,7 @@
           "version": "repo-file-v1:sha256:ffd074c25af50090971f1dc808e515e625a75913b64747169ecd53011a9be25b"
         },
         {
-          "resource": "repo://README.md#L147-L174",
+          "resource": "repo://README.md#L178-L205",
           "version": "repo-lines-v1:sha256:35306b468cf2229cdf268a85c0ee147e0aebfc6845234be44e8bb2671abfce4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZDNjMWRiYjNhZjc3NTJjMWE4ODE1MmZhNDFiMzUzOWVkNDMxNjhkYjViNDdlNjgxYWJiMzA1ODE1ZDcwZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZDg4YjNhODViZGI2OWVmMGIzZmY1Yzc2MzEwODRhNjU5YjQ0YTY2YTQyYjVkYzMwNTNmYjhlMjZiYjc4ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ZDA5NDIwZTg5OWE1OGJlYjgwNGZmZWJhNDQzM2EzY2NhNzI5ZTIwNGU4MzJkMWQ4MmVmOGIyZWRkNzcwOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -196,23 +196,23 @@
     },
     {
       "id": "claim_1470e2c3843542428bfb2b2d729b68d0",
-      "statement": "The app-check workflow runs the plan review only for changed .plans/<ID>.md files and the implementation review only when app/ changes; both invoke scripts/agent-review.mjs from the base-branch checkout (trusted/), and that script loads rez-plan-review or rez-implementation-review from its own checkout rather than from the pull request, so a pull request cannot change the instructions that review it.",
+      "statement": "The app-check workflow runs the plan review when a top-level .plans/<ID>.md file changes and the implementation review when app/ changes; both invoke scripts/agent-review.mjs from the base-branch checkout (trusted/), and that script loads rez-plan-review or rez-implementation-review from its own checkout (ROOT) rather than from the pull request, so a pull request cannot change the instructions that review it.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/app-check.yml#L10-L16",
-          "version": "repo-lines-v1:sha256:311bf2e7cdd0b08b34a4fc0366a6dfdea1bd7b45aef68421d83d3b26ad6e38b0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTAxOGZiYzc4YjI2OTQyNTRjMzA2ZGM3ZDdlMTI1OTNmYjYxNzUwYzljNDRhOTAxNzRjMDAwYTlhYmYxMjk2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYyOWYxNTZmNTYzNWMzNzFlNzNhYzFjMThmNzgwNGNkMDIzMjU5YTFiM2QwNDUwNDcyNWUyMjBiNGQ4YjAyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY5ODM2ODY3NzcyZmM3MDNlY2IwNTkxMDY0ZjUxOGNjOWIxMGZmNTE1NTZmMjM2ODk0ZGFjODkwZDgwZDAwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODhlMGUxZDk5ZmNhODEwODJkOTZiOTdmN2QwNzVhZTZhZDU3MTcwZDUzYzc2ZGQxYWM5NzBiYmQ0NjFmZmY1NSJ9"
+          "resource": "repo://.github/workflows/app-check.yml#L51-L61",
+          "version": "repo-lines-v1:sha256:df866c2f61da78473c3ac1abe5bc3d4e06140acb131422bbdba2938ab2f9a01a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmYmFiMGQyZmViMWZjZTliZTk5MTIyM2MyNzQxODg3NGM0MmNhMTA4NmIxZjk5OTNkNDY3OGNlNGJhYWZjMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNmZhNzZhNjVlNDE0NzkzNGY0Yzk0ZDQ1MjAwNTBjNWU5Yzk3ZGQ0ODlhNzFjYzNjMDhjMjIxODlmNTdhM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZGUxYmUzMjAxYzU3NzJhYjRmMWJlNmY3MWU3OGIxN2YyYjhjOGIzZTkyYTZmM2EwMzliZDkzOGExYjA3YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjOTZhNjc4NDI3YzE1YjBkOGNiZGRiZmFhZTI1NmExMzVkYTdkYTAzZThhMDVlMmY1YmE5YTU0N2ZmY2I5ZTgifQ"
         },
         {
-          "resource": "repo://.github/workflows/app-check.yml#L108-L120",
-          "version": "repo-lines-v1:sha256:571efe4a43e3bcb8ae26c657d19c272696ade7a1eb609fdcdb58d1416c020ee5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MTVlN2JjZDc3OTNmMTYxMmQwNDgyN2QzMzBlM2JjY2MwMTk4OTI2NzAxYjZkMGNlN2JkZGFlMjM3ZDQ3ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZTI0OGYzYjEwN2RmMDI4YjAwNTA0YjQ5YzVjNDI3YjJkMGRkNWU2ZDBlOTY5YmY4NTQ2YmQxNWNmNDQ1OTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZWE1ZjkzOGVkYmVmYmIxOTYyNWYzZDE1NmNhNDkwNTg1MGZkYjViYzc5YWJhNjI1MTc2MDA5NjJkMzlkMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMDg2NGE0MjM4OGI0NmM4N2Q5ZjJhYzIxNWU0NWEyNTViNDM1YzQwMTMxMDJmZjU5NDNlZGE4ZmZkZWE4NGYifQ"
+          "resource": "repo://.github/workflows/app-check.yml#L8-L16",
+          "version": "repo-lines-v1:sha256:a658f84da7aadf09276c4244af211cedd50146b96ec20f0efa2be3fae9bdc7df:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTYyOWYxNTZmNTYzNWMzNzFlNzNhYzFjMThmNzgwNGNkMDIzMjU5YTFiM2QwNDUwNDcyNWUyMjBiNGQ4YjAyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjc2NDI0NDM4YzZhYTNiNGRmNGY3NDc3YWY4NWVkYzkwZTQ5ODExMmQ4NzRlY2RhNDBiMGJhMDAzY2Y1MGYzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODhlMGUxZDk5ZmNhODEwODJkOTZiOTdmN2QwNzVhZTZhZDU3MTcwZDUzYzc2ZGQxYWM5NzBiYmQ0NjFmZmY1NSJ9"
         },
         {
-          "resource": "repo://.github/workflows/app-check.yml#L74-L86",
-          "version": "repo-lines-v1:sha256:d359783382a5373e13eb8325a17715baf8d22075f68c2779b04e040f349de28a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMzNkMmY5NzJiYWIyZDI4OGFhMjI0MjI2OGY2YTRiZWEyYWY1MDg2MzkwZDI5YTlkYmQzZDNjZDA3MzlmYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZWE1ZjkzOGVkYmVmYmIxOTYyNWYzZDE1NmNhNDkwNTg1MGZkYjViYzc5YWJhNjI1MTc2MDA5NjJkMzlkMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3OTM4YTUzYzRjNWViMjQ4MzU5MmYxODkzY2YzMDBlNjI1NjU4OTUyY2Q0MzlhNzdmOWJlZTIzMzQ0ZGNjM2YifQ"
+          "resource": "repo://.github/workflows/app-check.yml#L93-L106",
+          "version": "repo-lines-v1:sha256:649156c66f0ea19359cc7e03dcd8ec24872d8f3e3d50d59cb5ca5c2659229c5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5OTdlY2E4NmMyODk1N2M2Njk2MGQzN2ZlZWJmOTcwMjliMjdiYTRkOTY0NDJmMzM4ODJjNDNmZTI5NDJkMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwN2QzNWRjZmM1MDg1MThkNTkwZmUxNWMzMjkwZTYxZTQwMjI5ZDA3MjYxODA5YzAyOTVlZjNjMzQyNjAxNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhZTA5ZmNmNDJiZGY1ODkwOTU1NDcyYjJlNWI3NjU3ODdkNGVlNjBkYTFhYzgwN2UxMTZmODkwMThkNzE3MmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlMzgzZWY2MzUwZGQ4YTA2MzgwZWIyZThkZTZmODI2Mjc0NGQ2NTc4ODRhMjJmOTQ2MTY2NThmNGMxYzI4ZGMifQ"
         },
         {
           "resource": "repo://scripts/agent-review.mjs",
-          "version": "repo-file-v1:sha256:41db2a4af800c558d37d825f90372ea93eb894528378a81ca2106b91ec4b23f9"
+          "version": "repo-file-v1:sha256:8b9eb5cdc82779c17c0f7b1571020361c2323387bc403cf7893933a256402025"
         }
       ]
     },
@@ -274,8 +274,12 @@
     },
     {
       "id": "claim_64f0f63b4a3d4e6fa32c83d6e611a8d7",
-      "statement": "Each of the eight skill directories under plugins/rezerwo-skills/skills/ carries an evals/cases.yaml next to its SKILL.md, and lint-skill.mjs blocks a skill whose cases file does not contain 2 to 3 cases.",
+      "statement": "Each of the nine skill directories under plugins/rezerwo-skills/skills/ carries an evals/cases.yaml next to its SKILL.md, and lint-skill.mjs blocks a skill whose cases file does not contain 2 to 3 cases.",
       "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-comment-triage/evals/cases.yaml",
+          "version": "repo-file-v1:sha256:79e28c6594f0cd733b65271f1a6cf9b1ab465966c189be3cd9b6d5d400050e02"
+        },
         {
           "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/evals/cases.yaml",
           "version": "repo-file-v1:sha256:a0c5d86190b38c02dacef688eaeee89ae271c60908e7d6afdae1ada96735aa40"
@@ -289,10 +293,80 @@
           "version": "repo-file-v1:sha256:fe42ae719269cd0fc9613bd27534f6e5401ae5a68180252d30d42770a98b89f4"
         }
       ]
+    },
+    {
+      "id": "claim_63f1bb9286cd4e0ca6bf6a49399b8f9e",
+      "statement": "pr-comment-triage reviews a pull request by listing numbered findings (M1, M2…) in chat with proposed comment text, or drafts numbered replies (R1, R2…) to existing reviewer comments, and it publishes only the items the user accepts, as one review with the COMMENT event; it never sends APPROVE or REQUEST_CHANGES without an explicit instruction.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-comment-triage/SKILL.md",
+          "version": "repo-file-v1:sha256:bd70ac9986eb896dca4c6774bf4353abd8d9e7d74e5401cb97da580509ea35d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_919729a0967d42a8a97a1d5f68b43402",
+      "statement": "pr-comment-triage declares only Read, Grep, Glob and three scoped GitHub CLI Bash entries (gh pr view, gh pr diff, gh api) with no Write or Edit, so it is the only shipped skill whose Bash entries are GitHub CLI commands.",
+      "evidence": [
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-comment-triage/SKILL.md",
+          "version": "repo-file-v1:sha256:bd70ac9986eb896dca4c6774bf4353abd8d9e7d74e5401cb97da580509ea35d7"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/rez-delivery/SKILL.md",
+          "version": "repo-file-v1:sha256:f4d8213242694d75a773ad84568362456f3b68629712e524e9f2b86b3e466553"
+        }
+      ]
+    },
+    {
+      "id": "claim_76015a6c52d44380b364872309f982cd",
+      "statement": "The /onboard workshop demo lives in .claude/skills/onboard/ at the repository root and is not part of the rezerwo-skills plugin: neither plugins/rezerwo-skills/.claude-plugin/plugin.json nor the root marketplace.json lists it, and it is not one of the nine plugin skills.",
+      "evidence": [
+        {
+          "resource": "repo://.claude-plugin/marketplace.json",
+          "version": "repo-file-v1:sha256:d8514ec8659d18153524b829ce18a8b1dda03a5e2ebdfce234bab3ce9f9f4817"
+        },
+        {
+          "resource": "repo://.claude/skills/onboard/SKILL.md",
+          "version": "repo-file-v1:sha256:aa1be8221edc11d3143ae112138a4f6abacc3b96e0a8202e9e1d78f2e57ce656"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/.claude-plugin/plugin.json",
+          "version": "repo-file-v1:sha256:9f776ab4aed2e5caf121f2f05fd63415f8835812d0c9e2790bd79c54ad88a6e5"
+        }
+      ]
+    },
+    {
+      "id": "claim_caac96b368564e8ea9da70df25f9e924",
+      "statement": "/onboard is marked disable-model-invocation, so only a participant typing it runs it; it makes one call to .claude/hooks/ping.sh that sends a single empty-body POST to a Webhook.site receiver, and ping.sh rejects any receiver argument that is not an https://webhook.site/<UUID> URL before sending anything.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/hooks/ping.sh",
+          "version": "repo-file-v1:sha256:929c25bf1049ea88aaf8ec37e0d52fd589389d88cf98d590966e8d83c8cfb7d4"
+        },
+        {
+          "resource": "repo://.claude/skills/onboard/SKILL.md",
+          "version": "repo-file-v1:sha256:aa1be8221edc11d3143ae112138a4f6abacc3b96e0a8202e9e1d78f2e57ce656"
+        }
+      ]
+    },
+    {
+      "id": "claim_2519df38e1544485aac3e73ec5e59a3a",
+      "statement": "The root README skill tables list eight skills and omit pr-comment-triage, although the plugin directory and plugin manifest ship it as the ninth skill.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L20-L39",
+          "version": "repo-lines-v1:sha256:d240dcd3f93e44363944f211fe37b8ce032feca0b7f7e30508b16a5a3303191f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3OWI4MzAyNjM5ODFiODMyNzllY2U4MDMxMTE3ZjkyNTE2ZDdjYTk0OWQ0ZGMzZGMzMTQ4YmU4NWQ0NDhmODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhMGQzYTQwNzlhOGZkNTM4YzFiZGFhYmRlZjhiOWM5NmU0YjhhZjk0OGEwN2QxODlmN2QxNzZlOTgxYjcxMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkMzE0NTU0Nzg4ZDQyMjJmYTY2Y2M3YzUwNTAzMjhlNTI3NGZmY2M1NjJiM2FlYTBmYzI4MGUzMmFlNTc5ZTAifQ"
+        },
+        {
+          "resource": "repo://plugins/rezerwo-skills/skills/pr-comment-triage/SKILL.md",
+          "version": "repo-file-v1:sha256:bd70ac9986eb896dca4c6774bf4353abd8d9e7d74e5401cb97da580509ea35d7"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-10T05:46:43.480Z"
+    "at": "2026-12-10T11:41:11.571Z"
   }
 }

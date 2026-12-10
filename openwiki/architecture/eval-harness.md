@@ -5,12 +5,14 @@ description: How scripts/run-eval.mjs evaluates a skill case by case against a b
 tags: [eval, skills, run-eval, judge, budget, sandbox, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T05:46:43.480Z
+    at: 2026-12-10T11:41:11.571Z
 sources:
   - id: openwiki-source-b27de6cbc17c225c5a526564
     resource: repo://.github/workflows/skill-check.yml
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
+  - id: openwiki-source-776aae747fed6e109d55f744
+    resource: repo://plugins/rezerwo-skills/skills/rez-plan/evals/cases.yaml
   - id: openwiki-source-0b57bff0f6f791bc99537cdc
     resource: repo://prompts/judge.md
   - id: openwiki-source-bdd61b3c0e6684d623ba06a4
@@ -33,12 +35,12 @@ sources:
     resource: repo://test/ci-scripts.test.mjs
   - id: openwiki-source-eb634a8f92d7eeddb3b37838
     resource: repo://test/leak-probe.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T11:41:11.571Z" }
 ---
 
 # Skill Eval Harness (run-eval.mjs)
 
-`scripts/run-eval.mjs` is the evaluation harness for skills in this repository. For every case in a skill's `evals/cases.yaml` it runs the agent once per variant (the candidate skill and a reference: the baseline skill or no skill), scores both outputs with deterministic checks and a blind judge, and writes a JSON summary. The eval is information for the author and the reviewer. It is not a merge condition: the required `gate` check covers lint and the security review only (see [repository overview](repository-overview.md) and the README's "Jak działa kontrola skilli" section).
+`scripts/run-eval.mjs` is the evaluation harness for skills in this repository. For every case in a skill's `evals/cases.yaml` it runs the agent once per variant (the candidate skill and a reference: the baseline skill or no skill), scores both outputs with deterministic checks and a blind judge, and writes a JSON summary. The eval is information for the author and the reviewer. It is not a merge condition: the required `gate` check covers lint and the security review only, so a failing eval job, a skill that does not beat its reference, or a preflight rejection never blocks the PR. The `report` job only publishes the eval results in the PR comment (see [repository overview](repository-overview.md) and the README's "Jak działa kontrola skilli" section).
 
 The harness is invoked in two places: by hand, with a local skill directory, and by the `eval` job of the `skill-check` workflow, once per changed skill. The surrounding pipeline is described in [Skill check pipeline](../operations/skill-check-pipeline.md); this page covers what happens inside one eval run and how the CI job wraps it.
 
@@ -60,6 +62,23 @@ The skill name is the basename of the skill directory. The mode is decided once 
 Results are reported with Polish labels that match the PR comment: `Przed` (before, main) and `Po` (after, PR) in baseline mode, and `Bez skilla` (without skill) and `Ze skillem` (with skill) in without mode. The labels are cosmetic; the JSON keys are `candidate` and `reference`.
 
 The loader reads `evals/cases.yaml` through `loadCases` in `scripts/lib/skill.mjs`. A missing file or missing `cases` key ends the run with exit code 2 before any model call. If a fixture or setup patch is missing, `prepareWorkspace` throws and the process exits with a non-zero code.
+
+## Case format (`evals/cases.yaml`)
+
+Each skill ships its own `evals/cases.yaml` with a top-level `cases` list. `lint-skill.mjs` requires 2 to 3 cases per skill and checks each one before a run; the rules below are the ones a contributor must satisfy.
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | yes | Unique case id, lowercase letters, digits and hyphens. Used in file names and reports. |
+| `fixture` | yes | Name of the directory under the fixtures root (`trusted/fixtures` in CI) that is copied as the agent's input. Lowercase letters, digits and hyphens. |
+| `setup` | no | Name of a patch in the fixture's `patches/` directory. It is applied before the agent runs and is not counted as the agent's change. |
+| `with_skills` | no | Names of helper skills from the plugin, installed in both variants (see below). |
+| `prompt` | yes | The task given to the agent, and also shown to the judge under `## Zadanie`. |
+| `output` | no | What is graded: a workspace-relative file path or the literal `@diff`. Without it, the agent's final answer is graded. |
+| `checks` | no | Deterministic checks, each with `type` (`contains`, `not_contains`, `regex`, `max_chars`), `value`, and optional `flags` and `description`. |
+| `rubric` | yes | At least one criterion, each a sentence the judge scores from 0 to 2. |
+
+The maximum case score is the number of checks plus twice the number of rubric criteria. Keep rubric items specific enough for the judge to decide them from the answer alone, because the judge does not see the workspace.
 
 Environment variables control the models and money limits:
 
@@ -90,7 +109,7 @@ A case may list `with_skills`, the names of other skills from this repository's 
 
 `prepareWorkspace` builds a fresh directory for every variant run, and a separate one for every judge call. The steps are:
 
-1. Copy the fixture (`fixtures/<case.fixture>`, in practice `mini-app`) recursively, skipping symbolic links. The fixture is input only: a directory with the mini-app code, tickets, decisions, acceptance criteria, and a `patches/` directory.
+1. Copy the fixture (`fixtures/<case.fixture>`, in practice `mini-app`) recursively, skipping symbolic links. The fixture is input only; its contents matter to the harness only as the agent's starting state and its `patches/` directory.
 2. If the case has a `setup` value, apply `patches/<setup>.patch` with `git apply` and save the same patch as `changes.diff` in the workspace root.
 3. Remove `patches/` and `.claude/` from the workspace, so the agent sees neither the patch library nor any project configuration from the fixture.
 4. For `output: "@diff"` only, take a baseline snapshot (see below).
@@ -100,7 +119,7 @@ A case may list `with_skills`, the names of other skills from this repository's 
 
 Because the setup patch is applied before the snapshot in step 4, it is not counted as the agent's change.
 
-For `output: "@diff"`, the workspace also gets a private git history. The harness creates a separate git directory outside the workspace, runs `git init`, `add -A`, and `commit` on the state after step 3, before the settings file and the skill copies are written. The git directory is kept out of the agent's view, and the `.claude` directory is excluded from the final diff. Git runs with a clean environment (`HOME=/nonexistent`, `GIT_CONFIG_NOSYSTEM=1`, `GIT_CONFIG_GLOBAL=/dev/null`), and with `core.hooksPath` set to `/dev/null`, `core.fsmonitor=false`, and `core.attributesFile` set to `/dev/null`. The diff is taken with `--no-textconv` and `--no-ext-diff`. After the agent finishes, the harness stages everything except `.claude` and takes `git diff --cached`. The result is the diff of the agent's changes against the start state.
+For `output: "@diff"`, the workspace also gets a private git history. The harness creates a separate git directory outside the workspace, runs `git init`, `add -A`, and `commit` on the state after step 3, before the settings file and the skill copies are written. The git directory is kept out of the agent's view, and the `.claude` directory is excluded from the final diff. Because the start commit is taken before any skill is installed, the diff contains only what the agent changed in the fixture copy, and the `@diff` output never shows the skill files or the `.git` configuration. Git runs with a clean environment (`HOME=/nonexistent`, `GIT_CONFIG_NOSYSTEM=1`, `GIT_CONFIG_GLOBAL=/dev/null`), and with `core.hooksPath` set to `/dev/null`, `core.fsmonitor=false`, and `core.attributesFile` set to `/dev/null`. The diff is taken with `--no-textconv` and `--no-ext-diff`. After the agent finishes, the harness stages everything except `.claude` and takes `git diff --cached`. The result is the diff of the agent's changes against the start state.
 
 In CI the adapter in step 7 replaces the installed `SKILL.md` with a frontmatter that holds only `name` and `description`, plus one instruction line telling the model to read `.eval-instructions.md` in the same directory. The original body is written to that file unchanged. The same adapter is applied to the candidate and to the baseline, so both variants present the skill in the same form, and the `allowed-tools` field is not present in the installed file.
 
@@ -200,7 +219,7 @@ Within a case, the limits are per call:
 
 The agent calls also have a 300-second default timeout in `runClaude`, after which the child process gets `SIGTERM`. The judge has its own 120-second timeout. Each variant's `costUsd` and token usage come from the final `result` event of the run. The judge's cost is added to the run total but is not part of either variant's cost.
 
-In CI, the eval step sets `EVAL_BUDGET_USD` from the repository variable with a default of 2, and the `eval` job loops over the changed skills, running one `run-eval.mjs` invocation per skill, under a 30-minute job timeout. Each invocation has its own spend counter.
+In CI, the eval step sets `EVAL_BUDGET_USD` and `EVAL_CASE_BUDGET_USD` from the repository variables `vars.EVAL_BUDGET_USD` and `vars.EVAL_CASE_BUDGET_USD`, with defaults of 2 and 0.5. The `eval` job loops over the changed skills, running one `run-eval.mjs` invocation per skill, under a 30-minute job timeout. Each invocation has its own spend counter, so `EVAL_BUDGET_USD` is a per-skill limit in CI, not a limit for the whole job.
 
 ## Isolation and tool permissions
 
@@ -221,7 +240,7 @@ The workflow is `.github/workflows/skill-check.yml`. It runs on `pull_request_ta
 
 - It depends on `detect` and `security`, and runs when `detect` succeeded and at least one skill changed. It runs even when `security` failed; only its model step depends on `security`. The workflow has no `run-eval` label condition and no same-repository condition for this job.
 - It checks out the base commit as `trusted` and the PR head as `pr`. It runs the scripts and the fixtures from `trusted` (`--fixtures trusted/fixtures`), and it reads the skill from `pr`.
-- Before any model call, it runs `scripts/eval-preflight.mjs` from the trusted checkout, with no secrets in that step. The preflight rejects the skill directory if it contains symbolic links, hidden paths, executables, or files other than Markdown and YAML. It also rejects Claude configuration files, dynamic shell syntax (`` !` `` and fenced `` ```! ``), and any `SKILL.md` frontmatter field other than `name`, `description` and `allowed-tools`. Reasons are written to `out/evals/eval-errors.txt`, and the failed step stops the job's later steps, so no model runs.
+- Before any model call, it runs `scripts/eval-preflight.mjs` from the trusted checkout. That step has no secret in its environment, so the preflight runs without credentials. The preflight rejects the skill directory if it contains symbolic links, hidden paths, executables, or files other than Markdown and YAML. It also rejects Claude configuration files, dynamic shell syntax (`` !` `` and fenced `` ```! ``), and any `SKILL.md` frontmatter field other than `name`, `description` and `allowed-tools`. Reasons are written as a JSON array to `out/evals/eval-errors.txt`, and the failed step stops the job's later steps, so no model runs. The `report` job then shows these reasons in place of eval results.
 - The model step (`ANTHROPIC_API_KEY` is set only here) runs only when `security` succeeded. For each changed skill it adds `--baseline trusted/<skill>` when `trusted/<skill>/SKILL.md` exists, and otherwise runs in without mode. It writes one JSON summary per skill. A failing eval only produces a warning, so the other skills still run.
 
 The `report` job runs with `always()` after `lint`, `security` and `eval`. It builds one PR comment from the lint, security and eval JSON files and upserts it by a hidden marker, replacing the previous bot comment body. An eval section from an earlier commit is therefore not kept. The comment includes the eval section only when the current run produced eval results; otherwise it shows the preflight errors or a message that the eval was skipped. The `gate` job requires only lint and security to succeed.

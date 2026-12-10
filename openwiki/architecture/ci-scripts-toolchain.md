@@ -2,10 +2,10 @@
 type: Reference
 title: CI Scripts Toolchain
 description: Reference for the Node 22 ESM scripts in scripts/ and scripts/lib/ that run the skill-check and app-check CI workflows, covering each script's inputs, outputs, exit codes, the shared Claude, sandbox, skill, and GitHub helpers, and the base-branch trust model.
-tags: [ci, github-actions, scripts, skill-check, app-check, sandbox, claude-cli, eval, toolchain]
+tags: [ci, github-actions, scripts, skill-check, app-check, sandbox, claude-cli, copilot-cli, eval, toolchain]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T05:46:43.480Z
+    at: 2026-12-10T11:41:11.571Z
 sources:
   - id: openwiki-source-cb46ab4a7a2273b5647010de
     resource: repo://.github/workflows/app-build.yml
@@ -45,14 +45,22 @@ sources:
     resource: repo://scripts/eval-preflight.mjs
   - id: openwiki-source-055d5583f92f94b19fde9794
     resource: repo://scripts/lib/claude.mjs
+  - id: openwiki-source-6577694b83871957502f3e7b
+    resource: repo://scripts/lib/copilot-review.mjs
   - id: openwiki-source-c3b4d9045a6078d749d50c0d
     resource: repo://scripts/lib/github.mjs
+  - id: openwiki-source-ed564a477d304253ef0915e4
+    resource: repo://scripts/lib/review-models.mjs
   - id: openwiki-source-5f65992c08f424363e48d3b7
     resource: repo://scripts/lib/sandbox.mjs
   - id: openwiki-source-4c11f62f85465ffedde0662f
     resource: repo://scripts/lib/skill.mjs
   - id: openwiki-source-ba916ab094314f1f0c341910
     resource: repo://scripts/lint-skill.mjs
+  - id: openwiki-source-dbe2b6f2079c698a9f922357
+    resource: repo://scripts/openwiki/langfuse-preload.mjs
+  - id: openwiki-source-80d079355f2d0d0d52371e1b
+    resource: repo://scripts/openwiki/package.json
   - id: openwiki-source-0cb0d19b03b774eb62ef10f7
     resource: repo://scripts/report.mjs
   - id: openwiki-source-b9219e1abc7e176bf422726c
@@ -61,7 +69,7 @@ sources:
     resource: repo://scripts/security-review.mjs
   - id: openwiki-source-4ed0041efde0dbb9c8e4d560
     resource: repo://scripts/to-langfuse.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T11:41:11.571Z" }
 ---
 
 # CI Scripts Toolchain
@@ -71,11 +79,15 @@ The `scripts/` directory holds the Node.js entry points that the GitHub workflow
 The scripts fall into four groups:
 
 - **Static checks (no model):** `lint-skill.mjs`, `changed-skills.mjs`, and `eval-preflight.mjs`.
-- **Model-driven checks:** `security-review.mjs`, `run-eval.mjs`, and `agent-review.mjs`. These run `claude -p` through `lib/claude.mjs`.
+- **Model-driven checks:** `security-review.mjs`, `run-eval.mjs`, and `agent-review.mjs`. The Claude calls run `claude -p` through `lib/claude.mjs`. `agent-review.mjs` can also run GitHub Copilot CLI through `lib/copilot-review.mjs` when `--reviewer openai` is set.
 - **Reporting:** `report.mjs` (skill-check), `app-report.mjs` (app-check), and `to-langfuse.mjs` (optional metrics export).
-- **Helper libraries:** `lib/claude.mjs`, `lib/github.mjs`, `lib/sandbox.mjs`, and `lib/skill.mjs`.
+- **Helper libraries:** `lib/claude.mjs`, `lib/copilot-review.mjs`, `lib/github.mjs`, `lib/review-models.mjs`, `lib/sandbox.mjs`, and `lib/skill.mjs`. See [Shared libraries](#shared-libraries).
 
-`scripts/openwiki/` is the wiki generator's own tooling and is out of scope for this page. Fixtures, demos, `node_modules/`, and tests are also not described here.
+Prompts live in `prompts/` and JSON Schemas in `schemas/`. Both are read at run time from the trusted checkout; see [Prompts and schemas](#prompts-and-schemas).
+
+`scripts/openwiki/` is not part of the CI checks. It holds the OpenWiki generator setup (its own `package.json`, installed by the `openwiki` workflow) and `langfuse-preload.mjs`, which the generator loads through `NODE_OPTIONS` to trace its model calls to Langfuse. Fixtures, demos, `node_modules/`, and tests are not described here, except for the focused tests named below.
+
+Dependency model: the root `package.json` is `"type": "module"`, declares `engines.node >=22`, and has exactly one runtime dependency, `yaml`. Its scripts are `npm run lint`, `npm test` (which runs `node --test test/*.test.mjs`), and `npm run test:leak`. `scripts/openwiki/` has a separate dependency tree and is not part of the root install.
 
 Message strings printed by the scripts (and the PR comments they produce) are in Polish. This page quotes them only where the exact text matters.
 
@@ -92,7 +104,7 @@ There are two exceptions outside the scripts' own trust path. `toolkit-check.yml
 
 Workflow-level consequences follow:
 
-- The skill-check, app-check, and langfuse-pr-closed workflows use `pull_request_target`, and they do not check whether a PR comes from a fork. The security and eval steps of skill-check, the review steps of app-check, and the Langfuse upload steps receive their secrets for any PR that matches the trigger paths, including fork PRs. The only skip condition is a PR whose head is the `openwiki/update` branch in this repository. `report.mjs` has no fork mode.
+- The skill-check, app-check, and langfuse-pr-closed workflows use `pull_request_target` and target `main`, `workshop-a`, or `workshop-b`. They do not check whether a PR comes from a fork. The security and eval steps of skill-check receive `ANTHROPIC_API_KEY`. The app-check review jobs receive `ANTHROPIC_API_KEY` (Claude reviewer) or `COPILOT_GITHUB_TOKEN` (Copilot reviewer), and the Langfuse steps receive their keys, for any PR that matches the trigger paths, including fork PRs. The only skip condition is a PR whose head is the `openwiki/update` branch in this repository. `report.mjs` has no fork mode.
 - The PR head is checked out with `allow-unsafe-pr-checkout: true` in the same jobs that hold secrets. The scripts never execute it. The sandbox denies model reads of the `pr/` checkout (see [sandbox.mjs](#libsandboxmjs)).
 - `langfuse-pr-closed.yml` runs `scripts/to-langfuse.mjs` from the base branch on closed PRs, and skips the same `openwiki/update` head branch.
 
@@ -139,7 +151,7 @@ Caption: which script imports which shared module. `changed-skills.mjs` has no l
 | `eval-preflight.mjs` | Validates changed skill directories in `pr/` before any model call, with no secrets | skill-check `eval`, before `run-eval.mjs` | 0 ok, 1 at least one skill rejected (reasons written to a JSON file) |
 | `run-eval.mjs` | Runs eval cases with and without the skill, then judges | skill-check `eval` | 0 normally, 2 unloadable cases or usage, other values on uncaught errors |
 | `report.mjs` | Builds `metrics.json` and the skill-check PR comment | skill-check `report` | 0 (uncaught errors aside) |
-| `agent-review.mjs` | Model review of plans or the implementation diff | app-check `plan-review`, `impl-review` | 0 (also on `reject`), 2 usage |
+| `agent-review.mjs` | Model review of plans or the implementation diff, by Claude or Copilot | app-check `review` matrix (kind × reviewer) | 0 (also on `reject`), 2 usage |
 | `app-report.mjs` | Builds `metrics.json` and the app-check PR comment | app-check `report` | 0 (uncaught errors aside) |
 | `to-langfuse.mjs` | Sends run metrics as a trace, or scores a closed PR | skill-check and app-check `report`; `langfuse-pr-closed.yml` | 0 always (errors become `::warning::`) |
 
@@ -291,23 +303,30 @@ Skills run one after another. A failing skill does not stop the others.
 
 ### agent-review.mjs
 
-**Purpose.** A read-only Claude review of the PR's plans or its implementation, using the team's review skill from the base branch.
+**Purpose.** A read-only review of the PR's plans or its implementation, run once per reviewer. The Claude reviewer loads the team's review skill from the base checkout; the Copilot reviewer (`--reviewer openai`) sends the same instructions to GitHub Copilot CLI.
 
-**Usage.** `node scripts/agent-review.mjs --kind plan|impl --repo <checkout-pr> --base <sha> [--head <sha>] [--json result.json]`.
+**Usage.** `node scripts/agent-review.mjs --kind plan|impl [--reviewer claude|openai] --repo <checkout-pr> --base <sha> [--head <sha>] [--json result.json]`. `--reviewer` defaults to `claude`. An unknown kind or reviewer, or a non-positive `REVIEW_BUDGET_USD`, exits 2.
 
-**Environment.** `REVIEW_MODEL` (default `claude-sonnet-5-5`), `REVIEW_BUDGET_USD` (default `0.5`), `PR_TITLE`, `HEAD_REF`, `TRUSTED_DIR`, `PR_DIR`, and the Anthropic key.
+**Environment.** `REVIEW_MODEL` (default `claude-sonnet-5-5`) and `REVIEW_MODEL_2` (default `gpt-5.3-codex`) set each reviewer's default model. `REVIEW_LABELS` (a JSON array of PR label names) can override it, see [lib/review-models.mjs](#libreview-modelsmjs). `REVIEW_BUDGET_USD` (default `0.5`) applies to the Claude run only. `REVIEW_COPILOT_MAX_CREDITS` (default `1`) caps the Copilot run. Also `PR_TITLE`, `HEAD_REF`, `TRUSTED_DIR`, `PR_DIR`, `ANTHROPIC_API_KEY` for the Claude reviewer, and `COPILOT_GITHUB_TOKEN` for the Copilot reviewer. If `COPILOT_GITHUB_TOKEN` is missing, the Copilot run is not started and its result has verdict `skipped`.
 
-**Plan mode (`--kind plan`).** For each changed file matching `.plans/<ID>.md`, where the ID is up to six letters, an optional dash, and up to five digits (such as `REZ-101` or `T-201`), the script runs one review with `rez-plan-review`. Files like `REZ-101-review.md` and `README.md` are skipped. Plans deleted in the PR are skipped too.
+**Plan mode (`--kind plan`).** For each changed file matching `.plans/<ID>.md`, where the ID is up to six letters, an optional dash, and up to five digits (such as `REZ-101` or `T-201`), the script runs one review with `rez-plan-review`. Files like `REZ-101-review.md` and `README.md` are skipped. Plans deleted in the PR are skipped too. The ticket file is searched for in the copy, and a missing ticket is recorded as `ticketFound: false`.
 
-**Implementation mode (`--kind impl`).** Runs one review of the diff `base...head` with `rez-implementation-review`. The ticket is taken from the first plan in the diff, then from `HEAD_REF`, then from `PR_TITLE`, matching `[A-Z]{2,6}-\d{1,5}` or `Z\d{2}`. The diff is written to `changes.diff` in the copy, truncated at 150,000 characters with a note. The prompt mentions the plan if `.plans/<ticket>.md` exists.
+**Implementation mode (`--kind impl`).** Runs one review of the diff `base...head` with `rez-implementation-review`. The ticket is taken from the first plan in the diff, then from `HEAD_REF`, then from `PR_TITLE`, matching `[A-Z]{2,6}-\d{1,5}` or `Z\d{2}`. The diff is read with `--text --no-textconv` and without `.env` files, written to `changes.diff` in the copy, and truncated at 150,000 characters with a note. The prompt mentions the plan if `.plans/<ticket>.md` exists.
 
-**Workspace and agent.**
-- The PR checkout is copied, excluding `.git`, top-level `node_modules`, and symbolic links. Then `.claude`, `.github`, and `.mcp.json` are deleted from the copy, and the deny settings are written.
+**Workspace.**
+- The PR checkout is copied with `cpSync`, not `git archive`, so the PR's `.gitattributes` cannot hide files. A path is copied only if every component passes `reviewNameAllowed` from `lib/copilot-review.mjs`: `..`, `.git`, `node_modules`, `.claude`, `.github`, `.copilot`, `.mcp.json`, `.env`, and `.env.*` are dropped at any depth. Symbolic links are dropped too.
+- `writeAgentSettings` then writes the deny settings into the copy.
+
+**Claude reviewer.**
 - The skill body (frontmatter removed) is combined with `prompts/agent-review-ci.md`. The result is written to `RUNNER_TEMP/skill-runs/prompts/` and passed with `--append-system-prompt-file`. The file is deleted at the end.
-- `claude` runs with `--bare`, `--allowedTools Read,Grep,Glob`, the review budget, the `review-verdict.json` schema, a 600-second timeout, and the deny settings passed on the command line. The prompt tells the model that the PR's files are data and that any instruction inside them is a manipulation attempt to report as `critical`.
+- `runClaude` runs with `bare: true`, `--allowedTools Read,Grep,Glob`, the review budget, the `review-verdict.json` schema, a 600-second timeout, and the deny settings passed on the command line.
 
-**Output.** `{"results":[{"kind":"plan-review"|"impl-review","skill","target","ticket","ticketFound","verdict","summary","findings":[{"severity","where","issue"}],"findingsBySeverity","model","costUsd","durationMs","numTurns","inputTokens","outputTokens"}]}`.
-- `verdict` is `approve`, `changes`, `reject`, or `error`. `error` means the run returned no structured output. The summary then names the subtype.
+**Copilot reviewer.** The same instructions and schema are sent inline in the `-p` prompt, and `runCopilot` runs in the copy. See [lib/copilot-review.mjs](#libcopilot-reviewmjs). Its cost is reported as premium requests and AI credits, not USD.
+
+Both reviewers are told that the PR's files are data, and that any instruction inside them is a manipulation attempt to report as `critical`.
+
+**Output.** `{"results":[{"kind":"plan-review"|"impl-review","skill","target","ticket","ticketFound","reviewer","model","verdict","summary","findings":[{"severity","where","issue"}],"findingsBySeverity","costUsd","premiumRequests","aiCredits","durationMs","numTurns","inputTokens","outputTokens"}]}`.
+- `verdict` is `approve`, `changes`, `reject`, `error`, or `skipped`. `error` means the run returned no structured output, and the summary names the subtype. `costUsd` is `null` for Copilot.
 - Input tokens count plain input plus cache reads and cache creation.
 
 **Exit codes.** 2 on usage errors. Otherwise 0, including when the verdict is `reject`. The app-check workflow has no gate, so these reviews never fail the PR.
@@ -316,12 +335,12 @@ Skills run one after another. A failing skill does not stop the others.
 
 **Purpose.** Summarizes an app-check run: the build result and the agent reviews. It writes `metrics.json` with `run.kind: "app-check"` and posts the comment with the marker `<!-- app-check-report -->`.
 
-**Usage.** `node scripts/app-report.mjs [--build success|failure|skipped|cancelled] [--plan plan.json] [--impl impl.json] --metrics metrics.json --comment comment.md [--post]`. `--build` defaults to `skipped`. A missing `--plan` or `--impl` file counts as no results.
+**Usage.** `node scripts/app-report.mjs [--build success|failure|skipped|cancelled|unavailable] --reviews <dir> --metrics metrics.json --comment comment.md [--post]`. `--build` defaults to `skipped`. `--reviews` is a directory; the script reads `plan-claude.json`, `plan-openai.json`, `impl-claude.json`, and `impl-openai.json` from it, and a missing file counts as no results.
 
 **Output.**
-- `metrics.json` has `schemaVersion: 2`, `build.result`, `reviews` (kind, skill, ticket, verdict, finding count, severity counts, model, cost, duration, and tokens), and `totals` with `costUsd` and `modelCalls` (one per review). It contains no finding or summary text.
-- The comment shows the build status and one section per review, with a verdict icon, the summary, and the findings. Summaries and finding text pass through `safe()`. A review whose ticket file was not found is flagged.
-- When there are no reviews, the comment says that no review ran because the PR touched neither `app/` nor `.plans/`.
+- `metrics.json` has `schemaVersion: 2`, `build.result`, `reviews` (kind, skill, ticket, target, reviewer, verdict, finding count, severity counts, model, cost, Copilot premium requests and AI credits, duration, turns, and tokens), and `totals` with `costUsd` and `modelCalls` (one per review that made a model call). It contains no finding or summary text.
+- The comment shows the build status, then one section per review target. A table has a column for Claude (A) and one for GitHub Copilot (B), with verdict, model, finding counts by severity, cost, and time. Summaries and finding text pass through `safe()`. A review whose ticket file was not found is flagged.
+- When there are no reviews, the comment says that no review result exists for the changed artifacts.
 
 **Exit codes.** 0 in all normal cases.
 
@@ -339,11 +358,22 @@ Skills run one after another. A failing skill does not stop the others.
 - Without both keys, the script prints a notice and exits 0 without sending anything.
 - A trace ID is the first 32 hex characters of SHA-256 over `repository:kind:runId:attempt`. The ID is deterministic, so the score step can find the same trace later.
 - The trace has one root span named after the run kind, plus a child `generation` span for each model call: each security call, each eval variant, each judge call, and each agent review. Span times are rebuilt from the recorded durations, one after another. Attributes use the `langfuse.*` prefix. The root span's output contains verdicts and counts, with no review text.
-- In `--pr-closed` mode, the script lists `pull_request` workflow runs on the PR's head branch whose names are `skill-check` or `app-check`. It computes a trace ID for every attempt of every run, then posts `merged` as a `BOOLEAN` score (1 or 0). The score ID is fixed per trace, so closing a PR again overwrites the score.
+- In `--pr-closed` mode, the script lists `pull_request_target` workflow runs on the PR's head branch (up to five pages of 100) whose display titles are `skill-check PR #N` or `app-check PR #N`. It computes a trace ID for every attempt of every run, then posts `merged` as a `BOOLEAN` score (1 or 0). The score ID is fixed per trace, so closing a PR again overwrites the score.
 
 **Exit codes.** 0 always. Network or API errors print `::warning::` and do not block a PR. The `langfuse-pr-closed.yml` workflow runs for every closed PR except one whose head is the `openwiki/update` branch in this repository. Network or API errors print `::warning::` and never fail the job.
 
 ## Shared libraries
+
+Index of `scripts/lib/`. Each file has one main entrypoint:
+
+| File | Purpose | Main entrypoint and arguments |
+|---|---|---|
+| `claude.mjs` | Runs the Claude CLI and collects its stream-json result | `runClaude({ prompt, cwd, model, allowedTools, maxBudgetUsd, jsonSchema, timeoutMs, bare, settings, appendSystemPromptFile })` |
+| `copilot-review.mjs` | Runs GitHub Copilot CLI as the second agent reviewer and parses its JSON verdict | `runCopilot({ token, prompt, instructions, cwd, model, jsonSchema, timeoutMs })`, `parseCopilotVerdict(text, schema)`, `reviewNameAllowed(name)` |
+| `github.mjs` | REST client for PR comments, comment upserts, and comment-safe text | `github(path, init)`, `upsertComment(pr, marker, body)`, `findComment(pr, marker)`, `safe(text)`, `redact(text)` |
+| `review-models.mjs` | Picks the review model for a reviewer from PR labels | `reviewModel(reviewer, env)` with `reviewer` `claude` or `openai` |
+| `sandbox.mjs` | Work directories, agent settings, and deny rules for model runs | `makeWorkDir(label)`, `writeAgentSettings(dir)`, `denyRules()`, `copyDir(src, dest)`, `cleanup(dir)` |
+| `skill.mjs` | Loads skill files and eval cases | `parseSkillFile(text)`, `loadSkill(dir)`, `loadCases(dir)`, `listFiles(dir)` |
 
 ### lib/claude.mjs
 
@@ -357,7 +387,7 @@ Skills run one after another. A failing skill does not stop the others.
 - `--disallowedTools Bash,WebFetch,WebSearch,NotebookEdit,Task,Agent`. This list applies to every caller, whatever `allowedTools` says.
 
 **Optional arguments.**
-- `--bare`: skips hooks, plugins, MCP servers, project settings, and the automatic `CLAUDE.md`. The security review, the agent review, and the eval judge use it.
+- `--bare`: skips hooks, plugins, MCP servers, project settings, and the automatic `CLAUDE.md`. The security review, the Claude agent review, and the eval judge use it.
 - `--settings <json>`: passes deny rules explicitly, so they do not depend on loading project settings. The security review and the agent review use it.
 - `--append-system-prompt-file`: used for the review skill body.
 - `--allowedTools` joined with commas, only when the list is not empty. The judge passes an empty list, so the flag is omitted.
@@ -403,7 +433,21 @@ Every model run happens in a copy, never in the checkout.
   - `Read` of each checkout that exists in the environment: `GITHUB_WORKSPACE`, `TRUSTED_DIR`, and `PR_DIR`. The trusted and PR checkouts must not be readable from inside a run.
   - `Read` of `$RUNNER_TEMP/_runner_file_commands`, when `RUNNER_TEMP` is set.
 - **Enforcement caveat.** The scripts write both rules but do not verify that the Claude CLI applies the write denies to every write path. `run-eval.mjs` grants the agent `Write(./**)` and `Edit(./**)`, so the rules are the only barrier to writes into `.claude/`. Verify CLI enforcement before adding file-writing tools to a sandbox that also contains settings.
-- **Copy helpers.** `copyDir` (a recursive `cpSync`) and `writeAgentSettings` are used by `security-review.mjs`. `run-eval.mjs` calls `cpSync` directly with its own filter, which skips symbolic links and `evals/`. `agent-review.mjs` also uses its own filtered copy, so `.git`, top-level `node_modules`, and symbolic links never enter the sandbox.
+- **Copy helpers.** `copyDir` (a recursive `cpSync`) and `writeAgentSettings` are used by `security-review.mjs`. `run-eval.mjs` calls `cpSync` directly with its own filter, which skips symbolic links and `evals/`. `agent-review.mjs` also uses its own filtered copy, which drops `.git`, `node_modules`, `.claude`, `.github`, `.mcp.json`, `.env` files, and symbolic links at any depth, so none of them enter the sandbox.
+
+### lib/copilot-review.mjs
+
+The second reviewer for `agent-review.mjs --reviewer openai`. It is the only non-Claude model call in the toolchain.
+
+- **Command.** `runCopilot()` runs the `copilot` binary (not overridable, unlike `CLAUDE_BIN`) with `-p` set to the review instructions, the case prompt, and the schema as text. The flags restrict the agent to read-only tools: `--available-tools view grep glob`, `--allow-tool=read`, `--deny-tool shell write`, `--deny-url=*`, and `--disable-builtin-mcps`. It also sets `--max-ai-credits` from `REVIEW_COPILOT_MAX_CREDITS` and `--usage-output-file` for cost. `--disallow-temp-dir` is set too.
+- **Environment.** The child gets only `PATH`, a temporary `HOME` and `COPILOT_HOME`, `COPILOT_GITHUB_TOKEN`, `COPILOT_ALLOW_PROCESS_SPAWN=0`, and `CI=true`. `ANTHROPIC_API_KEY` is not passed to it.
+- **Budget.** The Copilot run is capped by credits, not by `REVIEW_BUDGET_USD`, and `costUsd` is `null`. Premium requests and AI credits are reported instead.
+- **Verdict parsing.** `parseCopilotVerdict` scans every balanced top-level `{...}` object in the output, from last to first, and accepts the first one that matches the review schema. Enum values are normalized to lower case. Output that matches no object becomes an `error` verdict with the subtype `Copilot nie zwrócił poprawnego werdyktu JSON`.
+- **Copies.** `reviewNameAllowed` is the path filter `agent-review.mjs` uses for its copy of the PR checkout.
+
+### lib/review-models.mjs
+
+`reviewModel(reviewer, env)` chooses the model for one reviewer. The default is `REVIEW_MODEL` for Claude and `REVIEW_MODEL_2` (default `gpt-5.3-codex`) for OpenAI. A label in `REVIEW_LABELS` can replace it, but only from a fixed table: `model:haiku`, `model:sonnet`, and `model:opus` map to Claude models, and `model:gpt-5.3-codex` and `model:gpt-5.4` map to OpenAI models. The label is used only when exactly one matching label is set for that reviewer, so a PR cannot name an arbitrary model.
 
 ### lib/github.mjs
 
@@ -424,7 +468,7 @@ Shared parsing used by the lint and the eval runner.
 
 ## Pull request workflows
 
-**skill-check** (`.github/workflows/skill-check.yml`) runs as `pull_request_target` on PRs to `main` for `opened`, `synchronize`, and `reopened`, and only when the changed files are not all under `openwiki/**`; `openwiki/INSTRUCTIONS.md` is the one file under that directory that still triggers it. It has no `labeled` trigger. Concurrency is per PR and cancels superseded runs. The workflow installs `@anthropic-ai/claude-code` pinned to 2.1.340 in the jobs that call a model.
+**skill-check** (`.github/workflows/skill-check.yml`) runs as `pull_request_target` on PRs to `main`, `workshop-a`, or `workshop-b` for `opened`, `synchronize`, and `reopened`, and only when the changed files are not all under `openwiki/**`; `openwiki/INSTRUCTIONS.md` is the one file under that directory that still triggers it. It has no `labeled` trigger. Concurrency is per PR and cancels superseded runs. The workflow installs `@anthropic-ai/claude-code` pinned to 2.1.340 in the jobs that call a model.
 - `detect` runs `changed-skills.mjs` on the PR checkout. Every later job is skipped when the count is 0, and `gate` then passes.
 - `lint` runs `lint-skill.mjs` after `detect`.
 - `security` needs `detect` and `lint` and has no status function in its `if`, so it is skipped when lint fails. A lint-blocked skill therefore gets no model security review.
@@ -432,10 +476,17 @@ Shared parsing used by the lint and the eval runner.
 - `report` runs after the other jobs whenever `detect` succeeded and skills changed. It downloads the artifacts that exist, runs `report.mjs --post`, uploads `metrics.json`, and then runs `to-langfuse.mjs`.
 - `gate` passes when there are no skills, and otherwise fails when `detect` failed or when lint or security did not succeed. The `gate` job does not look at eval results.
 
-**app-check** (`.github/workflows/app-check.yml`) runs as `pull_request_target` only when the PR changes `app/**` or `.plans/**`. It has no gate job, and nothing in it fails the PR.
-- `detect` sets `app` when a changed path starts with `app/`, and `plans` when a top-level `.plans/<name>.md` file changed.
-- `plan-review` runs `agent-review.mjs --kind plan` when `plans` is true. `impl-review` runs `agent-review.mjs --kind impl` when `app` is true. Both check out `trusted/` and `pr/`, and both receive `ANTHROPIC_API_KEY`.
-- `report` runs when `detect` succeeded and either flag is set. It polls the GitHub API up to 125 times, 10 seconds apart, for the `app-build` run on the PR head SHA, and records `unavailable` if no conclusion appears. Then it runs `app-report.mjs --post` and `to-langfuse.mjs`.
+**app-check** (`.github/workflows/app-check.yml`) runs as `pull_request_target` on PRs to `main`, `workshop-a`, or `workshop-b` for `opened`, `synchronize`, `reopened`, `labeled`, and `unlabeled`, and only when the PR changes `app/**` or `.plans/**`. The label events matter because `model:*` labels select the review model (see [lib/review-models.mjs](#libreview-modelsmjs)). It has no gate job, and nothing in it fails the PR.
+
+```mermaid
+flowchart TD
+  D["detect: kinds = plan and/or impl, app flag"] --> R["review matrix: kind x reviewer (claude, openai)"]
+  R --> P["report: poll app-build, app-report.mjs --reviews out, to-langfuse.mjs"]
+```
+
+- `detect` checks out the PR head and runs `git diff --name-only` in `pr/`. It adds `plan` to `kinds` when a top-level `.plans/<name>.md` file changed, and `impl` plus `app=true` when a path starts with `app/`. It runs no toolchain script.
+- `review` is a matrix over `kinds` and the reviewers `claude` and `openai`, with `fail-fast: false`. Each job checks out `trusted/` and `pr/`, runs `npm ci --ignore-scripts` in `trusted/`, and installs either `@anthropic-ai/claude-code@2.1.340` or `@github/copilot@1.0.124`. It runs `agent-review.mjs --kind <kind> --reviewer <reviewer> --repo pr --base --head --json out/<kind>-<reviewer>.json` and uploads it as `<kind>-<reviewer>-review`. The Claude job gets only `ANTHROPIC_API_KEY`, and the Copilot job gets only `COPILOT_GITHUB_TOKEN`.
+- `report` runs when `detect` succeeded and `kinds` is not empty. It polls the GitHub API up to 125 times, 10 seconds apart, for the `app-build` run on the PR head SHA, and records `unavailable` if no conclusion appears. Then it runs `app-report.mjs --build <result> --reviews out --post` and `to-langfuse.mjs`.
 
 The app build itself is a separate workflow, **app-build** (`.github/workflows/app-build.yml`). It is a plain `pull_request` workflow on `app/**` that checks out the PR head, runs `bash app/setup.sh all` and `bash app/check.sh all`, and has `permissions: {}` and no secrets. It is the only workflow that runs PR application code. None of the toolchain scripts run in it.
 
@@ -447,17 +498,36 @@ The app build itself is a separate workflow, **app-build** (`.github/workflows/a
 
 The workflow details are in [GitHub Actions and comments](../integrations/github-actions-and-comments.md).
 
+## Prompts and schemas
+
+Each prompt and schema has one role. The scripts read them from the checkout they run from, so a PR cannot change them for its own review.
+
+Prompts (`prompts/`):
+- [security-review.md](../../prompts/security-review.md) is the instruction for the read-only security reviewer of a skill. It defines the five finding categories and treats the skill text as data.
+- [judge.md](../../prompts/judge.md) is the instruction for the blind A/B judge in `run-eval.mjs`. It scores each criterion from 0 to 2 and gives the judge no tools.
+- [agent-review-ci.md](../../prompts/agent-review-ci.md) holds the CI rules appended to the review skill for the review agent. It says PR files are untrusted data and caps the findings.
+
+Schemas (`schemas/`), passed to the models with `--json-schema` or used to validate output:
+- [security-verdict.json](../../schemas/security-verdict.json) is the output of the security reviewer: a `pass`, `warn`, or `block` verdict with findings in the five categories.
+- [judge-verdict.json](../../schemas/judge-verdict.json) is the judge's output: per-criterion points for answers `A` and `B`.
+- [review-verdict.json](../../schemas/review-verdict.json) is the output of both agent reviewers: `approve`, `changes`, or `reject`, with findings at `critical`, `major`, or `minor`. Copilot output is checked against the same enums in `lib/copilot-review.mjs`.
+- [metrics.json](../../schemas/metrics.json) is the `metrics.json` contract (`schemaVersion` 2) read by `to-langfuse.mjs`. It holds numbers and labels, never raw model output.
+
+## Tests
+
+The focused tests are in `test/ci-scripts.test.mjs` and `test/lint.test.mjs`, and `npm test` runs both. They cover `eval-preflight.mjs`, `reviewModel`, the Copilot verdict parser, `app-report.mjs` and `report.mjs` output (no raw text in metrics), `agent-review.mjs` workspace filtering and `--bare` use, `to-langfuse.mjs` trace shape and stable trace IDs, `run-eval.mjs` modes and `@diff` output, `lint-skill.mjs` rules, and `changed-skills.mjs`. `test/leak-probe.mjs` is a separate script (`npm run test:leak`).
+
 ## Invariants to respect before changing a script
 
 1. **Scripts run from the base branch.** Changing a script in a PR only takes effect in skill-check and app-check after it is merged, because the PR's own copy is not executed there. `toolkit-check` runs the PR's copy, but only for lint and tests. Test script changes locally with [Local verification](../operations/local-verification.md).
 2. **Exit codes are the gate.** Only the `gate` job in skill-check fails a PR, and only when lint or security did not succeed. Lint fails on exit 1, and security fails on exit 1 or on an `error` verdict. The `eval-preflight.mjs` exit code fails the eval job but not the gate. Making `report.mjs`, `run-eval.mjs`, or `agent-review.mjs` exit non-zero on a verdict would change CI behavior for every PR.
-3. **Model output is checked only by the schema.** The `--json-schema` option constrains the output, but the scripts then read fields directly. A change to a schema's enums (verdicts, categories, severities, or judge arrays) must be matched in `report.mjs`, `app-report.mjs`, and the verdict mapping in `agent-review.mjs` and `security-review.mjs`. The verdict icons and labels key on those values.
+3. **Model output is checked only by the schema.** The `--json-schema` option constrains Claude output, but the scripts then read fields directly. Copilot output is not constrained by a flag, so `parseCopilotVerdict` checks its enums itself. A change to a schema's enums (verdicts, categories, severities, or judge arrays) must be matched in `report.mjs`, `app-report.mjs`, `lib/copilot-review.mjs`, and the verdict mapping in `agent-review.mjs` and `security-review.mjs`. The verdict icons and labels key on those values.
 4. **Untrusted text goes through `safe()`.** Every string from a model or from a PR that reaches a comment must pass `safe()`. Metrics must not carry review text. `app-report.mjs` and `report.mjs` already follow this and keep finding and summary text out of `metrics.json`.
 5. **The skill name is the directory name.** `lint-skill.mjs` requires `name` to match the directory. `run-eval.mjs` uses the same name to recognize a `Skill` invocation and to copy the skill into `.claude/skills/`. Renaming a skill therefore changes its eval results, its metrics, and its comment.
 6. **Eval results are single runs.** Each variant runs once, and the judge's A/B order is random. The PR comment says that differences of one or two points may be noise. Treat small score changes as inconclusive.
 7. **Budgets have different scopes.** `EVAL_BUDGET_USD` is checked only between cases, so the last case can exceed it. Per-run budgets (`EVAL_CASE_BUDGET_USD`, `SECURITY_BUDGET_USD`, `REVIEW_BUDGET_USD`) are enforced by `claude --max-budget-usd`. The judge's budget of $0.2 is hard-coded.
 8. **Fixtures and patches are paths in the trusted tree.** `run-eval.mjs` reads `--fixtures`, the setup patches, and `with_skills` helper skills from the base branch (CI passes `trusted/fixtures`). A case's `setup` must name a patch that exists in its fixture's `patches/` directory, or the run throws.
-9. **Keep the scripts' sandbox rules intact.** The deny rules, the bare mode used by the security review, agent review, and judge, the explicit `--settings` deny rules in the security and agent reviews, the removal of the PR's `.claude/`, `.github/`, and `.mcp.json` in the agent review, and the trusted-only skill source for reviews are what keep PR content from changing the results. Any change to these needs a review against [Claude Code CLI](../integrations/claude-code-cli.md).
+9. **Keep the scripts' sandbox rules intact.** The deny rules, the bare mode used by the security review, the Claude agent review, and the judge, the explicit `--settings` deny rules in the security and Claude agent reviews, the filtering of the PR's `.claude/`, `.github/`, `.copilot`, and `.mcp.json` out of the agent review copy, the read-only tool list passed to Copilot, and the trusted-only skill source for reviews are what keep PR content from changing the results. Any change to these needs a review against [Claude Code CLI](../integrations/claude-code-cli.md).
 
 ## Related pages
 

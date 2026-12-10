@@ -6,7 +6,7 @@ tags: [langfuse, tracing, observability, ci, openwiki, opentelemetry]
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-10T05:46:43.480Z
+    at: 2026-12-10T11:41:11.571Z
 sources:
   - id: openwiki-source-a93685e987641a3295111897
     resource: repo://.github/workflows/app-check.yml
@@ -28,7 +28,7 @@ sources:
     resource: repo://scripts/to-langfuse.mjs
   - id: openwiki-source-17d9a76366a5488b12305668
     resource: repo://test/ci-scripts.test.mjs
-generated: { by: "openwiki/0.9.0", at: "2026-12-10T05:46:43.480Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T11:41:11.571Z" }
 ---
 
 
@@ -63,7 +63,7 @@ Two details about the CI send step: it is the last step of the `report` job, and
 ## Components
 
 - **`scripts/to-langfuse.mjs`** is the single CI-side exporter. It has two modes: sending a metrics file (`node scripts/to-langfuse.mjs metrics.json`) and scoring a closed PR (`--pr-closed --pr N --head-ref BRANCH --merged true|false`).
-- **`.github/workflows/langfuse-pr-closed.yml`** runs the scoring mode on `pull_request_target` `closed` events for PRs to `main`, subject to a path filter and a job condition that skips one same-repository case (see below).
+- **`.github/workflows/langfuse-pr-closed.yml`** runs the scoring mode on `pull_request_target` `closed` events for PRs to `main`, `workshop-a`, or `workshop-b`, subject to a path filter and a job condition that skips one same-repository case (see below).
 - **`scripts/openwiki/langfuse-preload.mjs`** is loaded by Node before the OpenWiki generator. It is the only Langfuse integration on the OpenWiki side.
 - **`schemas/metrics.json`** defines the input contract for the metrics file (`schemaVersion` 2). Its description states that the file has one record per workflow run and does not contain raw model responses.
 
@@ -90,7 +90,7 @@ flowchart TD
 
 Key properties of this mode:
 
-- **Root span.** The root span is named after the run kind (`skill-check` or `app-check`) and is tagged `langfuse.observation.type = span`. Its output contains only verdicts, gate results, eval scores, finding counts, and the total cost. Review text is not included, because review comments can quote PR code.
+- **Root span.** The root span is named after the run kind (`skill-check` or `app-check`) and is tagged `langfuse.observation.type = span`. Its output contains only the build result, each skill's gate verdict and eval scores, each review's reviewer, verdict and finding count, and the total cost. Review text is not included, because review comments can quote PR code.
 - **Generation spans.** Every model call recorded in the metrics file becomes a child span of type `generation`. A call is either a security check, an eval case variant (`candidate` or `baseline`/`without`), a judge call, or a review (`plan-review` or `impl-review`). Each generation carries the model name, input and output token counts when present, and `cost_details.total`. Its metadata (skill, step, case, variant, score, verdict, findings, ticket) is written under `langfuse.observation.metadata.*`.
 - **Shared trace attributes.** Trace-level attributes such as `langfuse.session.id`, `langfuse.user.id`, tags, and metadata (PR, author, head SHA, run id, attempt, total cost) are copied onto every span, because Langfuse filters and aggregates by observation. The session id is `<repository>#<pr>`, and the tags are the run kind and `pr-<number>`. The metadata keys are written as `langfuse.trace.metadata.*`, for example `langfuse.trace.metadata.total_cost_usd`.
 - **Synthetic timing.** Model calls have no real start times in the metrics file. Each generation is placed sequentially after the previous one using its `durationMs`, and the root span spans them all (at least 1 ms long). The timeline starts at `run.startedAt`, which the workflow fills from the PR's `updated_at`; if the summed durations would not fit before the send time, the start is moved back so the sequence still ends before now.
@@ -105,19 +105,20 @@ This function is what makes later scoring possible. The scoring mode does not st
 
 ## Merged scoring after PR close
 
-The `langfuse-pr-closed` workflow runs on `pull_request_target` `closed` events for PRs targeting `main`. A path filter applies (`**`, excluding `openwiki/**`, with `openwiki/INSTRUCTIONS.md` included), so a PR that touches only other `openwiki/` files does not trigger it. Its job condition skips PRs whose head repository is the same as the base repository and whose head ref is `openwiki/update`. Fork PRs and PRs from other branches are scored. The job checks out the base SHA, so the scoring script comes from the base branch. It passes `PR_NUMBER`, `HEAD_REF`, and `MERGED` to `to-langfuse.mjs --pr-closed`.
+The `langfuse-pr-closed` workflow runs on `pull_request_target` `closed` events for PRs targeting `main`, `workshop-a`, or `workshop-b`. The CI workflows `skill-check` and `app-check` use the same base branches, so their runs are the ones that get scored. A path filter applies (`**`, excluding `openwiki/**`, with `openwiki/INSTRUCTIONS.md` included), so a PR that touches only other `openwiki/` files does not trigger it. Its job condition skips PRs whose head repository is the same as the base repository and whose head ref is `openwiki/update`. Fork PRs and PRs from other branches are scored. The job checks out the base SHA, so the scoring script comes from the base branch. It passes `PR_NUMBER`, `HEAD_REF`, and `MERGED` to `to-langfuse.mjs --pr-closed`.
 
-<!-- openwiki: mermaid parse failed and this diagram was converted to a text fence so it does not break rendering. Fix the diagram source and restore the mermaid fence. Parser error: Heuristic: an unescaped angle bracket inside a label breaks rendering; rephrase the label. -->
-```text
+```mermaid
 flowchart TD
-  A["PR to main closed (job skipped for same-repo openwiki/update PRs)"] --> B["Checkout base SHA, run to-langfuse.mjs --pr-closed"]
+  A["PR closed to main, workshop-a or workshop-b (job skipped for same-repo openwiki/update PRs)"] --> B["Checkout base SHA and run to-langfuse.mjs --pr-closed"]
   B --> C{"Both Langfuse keys set?"}
   C -- no --> S["Print skip message, exit 0"]
   C -- yes --> D["List pull_request_target runs for head branch, up to 5 pages per workflow"]
-  D --> E["Keep skill-check and app-check runs titled '<workflow> PR #N'"]
+  D --> E["Keep skill-check and app-check runs titled 'workflow PR #N'"]
   E --> F["Recompute trace id for attempts 1 to run_attempt"]
   F --> G["POST /api/public/ingestion with score-create events named merged"]
 ```
+
+Caption: the scoring path of `to-langfuse.mjs --pr-closed`, from the closed PR to the `merged` score events.
 
 The scoring mode works like this:
 
@@ -140,7 +141,7 @@ Limitations to keep in mind:
 
 ## Failure handling
 
-Langfuse must never block a PR. The main path of `to-langfuse.mjs` catches every error and prints `::warning::Langfuse: <message>` instead of failing. The workflows therefore exit successfully even if the Langfuse host is down or rejects the key. The send step in the skill-check workflow states this explicitly. The send step is the last step of the report job, so it does not affect the lint, security, or gate results.
+Langfuse must never block a PR. The main path of `to-langfuse.mjs` catches every error and prints `::warning::Langfuse: <message>` instead of failing. The workflows therefore exit successfully even if the Langfuse host is down or rejects the key. The send step in the skill-check workflow states this explicitly. The send step is the last step of the report job, and the skill-check `gate` job depends only on `detect`, `lint`, and `security`. A failed send therefore does not change the lint, security, or gate result, and does not block the PR.
 
 Two more behaviours follow from the same design:
 
